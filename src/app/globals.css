@@ -845,3 +845,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .finish-dot{width:15px;height:15px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.25)}
 .finish-dot.black{background:linear-gradient(145deg,#2A2F38,#0B0D11)}
 .finish-dot.silver{background:linear-gradient(145deg,#E8ECF2,#9AA3B0)}
+
+/* Temporary labelled references: preserve a consistent product grid on all viewports. */
+.reference-art { margin: 0; width: 100%; }
+.reference-art img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 12px; background: #e9edf1; }
+.reference-art figcaption { margin-top: 8px; color: var(--text-secondary); font-size: .78rem; line-height: 1.5; }
+.reference-art figcaption a { text-decoration: underline; text-underline-offset: 3px; }

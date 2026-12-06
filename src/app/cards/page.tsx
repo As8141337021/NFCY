@@ -5,13 +5,14 @@ import { rupees } from '@/lib/money';
 import { currentUser, isStaff } from '@/lib/auth';
 import { assetUrl } from '@/lib/storage';
 import SiteNav from '@/components/SiteNav';
-import { CardArt, CardArtDefs } from '@/components/CardArt';
+import { CardArtDefs } from '@/components/CardArt';
+import ProductReferenceArt from '@/components/ProductReferenceArt';
 import AddToCart from './AddToCart';
 
 export const metadata: Metadata = {
   title: 'Choose your card',
   description:
-    'Six NFCY cards, from ₹499. Every one of them opens the same digital profile, which you change from your phone whenever you want.',
+    'Seven NFCY cards, from ₹499. Every one of them opens the same digital profile, which you change from your phone whenever you want.',
 };
 export const dynamic = 'force-dynamic';
 
@@ -67,7 +68,7 @@ export default async function CardsPage() {
                           style={{ width: '100%', height: 'auto', borderRadius: 14, display: 'block' }}
                         />
                       ) : (
-                        <CardArt slug={p.slug} className="card-svg" />
+                        <ProductReferenceArt slug={p.slug} name={p.name} preview={process.env.VERCEL_ENV === 'preview'} />
                       )}
                       <span className="sheen" aria-hidden="true" />
                     </div>

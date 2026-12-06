@@ -6,7 +6,8 @@ import { rupees } from '@/lib/money';
 import { currentUser, isStaff } from '@/lib/auth';
 import { assetUrl } from '@/lib/storage';
 import SiteNav from '@/components/SiteNav';
-import { CardArt, CardArtDefs } from '@/components/CardArt';
+import { CardArtDefs } from '@/components/CardArt';
+import ProductReferenceArt from '@/components/ProductReferenceArt';
 import HeroScrub from '@/components/home/HeroScrub';
 import DemoHold from '@/components/home/DemoHold';
 import Reveals from '@/components/home/Reveals';
@@ -34,7 +35,7 @@ const FAQ = [
 ];
 
 const STEPS = [
-  ['01', 'Pick your card.', 'Six of them. From ₹499.'],
+  ['01', 'Pick your card.', 'Seven of them. From ₹499.'],
   ['02', 'Your card arrives.', 'Printed for you, chipped, and already carrying your own link.'],
   ['03', 'Build your profile.', 'Name, business, socials, WhatsApp, products, location. Takes about ten minutes.'],
   ['04', 'Tap and share.', 'Hold it near any phone. Your profile opens. That is the whole thing.'],
@@ -170,7 +171,7 @@ export default async function Home() {
                           style={{ width: '100%', height: 'auto', borderRadius: 14, display: 'block' }}
                         />
                       ) : (
-                        <CardArt slug={p.slug} className="card-svg" />
+                        <ProductReferenceArt slug={p.slug} name={p.name} preview={process.env.VERCEL_ENV === 'preview'} />
                       )}
                       <span className="sheen" aria-hidden="true" />
                     </div>
@@ -487,8 +488,7 @@ export default async function Home() {
 
         <div className="wrap foot-base">
           <p>
-            NFCY is a new brand. The card visuals on this page are renders, and they will be replaced with
-            photographs of the real product.
+            NFCY is a new brand. Product images marked Reference only are third-party design examples for preview; final visuals will be replaced with actual NFCY product photography.
           </p>
           <p className="mono">© {new Date().getFullYear()} NFCY</p>
         </div>
