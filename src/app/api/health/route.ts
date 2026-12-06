@@ -28,8 +28,8 @@ export async function GET() {
           ? 'UTF8, so the rupee sign and Indian language text are safe'
           : `${encoding}. The rupee sign cannot be stored. Recreate the database as UTF8.`,
     };
-  } catch (e) {
-    checks.database = { ok: false, detail: `unreachable: ${String(e).slice(0, 120)}` };
+  } catch {
+    checks.database = { ok: false, detail: 'database unreachable' };
     checks.encoding = { ok: false, detail: 'not checked' };
   }
 

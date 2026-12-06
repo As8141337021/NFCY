@@ -60,8 +60,8 @@ noted:
 | Variable | Value |
 |---|---|
 | `DATABASE_URL` | the connection string from step 1 |
-| `AUTH_SECRET` | `ITR5B6DDNHnnRUPo6XrxBh4uRgRYgRNhAU9SkwTaRmQ` |
-| `CRON_SECRET` | `K8zC35gzk7ZiPu1fgM1w8xgUYVggt1Se` |
+| `AUTH_SECRET` | A unique random secret generated for this deployment |
+| `CRON_SECRET` | A unique random secret generated for this deployment |
 | `NEXT_PUBLIC_APP_URL` | `https://nfcy.in` (or the vercel.app URL until the domain is live) |
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | your support address |
 | `NEXT_PUBLIC_WHATSAPP` | `8141337021` |
@@ -74,8 +74,7 @@ noted:
 | `STORAGE_DRIVER` | `db` to start with, see the note below |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` / `MAIL_FROM` | optional; without them, messages queue in the admin panel instead of sending |
 
-The two secrets above were generated for this deployment and are not used
-anywhere else. Add them either in the Vercel dashboard under Settings →
+Generate each secret independently (for example, with `openssl rand -hex 32`). Never reuse values from repository history; rotate any previously published values before launch. Add them either in the Vercel dashboard under Settings →
 Environment Variables, or:
 
 ```

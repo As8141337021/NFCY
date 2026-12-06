@@ -15,7 +15,7 @@ export const POST = handler(async (req) => {
     include: { user: true },
   });
 
-  if (!row || row.purpose !== 'PASSWORD_RESET' || row.usedAt || row.expiresAt < new Date()) {
+  if (!row || row.user.status !== 'ACTIVE' || row.purpose !== 'PASSWORD_RESET' || row.usedAt || row.expiresAt < new Date()) {
     throw new HttpError(
       400,
       'That reset link has expired or has already been used. Ask for a new one.',
@@ -23,15 +23,25 @@ export const POST = handler(async (req) => {
     );
   }
 
-  await db.$transaction([
-    db.user.update({
-      where: { id: row.userId },
-      data: { passwordHash: await hashPassword(input.password) },
-    }),
-    db.verificationToken.update({ where: { id: row.id }, data: { usedAt: new Date() } }),
-    // every other device is signed out, which is the point of resetting a password
-    db.session.deleteMany({ where: { userId: row.userId } }),
-  ]);
+  const passwordHash = await hashPassword(input.password);
+  await db.$transaction(async (tx) => {
+    // Atomically claim the token: concurrent submissions cannot both reset it.
+    const claimed = await tx.verificationToken.updateMany({
+      where: { id: row.id, usedAt: null, expiresAt: { gt: new Date() } },
+      data: { usedAt: new Date() },
+    });
+    if (claimed.count !== 1) {
+      throw new HttpError(400, 'That reset link has expired or has already been used.', 'bad_token');
+    }
+    const updated = await tx.user.updateMany({
+      where: { id: row.userId, status: 'ACTIVE' },
+      data: { passwordHash },
+    });
+    if (updated.count !== 1) {
+      throw new HttpError(400, 'That reset link is no longer valid.', 'bad_token');
+    }
+    await tx.session.deleteMany({ where: { userId: row.userId } });
+  });
 
   const token = await createSession(row.userId);
   await setSessionCookie(token);
