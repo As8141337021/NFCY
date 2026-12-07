@@ -14,6 +14,7 @@ import DocumentList from './DocumentList';
 import QrPanel from './QrPanel';
 import { IconExternal } from '@/components/icons';
 import type { ProfileView } from '@/lib/profile';
+import { PROFILE_TEMPLATES, profileDesign, profileTemplate } from '@/lib/profile-design';
 
 type Completion = { percent: number; steps: Array<{ key: string; label: string; done: boolean; href: string }> };
 
@@ -34,20 +35,6 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]['id'];
 
-const TEMPLATES = [
-  { id: 'corporate', name: 'Corporate' },
-  { id: 'luxury', name: 'Luxury' },
-  { id: 'minimal', name: 'Minimal' },
-  { id: 'entrepreneur', name: 'Entrepreneur' },
-  { id: 'creative', name: 'Creative' },
-  { id: 'freelancer', name: 'Freelancer' },
-  { id: 'restaurant', name: 'Restaurant' },
-  { id: 'salon', name: 'Salon' },
-  { id: 'realestate', name: 'Real estate' },
-  { id: 'jewellery', name: 'Jewellery' },
-  { id: 'consultant', name: 'Consultant' },
-  { id: 'professional', name: 'Professional' },
-];
 
 const ACCENTS = ['#34E0F0', '#7C5CFF', '#4ADE80', '#F5A524', '#FF6B6B', '#D9B06A', '#FF7AC6', '#5B8DEF'];
 
@@ -413,9 +400,29 @@ export default function ProfileBuilder({
 
           {tab === 'design' && (
             <div className="form">
-              <SelectField label="Template" value={details.template} onChange={setD('template')} hint="Changes the look. Your card never has to change.">
-                {TEMPLATES.map((t) => (
-                  <option key={t.id} value={t.id}>{t.name}</option>
+              <div className="field">
+                <label>Profile appearance</label>
+                <div className="profile-theme-options" role="group" aria-label="Profile appearance">
+                  {(['light', 'dark'] as const).map((theme) => (
+                    <button key={theme} type="button" className="profile-theme-option" aria-pressed={profileDesign(details.template).theme === theme}
+                      onClick={() => setDetails(d => ({ ...d, template: profileTemplate(d.template, theme) }))}>
+                      <span className={`theme-sample theme-sample-${theme}`} aria-hidden="true">
+                        <span className="theme-sample-cover" style={{ background: details.accentColor }} />
+                        <span className="theme-sample-avatar" />
+                        <span className="theme-sample-name" />
+                        <span className="theme-sample-button" style={{ background: details.accentColor }} />
+                        <span className="theme-sample-line" />
+                      </span>
+                      <strong>{theme === 'light' ? 'White' : 'Black'}</strong>
+                      <small>{theme === 'light' ? 'Clean & elegant' : 'Bold & premium'}</small>
+                    </button>
+                  ))}
+                </div>
+                <p className="hint">Choose your background, then customise the template and accent. Save to apply to your live profile.</p>
+              </div>
+              <SelectField label="Template" value={profileDesign(details.template).template} onChange={(e) => setDetails(d => ({ ...d, template: profileTemplate(e.target.value, profileDesign(d.template).theme) }))} hint="Changes the styling without changing your card or profile URL.">
+                {PROFILE_TEMPLATES.map(([id, name]) => (
+                  <option key={id} value={id}>{name}</option>
                 ))}
               </SelectField>
 

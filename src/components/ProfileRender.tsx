@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { ProfileView, BusinessView } from '@/lib/profile';
+import { profileDesign } from '@/lib/profile-design';
 import { api, rupees } from '@/lib/client';
 import {
   SOCIAL_ICONS, SOCIAL_LABELS, IconWhatsApp, IconPhone, IconMail,
@@ -53,6 +54,7 @@ function readableInk(hex: string): string {
 export default function ProfileRender({ p, mode, source, qrDataUrl }: Props) {
   const live = mode === 'live';
   const accent = p.accentColor || '#34E0F0';
+  const design = profileDesign(p.template);
 
   const active = p.businesses.filter((b) => b.active);
   // the one a visitor meets first, then everything else they also run
@@ -90,7 +92,7 @@ export default function ProfileRender({ p, mode, source, qrDataUrl }: Props) {
 
   return (
     <div
-      className={`pp${live ? '' : ' pp-preview'}`}
+      className={`pp pp-${design.theme} pp-template-${design.template}${live ? '' : ' pp-preview'}`}
       style={
         {
           // the whole profile, buttons included, takes the colour they picked
