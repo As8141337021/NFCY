@@ -33,7 +33,6 @@ const FAQ = [
   ['Can I change where my Instagram card points?', 'Yes, any time, from the dashboard. The card never changes.'],
   ['What if NFC does not work on their phone?', 'Every card has a QR code printed on the back. It goes to the same place.'],
   ['How long does delivery take?', 'We tell you the real date at checkout and you track it from your dashboard. We would rather quote a date we can hit.'],
-  ['Can a company order fifty?', 'Yes. Bulk pricing, your branding, and one dashboard for every employee profile.'],
 ];
 
 const STEPS = [
@@ -363,39 +362,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* teams */}
-        <section className="sec teams" id="teams">
-          <div className="wrap teams-wrap">
-            <div className="teams-copy">
-              <p className="kicker reveal">Corporate and bulk</p>
-              <h2 className="h2 reveal">Fifty people, one identity.</h2>
-              <p className="lede reveal">
-                Order in bulk, brand every card, and manage every employee profile from one place. New joiner gets a
-                card and a profile the same week. Someone leaves and you switch their card off.
-              </p>
-              <ul className="vols reveal">
-                {['10', '50', '100', '500', '1000+'].map((n) => (
-                  <li key={n}>
-                    <span>{n}</span>cards
-                  </li>
-                ))}
-              </ul>
-              <div className="team-points">
-                <p className="reveal"><strong>One dashboard.</strong> Every employee profile, every card, in one place.</p>
-                <p className="reveal"><strong>Your branding.</strong> Company logo and colours on every card and every profile.</p>
-                <p className="reveal"><strong>One invoice.</strong> Consolidated billing, GST details on file.</p>
-              </div>
-              <p className="reveal">
-                <a className="btn btn-accent" href={`https://wa.me/${env.whatsapp}?text=${encodeURIComponent('Hi NFCY. I want to talk about a bulk order.')}`} target="_blank" rel="noopener">
-                  Talk about a bulk order
-                </a>
-              </p>
-            </div>
-            <div className="teams-art reveal" aria-hidden="true">
-              <TeamScene />
-            </div>
-          </div>
-        </section>
+        {/* Corporate and bulk section temporarily withheld until launch. Restore from Git history. */}
 
         {/* renewal, said out loud */}
         <section className="sec renewal" id="renewal">
@@ -523,7 +490,6 @@ export default async function Home() {
               <h4>Company</h4>
               <a href="#how">How it works</a>
               <a href="#profile">The profile</a>
-              <a href="#teams">For teams</a>
               <a href="#renewal">Renewal</a>
               <a href="#faq">FAQ</a>
             </div>

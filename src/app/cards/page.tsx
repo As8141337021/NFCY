@@ -124,22 +124,6 @@ export default async function CardsPage() {
           </div>
         </section>
 
-        <section className="sec" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="card" style={{ display: 'grid', gap: 16 }}>
-              <h2 style={{ fontSize: '1.2rem' }}>Ordering more than ten?</h2>
-              <p className="muted" style={{ maxWidth: '58ch' }}>
-                Bulk pricing, your company branding on every card, and one dashboard that holds every employee
-                profile. Tell us how many and what you need.
-              </p>
-              <p>
-                <Link href="/#teams" className="btn btn-ghost">
-                  About bulk orders
-                </Link>
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
     </>
   );
