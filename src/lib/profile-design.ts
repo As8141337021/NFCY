@@ -8,6 +8,24 @@ export const PROFILE_TEMPLATES = [
 ] as const;
 export const PROFILE_THEMES = ['light', 'dark', 'ocean', 'lavender', 'peach', 'emerald', 'royal', 'magenta', 'sunshine', 'coral', 'teal', 'lime'] as const;
 export type ProfileTheme = typeof PROFILE_THEMES[number];
+/** Curated luxury palettes. Existing theme IDs remain valid for saved profiles. */
+export const PROFILE_PALETTES: Record<ProfileTheme, {name:string; description:string; accent:string; ink:string}> = {
+  light: {name:'Porcelain',description:'Ivory · brushed brass',accent:'#80633D',ink:'#FFFFFF'},
+  dark: {name:'Obsidian',description:'Black · champagne gold',accent:'#D3B782',ink:'#15120D'},
+  ocean: {name:'Coastal Linen',description:'Stone blue · muted bronze',accent:'#526B7D',ink:'#FFFFFF'},
+  lavender: {name:'Amethyst Silk',description:'Mauve · antique silver',accent:'#775D80',ink:'#FFFFFF'},
+  peach: {name:'Rose Champagne',description:'Blush · warm rose gold',accent:'#936555',ink:'#FFFFFF'},
+  emerald: {name:'Emerald Reserve',description:'Forest green · soft gold',accent:'#CFB783',ink:'#111C15'},
+  royal: {name:'Midnight Sapphire',description:'Deep navy · polished silver',accent:'#B8CEE3',ink:'#101C2B'},
+  magenta: {name:'Bordeaux',description:'Wine · rose gold',accent:'#E3B6A6',ink:'#291722'},
+  sunshine: {name:'Champagne',description:'Warm cream · antique gold',accent:'#856638',ink:'#FFFFFF'},
+  coral: {name:'Terracotta',description:'Clay · copper',accent:'#9C5946',ink:'#FFFFFF'},
+  teal: {name:'Imperial Jade',description:'Deep teal · muted brass',accent:'#C4B38B',ink:'#102624'},
+  lime: {name:'Olive Atelier',description:'Sage · olive bronze',accent:'#65704A',ink:'#FFFFFF'},
+};
+export function profileAccent(theme: ProfileTheme, saved?: string | null) {
+  return !saved || saved.toLowerCase() === '#34e0f0' ? PROFILE_PALETTES[theme].accent : saved;
+}
 export function profileDesign(value: string | null | undefined) {
   const raw = value || 'corporate';
   const theme: ProfileTheme = PROFILE_THEMES.find(t => raw.endsWith('-' + t)) ?? 'dark';

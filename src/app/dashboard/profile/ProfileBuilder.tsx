@@ -14,7 +14,7 @@ import DocumentList from './DocumentList';
 import QrPanel from './QrPanel';
 import { IconExternal } from '@/components/icons';
 import type { ProfileView } from '@/lib/profile';
-import { PROFILE_TEMPLATES, PROFILE_THEMES, profileDesign, profileTemplate } from '@/lib/profile-design';
+import { PROFILE_TEMPLATES, PROFILE_THEMES, PROFILE_PALETTES, profileAccent, profileDesign, profileTemplate } from '@/lib/profile-design';
 
 type Completion = { percent: number; steps: Array<{ key: string; label: string; done: boolean; href: string }> };
 
@@ -36,7 +36,7 @@ const TABS = [
 type TabId = (typeof TABS)[number]['id'];
 
 
-const ACCENTS = ['#34E0F0', '#7C5CFF', '#4ADE80', '#F5A524', '#FF6B6B', '#D9B06A', '#FF7AC6', '#5B8DEF', '#FF0080', '#0055FF', '#FFB800', '#FF4D28', '#00B7A8', '#82D900'];
+const ACCENTS = ['#D3B782','#80633D','#B8CEE3','#526B7D','#775D80','#936555','#CFB783','#E3B6A6','#856638','#9C5946','#C4B38B','#65704A'];
 
 type Details = {
   fullName: string; designation: string; company: string; bio: string;
@@ -65,7 +65,7 @@ const detailsFrom = (p: ProfileView): Details => ({
   upiId: p.upiId ?? '',
   paymentNote: p.paymentNote ?? '',
   template: p.template ?? 'corporate',
-  accentColor: p.accentColor ?? '#34E0F0',
+  accentColor: profileAccent(profileDesign(p.template).theme, p.accentColor),
   isPublic: p.isPublic,
   leadFormEnabled: p.leadFormEnabled,
   leadFormTitle: p.leadFormTitle ?? 'Send me a message',
@@ -405,20 +405,21 @@ export default function ProfileBuilder({
                 <div className="profile-theme-options" role="group" aria-label="Profile appearance">
                   {PROFILE_THEMES.map((theme) => (
                     <button key={theme} type="button" className="profile-theme-option" aria-pressed={profileDesign(details.template).theme === theme}
-                      onClick={() => setDetails(d => ({ ...d, template: profileTemplate(d.template, theme) }))}>
-                      <span className={`theme-sample theme-sample-${theme}`} aria-hidden="true">
-                        <span className="theme-sample-cover" style={{ background: details.accentColor }} />
-                        <span className="theme-sample-avatar" />
-                        <span className="theme-sample-name" />
-                        <span className="theme-sample-button" style={{ background: details.accentColor }} />
-                        <span className="theme-sample-line" />
+                      onClick={() => setDetails(d => ({ ...d, template: profileTemplate(d.template, theme), accentColor: PROFILE_PALETTES[theme].accent }))}>
+                      <span className={`theme-sample theme-sample-${theme}`} style={{'--sample-accent':PROFILE_PALETTES[theme].accent,'--sample-ink':PROFILE_PALETTES[theme].ink} as React.CSSProperties} aria-hidden="true">
+                        <span className="theme-sample-cover"><span>NFCY</span></span>
+                        <span className="theme-sample-avatar">AS</span>
+                        <span className="theme-sample-name">Alex Morgan</span>
+                        <span className="theme-sample-subtitle">FOUNDER &amp; DIRECTOR</span>
+                        <span className="theme-sample-button">Save contact</span>
+                        <span className="theme-sample-actions"><span>Call</span><span>WhatsApp</span></span>
                       </span>
-                      <strong>{({light:'White',dark:'Black',ocean:'Ocean blue',lavender:'Lavender',peach:'Sunset peach',emerald:'Emerald',royal:'Royal blue',magenta:'Electric pink',sunshine:'Sunshine yellow',coral:'Coral red',teal:'Tropical teal',lime:'Lime green'})[theme]}</strong>
-                      <small>{theme === 'light' ? 'Clean & elegant' : theme === 'dark' ? 'Bold & premium' : 'Bright & expressive'}</small>
+                      <strong>{PROFILE_PALETTES[theme].name}</strong>
+                      <small>{PROFILE_PALETTES[theme].description}</small>
                     </button>
                   ))}
                 </div>
-                <p className="hint">Choose your background, then customise the template and accent. Save to apply to your live profile.</p>
+                <p className="hint">Choose a curated palette with a matching accent, then customise it if desired. Save to apply to your live profile.</p>
               </div>
               <SelectField label="Template" value={profileDesign(details.template).template} onChange={(e) => setDetails(d => ({ ...d, template: profileTemplate(e.target.value, profileDesign(d.template).theme) }))} hint="Changes the styling without changing your card or profile URL.">
                 {PROFILE_TEMPLATES.map(([id, name]) => (
