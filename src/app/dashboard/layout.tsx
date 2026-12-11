@@ -41,7 +41,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     {
       heading: 'Business',
       items: [
-        { href: '/dashboard/leads', label: 'Enquiries', icon: 'inbox', count: newLeads },
+        { href: '/dashboard/leads', label: 'Enquiries & contacts', icon: 'inbox', count: newLeads },
         { href: '/dashboard/reviews', label: 'Reviews', icon: 'star' },
         { href: '/dashboard/orders', label: 'Orders', icon: 'box', count: openOrders },
         { href: '/dashboard/renewal', label: 'Renewal', icon: 'refresh' },

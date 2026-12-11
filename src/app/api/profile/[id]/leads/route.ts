@@ -39,7 +39,7 @@ export const POST = handler(async (req, ctx: Ctx) => {
       phone: input.phone || null,
       email: input.email || null,
       message: input.message || null,
-      sourceUrl: req.headers.get('referer')?.slice(0, 400) ?? null,
+      sourceUrl: input.kind === 'exchange' ? 'nfcy:contact-exchange' : (req.headers.get('referer')?.slice(0, 400) ?? null),
     },
   });
 

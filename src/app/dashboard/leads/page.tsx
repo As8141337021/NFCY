@@ -3,7 +3,7 @@ import { db } from '@/lib/db';
 import { requireUserOrRedirect } from '@/lib/guards';
 import LeadsClient from './LeadsClient';
 
-export const metadata: Metadata = { title: 'Enquiries' };
+export const metadata: Metadata = { title: 'Enquiries & contacts' };
 export const dynamic = 'force-dynamic';
 
 export default async function LeadsPage() {
@@ -21,13 +21,14 @@ export default async function LeadsPage() {
   return (
     <>
       <div className="page-head">
-        <h1>Enquiries</h1>
-        <p>Everyone who filled in the form on your profile. Reply on WhatsApp in one tap.</p>
+        <h1>Enquiries &amp; contacts</h1>
+        <p>Messages and contacts voluntarily shared through your profile. Reply on WhatsApp in one tap.</p>
       </div>
 
       <LeadsClient
         leads={leads.map((l) => ({
           id: l.id,
+          exchange: l.sourceUrl === 'nfcy:contact-exchange',
           name: l.name,
           phone: l.phone,
           email: l.email,

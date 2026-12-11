@@ -474,9 +474,9 @@ export default function ProfileBuilder({
               <Check
                 label={
                   <>
-                    <b>Show the enquiry form</b>
+                    <b>Enable enquiries and contact exchange</b>
                     <br />
-                    <span className="muted small">Visitors can send you a message straight from your profile.</span>
+                    <span className="muted small">Visitors can send messages or voluntarily exchange contact details after saving your card.</span>
                   </>
                 }
                 checked={details.leadFormEnabled}

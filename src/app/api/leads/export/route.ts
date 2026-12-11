@@ -20,6 +20,7 @@ export async function GET(req: Request) {
 
   const url = new URL(req.url);
   const status = url.searchParams.get('status');
+  const kind = url.searchParams.get('kind');
 
   const profiles = await db.profile.findMany({ where: { userId: user.id }, select: { id: true } });
   if (!profiles.length) return new NextResponse('No profiles on this account.', { status: 404 });
@@ -27,16 +28,18 @@ export async function GET(req: Request) {
   const leads = await db.lead.findMany({
     where: {
       profileId: { in: profiles.map((p) => p.id) },
+      ...(kind === 'exchange' ? {sourceUrl:'nfcy:contact-exchange'} : kind === 'enquiry' ? {OR:[{sourceUrl:null},{sourceUrl:{not:'nfcy:contact-exchange'}}]} : {}),
       ...(status && ['NEW', 'CONTACTED', 'CONVERTED', 'CLOSED'].includes(status) ? { status: status as 'NEW' } : {}),
     },
     orderBy: { createdAt: 'desc' },
     take: 5000,
   });
 
-  const header = ['Received', 'Name', 'Phone', 'Email', 'Message', 'Status', 'Note'];
+  const header = ['Received', 'Name', 'Type', 'Phone', 'Email', 'Message', 'Status', 'Note'];
   const rows = leads.map((l) => [
     l.createdAt.toISOString(),
     l.name,
+    l.sourceUrl === 'nfcy:contact-exchange' ? 'Contact exchange' : 'Enquiry',
     l.phone ?? '',
     l.email ?? '',
     l.message ?? '',

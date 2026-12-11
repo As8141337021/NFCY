@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { ProfileView, BusinessView } from '@/lib/profile';
 import { profileDesign, profileAccent } from '@/lib/profile-design';
 import { api, rupees } from '@/lib/client';
@@ -53,6 +53,12 @@ function readableInk(hex: string): string {
 export default function ProfileRender({ p, mode, source }: Props) {
   const live = mode === 'live';
   const photoDialog = useRef<HTMLDialogElement>(null);
+  const exchangeDialog = useRef<HTMLDialogElement>(null);
+  function saveContact(e: React.MouseEvent<HTMLAnchorElement>) {
+    guard(e);
+    if (p.leadFormEnabled) exchangeDialog.current?.showModal();
+    // The download is independent of sharing details. The server tracks it.
+  }
   const design = profileDesign(p.template);
   const accent = profileAccent(design.theme, p.accentColor);
 
@@ -153,10 +159,12 @@ export default function ProfileRender({ p, mode, source }: Props) {
           <a
             className="btn btn-accent wide"
             href={live ? `/api/profile/${p.id}/vcard` : '#'}
-            onClick={(e) => { guard(e); hit('SAVE_CONTACT'); }}
+            onClick={saveContact}
           >
             <IconDownload /> Save contact
           </a>
+
+          {p.leadFormEnabled ? <button type="button" className="btn btn-ghost wide" onClick={() => exchangeDialog.current?.showModal()}>Exchange contact details</button> : null}
 
           {whatsapp ? (
             <a
@@ -476,7 +484,7 @@ export default function ProfileRender({ p, mode, source }: Props) {
         ) : null}
 
         {p.leadFormEnabled ? (
-          <LeadForm profileId={p.id} title={p.leadFormTitle} live={live} onSent={() => hit('LEAD_SUBMITTED')} />
+          <LeadForm profileId={p.id} title={p.leadFormTitle} live={live} onSent={() => {}} />
         ) : null}
 
         <footer className="pp-foot">
@@ -486,12 +494,24 @@ export default function ProfileRender({ p, mode, source }: Props) {
         </footer>
       </div>
 
+      {p.leadFormEnabled ? (
+        <dialog ref={exchangeDialog} className="pp-exchange-dialog" aria-label="Exchange contact details" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+          <div className="pp-exchange-content">
+            <div className="row" style={{justifyContent:'space-between',alignItems:'center'}}>
+              <span className="mono-label">NFCY · CONNECT</span>
+              <button type="button" className="btn btn-quiet btn-sm" aria-label="Close contact exchange" onClick={() => exchangeDialog.current?.close()}>✕</button>
+            </div>
+            <LeadForm profileId={p.id} title="Let's stay connected" live={live} exchange ownerName={p.fullName} onSent={() => {}} />
+            <button type="button" className="btn btn-ghost full" onClick={() => exchangeDialog.current?.close()}>Close / skip</button>
+          </div>
+        </dialog>
+      ) : null}
       <div className="pp-bar">
         <div className="pp-bar-in">
           <a
             className="btn btn-accent"
             href={live ? `/api/profile/${p.id}/vcard` : '#'}
-            onClick={(e) => { guard(e); hit('SAVE_CONTACT'); }}
+            onClick={saveContact}
           >
             Save contact
           </a>
@@ -601,12 +621,18 @@ function LeadForm({
   title,
   live,
   onSent,
+  exchange = false,
+  ownerName,
 }: {
   profileId: string;
   title: string;
   live: boolean;
   onSent: () => void;
+  exchange?: boolean;
+  ownerName?: string;
 }) {
+  const fieldId = useId();
+  const [consent,setConsent] = useState(false);
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '', website: '' });
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -626,7 +652,7 @@ function LeadForm({
     setError('');
     setFields({});
 
-    const res = await api(`/api/profile/${profileId}/leads`, { json: form });
+    const res = await api(`/api/profile/${profileId}/leads`, { json: {...form,kind:exchange ? 'exchange' : 'enquiry',consent} });
     setBusy(false);
 
     if (!res.ok) {
@@ -641,36 +667,37 @@ function LeadForm({
   return (
     <section className="pp-section">
       <h2>{title}</h2>
+      {exchange && !sent ? <p className="muted small">Share your details with {ownerName} so they can connect with you. Completely optional — you can still save their contact without sharing yours.</p> : null}
       {sent ? (
-        <p className="form-good">Thanks. Your message has been sent and they will get back to you.</p>
+        <p className="form-good" role="status">{exchange ? "Thank you! Your contact details have been shared." : "Thanks. Your message has been sent and they will get back to you."}</p>
       ) : (
         <form className="form" onSubmit={submit} noValidate>
           {error ? <p className="form-error" role="alert">{error}</p> : null}
 
           <div className={`field${fields.name ? ' bad' : ''}`}>
-            <label htmlFor="lead-name">Your name</label>
-            <input id="lead-name" type="text" value={form.name} onChange={set('name')} placeholder="Your name" required />
+            <label htmlFor={`${fieldId}-name`}>Your name</label>
+            <input id={`${fieldId}-name`} type="text" value={form.name} onChange={set('name')} placeholder="Your name" required />
             {fields.name ? <p className="err">{fields.name}</p> : null}
           </div>
 
           <div className={`field${fields.phone ? ' bad' : ''}`}>
-            <label htmlFor="lead-phone">Phone</label>
+            <label htmlFor={`${fieldId}-phone`}>Phone</label>
             <div className="prefix-wrap">
               <span className="prefix">+91</span>
-              <input id="lead-phone" type="tel" inputMode="numeric" value={form.phone} onChange={set('phone')} placeholder="98765 43210" />
+              <input id={`${fieldId}-phone`} type="tel" inputMode="numeric" value={form.phone} onChange={set('phone')} placeholder="98765 43210" />
             </div>
             {fields.phone ? <p className="err">{fields.phone}</p> : null}
           </div>
 
           <div className={`field${fields.email ? ' bad' : ''}`}>
-            <label htmlFor="lead-email">Email</label>
-            <input id="lead-email" type="email" value={form.email} onChange={set('email')} placeholder="you@example.com" />
+            <label htmlFor={`${fieldId}-email`}>Email</label>
+            <input id={`${fieldId}-email`} type="email" value={form.email} onChange={set('email')} placeholder="you@example.com" />
             {fields.email ? <p className="err">{fields.email}</p> : null}
           </div>
 
           <div className="field">
-            <label htmlFor="lead-message">Message</label>
-            <textarea id="lead-message" value={form.message} onChange={set('message')} placeholder="What would you like to ask?" />
+            <label htmlFor={`${fieldId}-message`}>Message</label>
+            <textarea id={`${fieldId}-message`} value={form.message} onChange={set('message')} placeholder={exchange ? "Company, meeting or a short note (optional)" : "What would you like to ask?"} />
           </div>
 
           {/* honeypot: hidden from people, tempting to bots */}
@@ -685,9 +712,10 @@ function LeadForm({
             style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
           />
 
-          <button type="submit" className="btn btn-accent full" disabled={busy} aria-busy={busy}>
+          {exchange ? <label style={{display:'flex',gap:10,alignItems:'flex-start',fontSize:'.85rem'}}><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required style={{marginTop:3}} /><span>I agree to share these details with {ownerName} for follow-up.</span></label> : null}
+          <button type="submit" className="btn btn-accent full" disabled={busy || (exchange && !consent)} aria-busy={busy}>
             {busy ? <span className="spinner" aria-hidden="true" /> : null}
-            {busy ? 'Sending' : 'Send message'}
+            {busy ? 'Sending' : exchange ? 'Share my contact' : 'Send message'}
           </button>
         </form>
       )}

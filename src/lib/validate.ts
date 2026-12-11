@@ -274,6 +274,8 @@ export const leadSchema = z
     phone: z.union([phoneSchema, z.literal('')]).optional().nullable(),
     email: z.union([emailSchema, z.literal('')]).optional().nullable(),
     message: optionalText(2000),
+    kind: z.enum(['enquiry','exchange']).default('enquiry'),
+    consent: z.boolean().optional(),
     // A honeypot. Real people never fill this because they cannot see it.
     // It accepts anything on purpose: rejecting it here would tell the bot it
     // was spotted. The route drops the submission quietly instead.
@@ -282,7 +284,7 @@ export const leadSchema = z
   .refine((v) => Boolean(v.phone || v.email), {
     message: 'Please give a phone number or an email so they can reply.',
     path: ['phone'],
-  });
+  }).refine(v => v.kind !== 'exchange' || v.consent === true, { message: 'Please agree to share your details.', path: ['consent'] });
 
 export const leadStatusSchema = z.object({
   status: z.enum(['NEW', 'CONTACTED', 'CONVERTED', 'CLOSED']),
