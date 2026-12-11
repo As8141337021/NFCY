@@ -851,3 +851,40 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .reference-art img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 12px; background: #e9edf1; }
 .reference-art figcaption { margin-top: 8px; color: var(--text-secondary); font-size: .78rem; line-height: 1.5; }
 .reference-art figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Two-way exchange: an editorial, product-led explanation on the homepage. */
+.exchange-feature{--exchange-gold:#DFC58F;--exchange-ink:#16130F;--exchange-line:#d8bc8530;padding-block:clamp(60px,8vw,104px)}
+.exchange-feature-intro{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:32px;margin-bottom:35px}
+.exchange-feature .kicker{color:var(--exchange-gold)}
+.exchange-feature .h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.04em;max-width:650px}
+.exchange-feature .lede{margin:0;line-height:1.7}
+.exchange-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.exchange-step{background:linear-gradient(155deg,#20221f,#12151b 55%);border:1px solid var(--exchange-line);border-radius:18px;padding:22px;min-width:0;display:flex;flex-direction:column}
+.exchange-step-num{font-size:.68rem;letter-spacing:.17em;color:var(--exchange-gold);font-weight:600}
+.exchange-visual{height:216px;display:grid;place-items:center;margin:14px 0 20px;min-width:0;background:radial-gradient(ellipse at 50% 25%,#d8bc8512,transparent 75%);border-radius:12px}
+.exchange-mini-card,.exchange-mini-form,.exchange-mini-inbox{width:min(100%,242px);padding:15px;background:#141619;border:1px solid #d8bc8540;border-radius:13px;box-shadow:0 14px 28px #0005;display:grid;gap:9px;color:#F9F5ED;font-size:12px}
+.exchange-mini-card{text-align:center;justify-items:center}
+.exchange-mini-avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid #d8bc85aa;background:#2e2a24;color:var(--exchange-gold);font-family:Georgia,serif;font-size:18px}
+.exchange-mini-avatar.small{width:32px;height:32px;font-size:11px;flex:none}
+.exchange-mini-card>strong{font-family:Georgia,serif;font-size:16px;font-weight:500}
+.exchange-mini-card>span:not(.exchange-mini-gold),.exchange-mini-lead>div>span{color:#b5b0a7;font-size:10px}
+.exchange-mini-gold{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 5px;background:var(--exchange-gold);color:var(--exchange-ink);width:100%;border-radius:6px;font-size:11px;font-weight:700}
+.exchange-mini-gold svg,.exchange-mini-label svg,.exchange-mini-line svg,.exchange-mini-consent svg{width:14px;height:14px;flex:none}
+.exchange-mini-form>strong{font-family:Georgia,serif;font-size:14px;font-weight:500}
+.exchange-mini-field{display:block;border:1px solid #ffffff24;border-radius:5px;padding:6px 8px;color:#bbb6ad;font-size:10px}
+.exchange-mini-consent,.exchange-mini-label,.exchange-mini-line{display:flex;align-items:center;gap:5px;color:#c8c3b8;font-size:9px}
+.exchange-mini-consent svg,.exchange-mini-line svg{color:var(--exchange-gold)}
+.exchange-mini-label{font-size:10px;color:var(--exchange-gold);font-weight:600}
+.exchange-mini-lead{display:flex;align-items:center;gap:7px;background:#232525;border-radius:7px;padding:8px 5px;min-width:0}
+.exchange-mini-lead>div{display:grid;gap:4px;flex:1;min-width:0}
+.exchange-mini-lead strong{font-size:10px}
+.exchange-mini-badge{font-size:9px;background:#c9e1c31a;color:#c5dfc1;padding:4px 5px;border-radius:4px}
+.exchange-mini-actions{display:flex;gap:3px;justify-content:space-between}
+.exchange-mini-actions span{border:1px solid #ffffff24;padding:5px 4px;border-radius:4px;font-size:9px}
+.exchange-step h3{font-family:Georgia,serif;font-weight:500;font-size:1.3rem;color:#F6F2E9;margin:0 0 10px}
+.exchange-step p{font-size:.93rem;color:#b7b9bd;line-height:1.6;margin:0}
+.exchange-feature-footer{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.exchange-feature-footer>span{display:flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:.88rem}
+.exchange-feature-footer>span svg{color:var(--exchange-gold);width:18px;height:18px;flex:none}
+.exchange-feature-footer .btn{background:var(--exchange-gold);color:var(--exchange-ink);box-shadow:none}
+@media(max-width:850px){.exchange-feature-intro{grid-template-columns:1fr;gap:14px}.exchange-feature-grid{grid-template-columns:1fr}.exchange-step{padding:22px}.exchange-visual{height:200px}}

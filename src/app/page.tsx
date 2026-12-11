@@ -11,6 +11,7 @@ import ProductReferenceArt from '@/components/ProductReferenceArt';
 import HeroScrub from '@/components/home/HeroScrub';
 import DemoHold from '@/components/home/DemoHold';
 import Reveals from '@/components/home/Reveals';
+import { IconCheck, IconDownload, IconUsers, IconInbox, IconShield } from '@/components/icons';
 
 export const metadata: Metadata = {
   title: 'NFCY. Your digital identity. One tap away.',
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 const FAQ = [
+  ['Can the person I meet share their details back?', 'Yes. After tapping Save contact, visitors can optionally enter their name, phone or email and share them with your consent-based contact exchange form. Their details appear in Enquiries & Contacts in your member dashboard.'],
   ['Do they need an app?', 'No. Their phone opens your profile in its browser, the same way it opens a website. Nothing to install.'],
   ['Does it work on iPhone?', 'Yes. Every iPhone from the XS onward reads a NFCY card without an app. Older iPhones use the QR on the back.'],
   ['Does it work on Android?', 'Yes, on any Android with NFC, which is most of them. QR covers the rest.'],
@@ -142,6 +144,63 @@ export default async function Home() {
 
         <DemoHold />
 
+        <section className="sec exchange-feature" id="contact-exchange" aria-labelledby="exchange-heading">
+          <div className="wrap">
+            <div className="exchange-feature-intro">
+              <div>
+                <p className="kicker">NFCY · Two-way contact exchange</p>
+                <h2 className="h2" id="exchange-heading">A tap that starts<br />a relationship.</h2>
+              </div>
+              <p className="lede">Don't just give someone your number. When they save your contact, they can share their own details in return — automatically organised in your member dashboard.</p>
+            </div>
+            <div className="exchange-feature-grid">
+              <article className="exchange-step">
+                <span className="exchange-step-num">01 / SHARE</span>
+                <div className="exchange-visual">
+                  <div className="exchange-mini-card" aria-hidden="true">
+                    <div className="exchange-mini-avatar">AM</div>
+                    <strong>Alex Morgan</strong><span>Director · Studio & Co.</span>
+                    <span className="exchange-mini-gold"><IconDownload /> Save contact</span>
+                  </div>
+                </div>
+                <h3>They save your contact.</h3>
+                <p>One tap opens your digital card. Your contact details can be saved directly to their phone.</p>
+              </article>
+              <article className="exchange-step">
+                <span className="exchange-step-num">02 / EXCHANGE</span>
+                <div className="exchange-visual">
+                  <div className="exchange-mini-form" aria-hidden="true">
+                    <strong>Let's stay connected</strong>
+                    <span className="exchange-mini-field">Your name</span>
+                    <span className="exchange-mini-field">Phone or email</span>
+                    <span className="exchange-mini-consent"><IconCheck /> I agree to share my contact</span>
+                    <span className="exchange-mini-gold"><IconUsers /> Share my contact</span>
+                  </div>
+                </div>
+                <h3>They share theirs back.</h3>
+                <p>An optional form lets visitors share their name, phone or email with you. No app or sign-up required.</p>
+              </article>
+              <article className="exchange-step">
+                <span className="exchange-step-num">03 / CONNECT</span>
+                <div className="exchange-visual">
+                  <div className="exchange-mini-inbox" aria-hidden="true">
+                    <span className="exchange-mini-label"><IconInbox /> Enquiries &amp; Contacts</span>
+                    <div className="exchange-mini-lead"><span className="exchange-mini-avatar small">JS</span><div><strong>Jamie Shah</strong><span>Contact exchange</span></div><span className="exchange-mini-badge">New</span></div>
+                    <span className="exchange-mini-line"><IconCheck /> Saved to your dashboard</span>
+                    <div className="exchange-mini-actions"><span>WhatsApp</span><span>Call</span><span>Export</span></div>
+                  </div>
+                </div>
+                <h3>Never lose the connection.</h3>
+                <p>Shared details appear in your dashboard. Follow up by WhatsApp, phone or email, track status and export contacts.</p>
+              </article>
+            </div>
+            <div className="exchange-feature-footer">
+              <span><IconShield /> Always optional. Contacts are shared only with the visitor's consent.</span>
+              <Link href="/cards" className="btn btn-accent">Start connecting <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+        </section>
+
         {/* the cards */}
         <section className="sec cards" id="cards">
           <div className="wrap">
@@ -221,7 +280,7 @@ export default async function Home() {
                 <ul>
                   <li>Change it from your phone.</li>
                   <li>One card, forever.</li>
-                  <li>They save your contact in one tap.</li>
+                  <li>They save your contact and can share theirs back.</li>
                   <li>Business, products, location, socials, payment.</li>
                   <li>You see every tap, scan and click.</li>
                 </ul>
