@@ -14,7 +14,7 @@ import DocumentList from './DocumentList';
 import QrPanel from './QrPanel';
 import { IconExternal } from '@/components/icons';
 import type { ProfileView } from '@/lib/profile';
-import { PROFILE_TEMPLATES, profileDesign, profileTemplate } from '@/lib/profile-design';
+import { PROFILE_TEMPLATES, PROFILE_THEMES, profileDesign, profileTemplate } from '@/lib/profile-design';
 
 type Completion = { percent: number; steps: Array<{ key: string; label: string; done: boolean; href: string }> };
 
@@ -403,7 +403,7 @@ export default function ProfileBuilder({
               <div className="field">
                 <label>Profile appearance</label>
                 <div className="profile-theme-options" role="group" aria-label="Profile appearance">
-                  {(['light', 'dark'] as const).map((theme) => (
+                  {PROFILE_THEMES.map((theme) => (
                     <button key={theme} type="button" className="profile-theme-option" aria-pressed={profileDesign(details.template).theme === theme}
                       onClick={() => setDetails(d => ({ ...d, template: profileTemplate(d.template, theme) }))}>
                       <span className={`theme-sample theme-sample-${theme}`} aria-hidden="true">
@@ -413,8 +413,8 @@ export default function ProfileBuilder({
                         <span className="theme-sample-button" style={{ background: details.accentColor }} />
                         <span className="theme-sample-line" />
                       </span>
-                      <strong>{theme === 'light' ? 'White' : 'Black'}</strong>
-                      <small>{theme === 'light' ? 'Clean & elegant' : 'Bold & premium'}</small>
+                      <strong>{({light:'White',dark:'Black',ocean:'Ocean blue',lavender:'Lavender',peach:'Sunset peach',emerald:'Emerald'})[theme]}</strong>
+                      <small>{theme === 'light' ? 'Clean & elegant' : theme === 'dark' ? 'Bold & premium' : 'Bright & expressive'}</small>
                     </button>
                   ))}
                 </div>

@@ -16,7 +16,6 @@ type Props = {
   mode: Mode;
   /** Live only: where the visitor came from, for the analytics. */
   source?: string | null;
-  qrDataUrl?: string | null;
 };
 
 const DAY_NAMES: Record<string, string> = {
@@ -51,7 +50,7 @@ function readableInk(hex: string): string {
   return onBlack >= onWhite ? '#06080C' : '#FFFFFF';
 }
 
-export default function ProfileRender({ p, mode, source, qrDataUrl }: Props) {
+export default function ProfileRender({ p, mode, source }: Props) {
   const live = mode === 'live';
   const accent = p.accentColor || '#34E0F0';
   const design = profileDesign(p.template);
@@ -337,13 +336,9 @@ export default function ProfileRender({ p, mode, source, qrDataUrl }: Props) {
             <h2>Products</h2>
             <div className="stack-sm">
               {p.products.filter((x) => x.active).map((x) => (
-                <a
+                <div
                   key={x.id}
                   className="pp-card"
-                  href={x.url || '#'}
-                  target={x.url ? '_blank' : undefined}
-                  rel="noopener"
-                  onClick={(e) => { if (!x.url) e.preventDefault(); else { guard(e); hit('CLICK_PRODUCT', x.name); } }}
                 >
                   {x.imageUrl ? <img src={x.imageUrl} alt="" /> : null}
                   <span className="grow">
@@ -351,7 +346,8 @@ export default function ProfileRender({ p, mode, source, qrDataUrl }: Props) {
                     {x.description ? <p>{x.description}</p> : null}
                   </span>
                   {x.priceMinor != null ? <span className="pp-price">{rupees(x.priceMinor)}</span> : null}
-                </a>
+                {x.url ? <a className="btn btn-accent pp-buy" href={x.url} target="_blank" rel="noopener noreferrer" onClick={(e) => { guard(e); hit('CLICK_PRODUCT', x.name); }}>{x.buttonLabel || 'Buy now'}</a> : null}
+                </div>
               ))}
             </div>
           </section>
@@ -470,16 +466,6 @@ export default function ProfileRender({ p, mode, source, qrDataUrl }: Props) {
 
         {p.leadFormEnabled ? (
           <LeadForm profileId={p.id} title={p.leadFormTitle} live={live} onSent={() => hit('LEAD_SUBMITTED')} />
-        ) : null}
-
-        {qrDataUrl ? (
-          <section className="pp-section">
-            <h2>Scan to open this profile</h2>
-            <div className="pp-qr">
-              <img src={qrDataUrl} alt="QR code for this profile" />
-              <p className="muted tiny">Point any camera at it.</p>
-            </div>
-          </section>
         ) : null}
 
         <footer className="pp-foot">

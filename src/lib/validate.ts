@@ -237,7 +237,7 @@ export const socialLinkSchema = z.object({
 export const profileProductSchema = z.object({
   name: trimmed(140).min(1, 'Please name this product.'),
   description: optionalText(1000),
-  priceMinor: z.number().int().min(0).max(100_000_000).optional().nullable(),
+  priceMinor: z.number().int().min(0).max(2_147_483_647, 'Price exceeds the database storage range.').optional().nullable(),
   url: optionalUrl,
   buttonLabel: trimmed(30).default('Buy now'),
   imageId: z.string().uuid().optional().nullable(),

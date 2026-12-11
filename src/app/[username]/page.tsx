@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { db } from '@/lib/db';
 import { env } from '@/lib/env';
 import { editorInclude, toView, redactForPublic, type FullProfile } from '@/lib/profile';
-import { profileUrl, tapUrl, qrDataUrl } from '@/lib/qr';
-import { cardForProfile } from '@/lib/entitlement';
+import { profileUrl } from '@/lib/qr';
 import { track, looksLikeBot } from '@/lib/analytics';
 import ProfileRender from '@/components/ProfileRender';
 
@@ -82,8 +81,6 @@ export default async function PublicProfile({ params, searchParams }: Props) {
   // One code, not two. If this profile has a card, the QR encodes the card's
   // own link, exactly what the chip holds, so a scan and a tap land in the same
   // place and are counted the same way.
-  const card = await cardForProfile(p.id);
-  const qr = await qrDataUrl(card ? tapUrl(card.code) : profileUrl(p.username), 340);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -106,7 +103,7 @@ export default async function PublicProfile({ params, searchParams }: Props) {
         />
       ) : null}
       <main id="main">
-        <ProfileRender p={view} mode="live" source={s ?? null} qrDataUrl={qr} />
+        <ProfileRender p={view} mode="live" source={s ?? null} />
       </main>
     </>
   );

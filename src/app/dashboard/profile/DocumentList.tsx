@@ -34,6 +34,7 @@ export default function DocumentList({
   const [draft, setDraft] = useState<Draft>(blank());
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
   const [fields, setFields] = useState<Record<string, string>>({});
   const fileRef = useRef<HTMLInputElement>(null);
@@ -67,26 +68,35 @@ export default function DocumentList({
     setError('');
     setUploading(true);
 
-    const form = new FormData();
-    form.append('file', file);
-    const res = await fetch('/api/media/document', { method: 'POST', body: form });
-    const json = (await res.json().catch(() => null)) as
-      | { ok: true; data: { id: string; bytes: number } }
-      | { ok: false; error: { message: string } }
-      | null;
-    setUploading(false);
-    if (e.target) e.target.value = '';
-
-    if (!json || !json.ok) {
-      setError(json && !json.ok ? json.error.message : 'That upload did not go through. Please try again.');
+    e.target.value = '';
+    let result: { id: string; bytes: number };
+    try {
+      if (!file.size || file.size > 50 * 1024 * 1024 || !file.name.toLowerCase().endsWith('.pdf')) throw new Error('Choose a PDF up to 50MB.');
+      const chunkSize = 3 * 1024 * 1024;
+      const ids: string[] = [];
+      for (let offset=0; offset<file.size; offset+=chunkSize) {
+        setProgress(`Uploading part ${ids.length+1} of ${Math.ceil(file.size/chunkSize)}…`);
+        const form = new FormData();
+        form.append('mode', 'chunk');
+        form.append('file', file.slice(offset,offset+chunkSize), 'part');
+        const part = await api<{id:string}>('/api/media/document', { method:'POST', body:form });
+        if (!part.ok) throw new Error(part.error.message);
+        ids.push(part.data.id);
+      }
+      setProgress('Finalising PDF…');
+      const final = await api<{id:string;bytes:number}>('/api/media/document', { method:'POST', json:{ids} });
+      if (!final.ok) throw new Error(final.error.message);
+      result = final.data;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Upload failed. Try again.');
       return;
-    }
+    } finally { setUploading(false); setProgress(''); }
 
     setDraft((d) => ({
       ...d,
-      fileId: json.data.id,
+      fileId: result.id,
       fileName: file.name,
-      sizeLabel: size(json.data.bytes),
+      sizeLabel: size(result.bytes),
       // a name is already there in the filename, so save them typing it twice
       title: d.title || file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').slice(0, 80),
     }));
@@ -162,7 +172,7 @@ export default function DocumentList({
   return (
     <div className="stack">
       <p className="muted small">
-        A catalogue, a price list, a brochure, a rate card. PDFs only, up to 12MB each. Anyone who taps your card can
+        A catalogue, a price list, a brochure, a rate card. PDFs only, up to 50MB each. Anyone who taps your card can
         open them, and you can see how many times each one was opened.
       </p>
 
@@ -234,10 +244,10 @@ export default function DocumentList({
               />
               <p className="hint">
                 {uploading
-                  ? 'Uploading…'
+                  ? progress || 'Uploading…'
                   : draft.fileId
                     ? `${draft.fileName || 'File attached'} · ${draft.sizeLabel}`
-                    : 'Up to 12MB. Only PDFs are accepted.'}
+                    : 'Up to 50MB. Only PDFs are accepted.'}
               </p>
             </div>
 
@@ -275,7 +285,7 @@ export default function DocumentList({
                 {busy ? <span className="spinner" aria-hidden="true" /> : null}
                 {busy ? 'Saving' : 'Save'}
               </button>
-              <button type="button" className="btn btn-quiet" onClick={() => setEditing(null)} disabled={busy}>
+              <button type="button" className="btn btn-quiet" onClick={() => setEditing(null)} disabled={busy || uploading}>
                 Cancel
               </button>
             </div>

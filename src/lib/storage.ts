@@ -6,7 +6,7 @@ import { HttpError } from './auth';
 
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // 4MB after the browser has already resized
 // a catalogue or price list is bigger than a photo, and nothing resizes it
-export const MAX_DOCUMENT_BYTES = 12 * 1024 * 1024;
+export const MAX_DOCUMENT_BYTES = 50 * 1024 * 1024;
 export const ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'] as const;
 export const DOCUMENT_MIME = 'application/pdf';
 
@@ -92,7 +92,7 @@ export async function storeDocument(file: File, ownerId: string | null): Promise
   if (file.size > MAX_DOCUMENT_BYTES) {
     throw new HttpError(
       413,
-      `That file is ${(file.size / 1048576).toFixed(1)}MB. The limit is 12MB.`,
+      `That file is ${(file.size / 1048576).toFixed(1)}MB. The limit is 50MB.`,
       'too_large',
     );
   }

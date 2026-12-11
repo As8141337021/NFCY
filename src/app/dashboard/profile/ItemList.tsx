@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { api, rupees } from '@/lib/client';
+import { api, rupees, uploadImage } from '@/lib/client';
 import { useToast } from '@/components/Toast';
 import ImagePicker from '@/components/ImagePicker';
 import { TextField, TextArea, SelectField, Check } from '@/components/forms';
@@ -41,6 +41,28 @@ export default function ItemList({ kind, profileId, profile, onChanged }: Props)
     : kind === 'product' ? profile.products
     : kind === 'service' ? profile.services
     : profile.gallery;
+
+  const [batchProgress, setBatchProgress] = useState('');
+  async function uploadBatch(files: File[]) {
+    if (!files.length) return;
+    if (files.length > 40 - rows.length) { toast(`You have room for ${40-rows.length} more gallery items.`, 'err'); return; }
+    setBusy(true);
+    let done = 0;
+    try {
+      for (const file of files) {
+        setBatchProgress(`Uploading ${done+1} of ${files.length}…`);
+        const image = await uploadImage(file);
+        if (!image.ok) throw new Error(image.error.message);
+        const res = await api<{profile:ProfileView;completion:{percent:number}}>(`/api/profile/${profileId}/items?kind=gallery`, {method:'POST',json:{kind:'image',mediaId:image.data.id}});
+        if (!res.ok) throw new Error(res.error.message);
+        onChanged(res.data.profile,res.data.completion);
+        done++;
+      }
+      toast(`Added ${done} images`);
+    } catch (err) {
+      toast(`${done} images saved. ${err instanceof Error ? err.message : 'Upload failed.'}`, 'err');
+    } finally { setBusy(false); setBatchProgress(''); }
+  }
 
   function startNew() {
     setDraft(blank(kind));
@@ -166,6 +188,12 @@ export default function ItemList({ kind, profileId, profile, onChanged }: Props)
 
   return (
     <div className="stack">
+      {kind === 'gallery' && editing === null && <div className="field">
+        <label htmlFor="bulk-gallery">Upload multiple images ({rows.length}/40)</label>
+        <input id="bulk-gallery" type="file" accept="image/*" multiple disabled={busy || rows.length >= 40}
+          onChange={e => { const files=Array.from(e.currentTarget.files ?? []); e.currentTarget.value=''; void uploadBatch(files); }} />
+        <p className="hint" role="status">{batchProgress || 'Select up to 40 photos together (depending on available gallery space).'}</p>
+      </div>}
       {rows.length === 0 && editing === null ? (
         <div className="empty">
           <h3>{EMPTY[kind].title}</h3>
