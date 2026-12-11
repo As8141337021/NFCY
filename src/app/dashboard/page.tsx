@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { db } from '@/lib/db';
 import { requireUserOrRedirect } from '@/lib/guards';
-import { editorInclude, completion, type FullProfile } from '@/lib/profile';
+import { completion } from '@/lib/profile';
 import { totals } from '@/lib/analytics';
 import { profileUrl } from '@/lib/qr';
 import { rupees } from '@/lib/money';
@@ -35,14 +35,19 @@ const ORDER_LABEL: Record<string, string> = {
 export default async function Overview() {
   const user = await requireUserOrRedirect('/dashboard');
 
-  const profiles = (await db.profile.findMany({
-    where: { userId: user.id },
-    include: editorInclude,
-    orderBy: { createdAt: 'asc' },
-  })) as FullProfile[];
-
-  const primary = profiles[0] ?? null;
-  const profileIds = profiles.map((p) => p.id);
+  const [profiles, primary] = await Promise.all([
+    db.profile.findMany({where:{userId:user.id},select:{id:true}}),
+    db.profile.findFirst({
+      where:{userId:user.id},orderBy:{createdAt:'asc'},
+      select:{id:true,username:true,status:true,photoId:true,designation:true,bio:true,phone:true,whatsapp:true,mapsUrl:true,coverId:true,
+        businesses:{select:{name:true,mapsUrl:true}},
+        socialLinks:{take:1,select:{id:true}},
+        products:{take:1,select:{id:true}},
+        services:{take:1,select:{id:true}},
+      },
+    }),
+  ]);
+  const profileIds = profiles.map(p=>p.id);
 
   const [stats, cards, orders, subscription, newLeads] = await Promise.all([
     totals(profileIds, 30),

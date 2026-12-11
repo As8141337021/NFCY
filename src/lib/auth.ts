@@ -1,5 +1,6 @@
 import 'server-only';
 import bcrypt from 'bcryptjs';
+import { cache } from 'react';
 import { cookies, headers } from 'next/headers';
 import type { Role, User } from '@prisma/client';
 import { db } from './db';
@@ -84,7 +85,8 @@ export async function destroySession(token: string) {
 export type SessionUser = Pick<User, 'id' | 'email' | 'name' | 'role' | 'status' | 'emailVerified' | 'organizationId'>;
 
 /** The signed-in user, or null. Safe to call anywhere on the server. */
-export async function currentUser(): Promise<SessionUser | null> {
+// React cache is scoped to a server render, not shared between users or requests.
+export const currentUser = cache(async (): Promise<SessionUser | null> => {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (!token) return null;
@@ -108,7 +110,7 @@ export async function currentUser(): Promise<SessionUser | null> {
   }
   if (session.user.status !== 'ACTIVE') return null;
   return session.user;
-}
+});
 
 // ============================================================
 // AUTHORISATION

@@ -3,23 +3,25 @@ import type { Prisma } from '@prisma/client';
 import { db } from './db';
 import { assetUrl } from './storage';
 
+// Profile views only need asset metadata; never load image/PDF bytea in profile queries.
+const assetMetadata = { select: { id: true, externalUrl: true, bytes: true } } as const;
 export const profileInclude = {
-  photo: true,
-  cover: true,
-  businesses: { where: { active: true }, orderBy: { position: 'asc' }, include: { logo: true } },
-  affiliations: { orderBy: { position: 'asc' }, include: { logo: true } },
+  photo: assetMetadata,
+  cover: assetMetadata,
+  businesses: { where: { active: true }, orderBy: { position: 'asc' }, include: { logo: assetMetadata } },
+  affiliations: { orderBy: { position: 'asc' }, include: { logo: assetMetadata } },
   socialLinks: { orderBy: { position: 'asc' } },
-  products: { where: { active: true }, orderBy: { position: 'asc' }, include: { image: true } },
-  services: { where: { active: true }, orderBy: { position: 'asc' }, include: { image: true } },
-  gallery: { orderBy: { position: 'asc' }, include: { media: true } },
-  documents: { orderBy: { position: 'asc' }, include: { file: true } },
+  products: { where: { active: true }, orderBy: { position: 'asc' }, include: { image: assetMetadata } },
+  services: { where: { active: true }, orderBy: { position: 'asc' }, include: { image: assetMetadata } },
+  gallery: { orderBy: { position: 'asc' }, include: { media: assetMetadata } },
+  documents: { orderBy: { position: 'asc' }, include: { file: assetMetadata } },
 } satisfies Prisma.ProfileInclude;
 
 export const editorInclude = {
   ...profileInclude,
-  businesses: { orderBy: { position: 'asc' }, include: { logo: true } },
-  products: { orderBy: { position: 'asc' }, include: { image: true } },
-  services: { orderBy: { position: 'asc' }, include: { image: true } },
+  businesses: { orderBy: { position: 'asc' }, include: { logo: assetMetadata } },
+  products: { orderBy: { position: 'asc' }, include: { image: assetMetadata } },
+  services: { orderBy: { position: 'asc' }, include: { image: assetMetadata } },
 } satisfies Prisma.ProfileInclude;
 
 export type FullProfile = Prisma.ProfileGetPayload<{ include: typeof editorInclude }>;
@@ -273,7 +275,11 @@ export function redactForPublic(v: ProfileView): ProfileView {
   };
 }
 
-export function completion(p: FullProfile): { percent: number; steps: CompletionStep[] } {
+export type CompletionProfile = Pick<FullProfile, 'photoId'|'designation'|'bio'|'phone'|'whatsapp'|'mapsUrl'|'coverId'|'status'> & {
+  businesses: Array<{name:string;mapsUrl:string|null}>;
+  socialLinks: readonly unknown[]; products: readonly unknown[]; services: readonly unknown[];
+};
+export function completion(p: CompletionProfile): { percent: number; steps: CompletionStep[] } {
   const anyBusiness = p.businesses.some((b) => b.name.trim().length > 0);
   const anyMaps = Boolean(p.mapsUrl) || p.businesses.some((b) => Boolean(b.mapsUrl));
 

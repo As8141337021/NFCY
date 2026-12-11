@@ -10,24 +10,12 @@ export const dynamic = 'force-dynamic';
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUserOrRedirect('/dashboard');
 
-  const profileIds = (
-    await db.profile.findMany({ where: { userId: user.id }, select: { id: true } })
-  ).map((p) => p.id);
-
-  // A staff account is not a customer. Without a profile of their own there is
-  // nothing here for them but an invitation to buy a card, which is confusing
-  // and, for the person running the shop, nonsense. Staff who do own a card and
-  // a profile keep the dashboard.
-  if (isStaff(user.role) && profileIds.length === 0) redirect('/admin');
-
-  const [newLeads, openOrders] = await Promise.all([
-    profileIds.length
-      ? db.lead.count({ where: { profileId: { in: profileIds }, status: 'NEW' } })
-      : Promise.resolve(0),
-    db.order.count({
-      where: { userId: user.id, status: { notIn: ['DELIVERED', 'ACTIVATED', 'CANCELLED'] } },
-    }),
+  const [hasProfile, newLeads, openOrders] = await Promise.all([
+    isStaff(user.role) ? db.profile.findFirst({where:{userId:user.id},select:{id:true}}) : Promise.resolve(true),
+    db.lead.count({where:{profile:{userId:user.id},status:'NEW'}}),
+    db.order.count({where:{userId:user.id,status:{notIn:['DELIVERED','ACTIVATED','CANCELLED']}}}),
   ]);
+  if (isStaff(user.role) && !hasProfile) redirect('/admin');
 
   const groups: NavGroup[] = [
     {

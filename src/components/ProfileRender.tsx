@@ -211,7 +211,7 @@ export default function ProfileRender({ p, mode, source }: Props) {
             <div className="pp-biz-card">
               <div className="pp-biz-main">
                 {b.logoUrl ? (
-                  <img src={b.logoUrl} alt={b.name} />
+                  <img src={b.logoUrl} alt={b.name} loading="lazy" decoding="async" />
                 ) : (
                   <span className="pp-org-mark" aria-hidden="true">{b.name.slice(0, 2).toUpperCase()}</span>
                 )}
@@ -337,7 +337,7 @@ export default function ProfileRender({ p, mode, source }: Props) {
                   rel="noopener"
                   onClick={(e) => { if (!s.bookingUrl) e.preventDefault(); else { guard(e); hit('CLICK_SERVICE', s.name); } }}
                 >
-                  {s.imageUrl ? <img src={s.imageUrl} alt="" /> : null}
+                  {s.imageUrl ? <img src={s.imageUrl} alt="" loading="lazy" decoding="async" /> : null}
                   <span className="grow">
                     <b>{s.name}</b>
                     {s.description ? <p>{s.description}</p> : null}
@@ -359,7 +359,7 @@ export default function ProfileRender({ p, mode, source }: Props) {
                   key={x.id}
                   className="pp-card"
                 >
-                  {x.imageUrl ? <img src={x.imageUrl} alt="" /> : null}
+                  {x.imageUrl ? <img src={x.imageUrl} alt="" loading="lazy" decoding="async" /> : null}
                   <span className="grow">
                     <b>{x.name}</b>
                     {x.description ? <p>{x.description}</p> : null}
@@ -390,7 +390,7 @@ export default function ProfileRender({ p, mode, source }: Props) {
                 const inner = (
                   <>
                     {a.logoUrl ? (
-                      <img src={a.logoUrl} alt="" />
+                      <img src={a.logoUrl} alt="" loading="lazy" decoding="async" />
                     ) : (
                       <span className="pp-org-mark" aria-hidden="true">
                         {a.name.slice(0, 2).toUpperCase()}
@@ -554,7 +554,7 @@ function OtherBusiness({
     <div className="pp-biz">
       <div className="pp-biz-head">
         {biz.logoUrl ? (
-          <img src={biz.logoUrl} alt="" />
+          <img src={biz.logoUrl} alt="" loading="lazy" decoding="async" />
         ) : (
           <span className="pp-org-mark" aria-hidden="true">{biz.name.slice(0, 2).toUpperCase()}</span>
         )}

@@ -140,20 +140,16 @@ export async function totals(profileIds: string[], days: Range) {
     return { views: 0, taps: 0, scans: 0, clicks: 0, leads: 0, uniqueVisitors: 0, byType: {} as Record<string, number> };
   }
   const from = since(days);
-  const grouped = await db.analyticsEvent.groupBy({
-    by: ['type'],
-    where: { profileId: { in: profileIds }, createdAt: { gte: from } },
-    _count: { _all: true },
-  });
-
+  const [grouped, uniques] = await Promise.all([
+    db.analyticsEvent.groupBy({
+      by: ['type'], where: { profileId: { in: profileIds }, createdAt: { gte: from } }, _count: { _all: true },
+    }),
+    db.analyticsEvent.groupBy({
+      by: ['visitorHash'], where: { profileId: { in: profileIds }, createdAt: { gte: from }, type: 'PROFILE_VIEW' },
+    }),
+  ]);
   const byType: Record<string, number> = {};
   for (const g of grouped) byType[g.type] = g._count._all;
-
-  const uniques = await db.analyticsEvent.findMany({
-    where: { profileId: { in: profileIds }, createdAt: { gte: from }, type: 'PROFILE_VIEW' },
-    select: { visitorHash: true },
-    distinct: ['visitorHash'],
-  });
 
   const clicks = CLICK_TYPES.reduce((n, t) => n + (byType[t] ?? 0), 0);
 
