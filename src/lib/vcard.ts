@@ -16,6 +16,7 @@ type VCardInput = {
   /** YYYY-MM-DD, and only when the person chose to share it. */
   birthday?: string | null;
   profileUrl: string;
+  photoJpeg?: Uint8Array | null;
 };
 
 /** RFC 6350: backslash, newline, comma and semicolon all have to be escaped. */
@@ -68,6 +69,7 @@ export function buildVCard(p: VCardInput): string {
   // BDAY is what puts the date into the phone's own birthday reminders
   if (p.birthday) lines.push(`BDAY:${p.birthday}`);
 
+  if (p.photoJpeg?.length) lines.push(`PHOTO;ENCODING=b;TYPE=JPEG:${Buffer.from(p.photoJpeg).toString('base64')}`);
   lines.push(`REV:${new Date().toISOString()}`);
   lines.push('END:VCARD');
 

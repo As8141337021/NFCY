@@ -36,7 +36,7 @@ const TABS = [
 type TabId = (typeof TABS)[number]['id'];
 
 
-const ACCENTS = ['#34E0F0', '#7C5CFF', '#4ADE80', '#F5A524', '#FF6B6B', '#D9B06A', '#FF7AC6', '#5B8DEF'];
+const ACCENTS = ['#34E0F0', '#7C5CFF', '#4ADE80', '#F5A524', '#FF6B6B', '#D9B06A', '#FF7AC6', '#5B8DEF', '#FF0080', '#0055FF', '#FFB800', '#FF4D28', '#00B7A8', '#82D900'];
 
 type Details = {
   fullName: string; designation: string; company: string; bio: string;
@@ -413,7 +413,7 @@ export default function ProfileBuilder({
                         <span className="theme-sample-button" style={{ background: details.accentColor }} />
                         <span className="theme-sample-line" />
                       </span>
-                      <strong>{({light:'White',dark:'Black',ocean:'Ocean blue',lavender:'Lavender',peach:'Sunset peach',emerald:'Emerald'})[theme]}</strong>
+                      <strong>{({light:'White',dark:'Black',ocean:'Ocean blue',lavender:'Lavender',peach:'Sunset peach',emerald:'Emerald',royal:'Royal blue',magenta:'Electric pink',sunshine:'Sunshine yellow',coral:'Coral red',teal:'Tropical teal',lime:'Lime green'})[theme]}</strong>
                       <small>{theme === 'light' ? 'Clean & elegant' : theme === 'dark' ? 'Bold & premium' : 'Bright & expressive'}</small>
                     </button>
                   ))}

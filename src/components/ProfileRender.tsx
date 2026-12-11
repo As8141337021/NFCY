@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ProfileView, BusinessView } from '@/lib/profile';
 import { profileDesign } from '@/lib/profile-design';
 import { api, rupees } from '@/lib/client';
@@ -52,6 +52,7 @@ function readableInk(hex: string): string {
 
 export default function ProfileRender({ p, mode, source }: Props) {
   const live = mode === 'live';
+  const photoDialog = useRef<HTMLDialogElement>(null);
   const accent = p.accentColor || '#34E0F0';
   const design = profileDesign(p.template);
 
@@ -107,7 +108,17 @@ export default function ProfileRender({ p, mode, source }: Props) {
 
       <div className="pp-body">
         {p.photoUrl ? (
-          <img className="pp-avatar" src={p.photoUrl} alt={p.fullName} />
+          <>
+            <button type="button" className="pp-avatar pp-avatar-button" aria-label={`View full photo of ${p.fullName}`} onClick={() => photoDialog.current?.showModal()}>
+              <img src={p.photoUrl} alt={p.fullName} />
+            </button>
+            <dialog ref={photoDialog} className="pp-photo-dialog" aria-label={`Photo of ${p.fullName}`} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+              <div className="pp-photo-content">
+                <button type="button" className="btn btn-quiet" onClick={() => photoDialog.current?.close()} autoFocus aria-label="Close photo">✕</button>
+                <img src={p.photoUrl} alt={p.fullName} loading="lazy" />
+              </div>
+            </dialog>
+          </>
         ) : (
           <div className="pp-avatar" aria-hidden="true">{initials || '?'}</div>
         )}
