@@ -52,12 +52,15 @@ function sampleTime(file: Buffer, box: Box): number {
 }
 
 /** Reads MP4 movie and track timings without running an external video process. */
-export function mp4Duration(file: Buffer): number | null {
+export function inspectMp4(file: Buffer):
+  | { seconds: number; hevc: boolean }
+  | { issue: 'codec' | 'fragmented' }
+  | null {
   try {
     const root = boxes(file, 0, file.length);
     const movie = root.find((box) => box.type === 'moov');
-    if (root[0]?.type !== 'ftyp' || !movie || !root.some((box) => box.type === 'mdat') ||
-        root.some((box) => box.type === 'moof') || child(file, movie, 'mvex')) return null;
+    if (root[0]?.type !== 'ftyp' || !movie || !root.some((box) => box.type === 'mdat')) return null;
+    if (root.some((box) => box.type === 'moof') || child(file, movie, 'mvex')) return { issue: 'fragmented' };
     const header = child(file, movie, 'mvhd');
     if (!header) return null;
     const movieTime = timing(file, header);
@@ -65,6 +68,7 @@ export function mp4Duration(file: Buffer): number | null {
     if (!tracks.length || tracks.length > 8) return null;
     const quickTime = root[0].end - root[0].start >= 8 && file.toString('ascii', root[0].start, root[0].start + 4) === 'qt  ';
     let hasVideo = false;
+    let hevc = false;
     let seconds = movieTime.duration / movieTime.scale;
     for (const track of tracks) {
       const media = child(file, track, 'mdia');
@@ -81,19 +85,21 @@ export function mp4Duration(file: Buffer): number | null {
       if (!mediaHeader || !samples || !formats || formats.end - formats.start < 8) return null;
       if (kind === 'vide') {
         const codecs = boxes(file, formats.start + 8, formats.end);
-        if (!codecs.length || codecs.some((codec) => codec.type !== 'avc1' && codec.type !== 'avc3')) return null;
+        if (!codecs.length) return null;
+        if (codecs.some((codec) => !['avc1', 'avc3', 'hvc1', 'hev1'].includes(codec.type))) return { issue: 'codec' };
+        hevc ||= codecs.some((codec) => codec.type === 'hvc1' || codec.type === 'hev1');
         hasVideo = true;
       }
       if (kind === 'soun' && quickTime) {
         const codecs = boxes(file, formats.start + 8, formats.end);
-        if (!codecs.length || codecs.some((codec) => codec.type !== 'mp4a')) return null;
+        if (!codecs.length || codecs.some((codec) => codec.type !== 'mp4a')) return { issue: 'codec' };
       }
       const trackTime = timing(file, mediaHeader);
       const rawSeconds = Math.max(trackTime.duration, sampleTime(file, samples)) / trackTime.scale;
       // AAC priming/padding can extend raw audio slightly beyond the movie timeline.
       seconds = Math.max(seconds, kind === 'soun' && rawSeconds <= seconds + 0.05 ? seconds : rawSeconds);
     }
-    return hasVideo && seconds > 0 ? seconds : null;
+    return hasVideo && seconds > 0 ? { seconds, hevc } : null;
   } catch {
     return null;
   }

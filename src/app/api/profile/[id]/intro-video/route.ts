@@ -2,7 +2,7 @@ import { db } from '@/lib/db';
 import { handler, ok, rateLimit } from '@/lib/api';
 import { currentUser, HttpError, isStaff, requireProfileAccess, requireUser } from '@/lib/auth';
 import { INTRO_CHUNK_BYTES, INTRO_FORMAT_HINT, MAX_INTRO_BYTES, MAX_INTRO_CHUNKS, MAX_INTRO_MB, MAX_INTRO_SECONDS } from '@/lib/intro-video';
-import { mp4Duration } from '@/lib/mp4-duration';
+import { inspectMp4 } from '@/lib/mp4-duration';
 import { webmDuration } from '@/lib/webm-duration';
 import type { Prisma } from '@prisma/client';
 
@@ -45,12 +45,22 @@ export const POST = handler(async (request, context: Context) => {
     const video = Buffer.concat(ids.map((part) => byId.get(part)!));
     const webm = video.length >= 4 && video.readUInt32BE(0) === 0x1a45dfa3;
     const mimeType = webm ? 'video/webm' : 'video/mp4';
-    const duration = webm ? webmDuration(video) : mp4Duration(video);
+    const mp4 = webm ? null : inspectMp4(video);
+    const issue = mp4 && 'issue' in mp4 ? mp4.issue : null;
+    const mp4Info = mp4 && 'seconds' in mp4 ? mp4 : null;
+    const duration = webm ? webmDuration(video) : mp4Info?.seconds ?? null;
     if (duration === null || duration > MAX_INTRO_SECONDS) {
       await db.mediaAsset.deleteMany({ where });
-      throw new HttpError(422, duration === null
-        ? `Choose a playable video: ${INTRO_FORMAT_HINT}.`
-        : 'Your intro must be 30 seconds or less.');
+      if (issue === 'fragmented') {
+        throw new HttpError(422, 'This is a fragmented MP4. Export it as a standard MP4, then upload again.', 'fragmented_mp4');
+      }
+      if (issue === 'codec') {
+        throw new HttpError(422, 'This video uses an unsupported encoding. Export as H.264 MP4 for the widest playback support.', 'unsupported_codec');
+      }
+      if (duration === null) {
+        throw new HttpError(422, `The server could not read this video. Try ${INTRO_FORMAT_HINT}.`, 'invalid_video');
+      }
+      throw new HttpError(422, `This video is ${duration.toFixed(3)} seconds. Trim it to ${MAX_INTRO_SECONDS} seconds or less.`, 'video_too_long');
     }
 
     const assetId = await db.$transaction(async (tx) => {
@@ -65,7 +75,7 @@ export const POST = handler(async (request, context: Context) => {
       if (oldId) await tx.mediaAsset.deleteMany({ where: { id: oldId, driver: videoDriver } });
       return asset.id;
     }, { timeout: 25000 });
-    return ok({ introVideoUrl: `/api/profile/${id}/intro-video?v=${assetId}` });
+    return ok({ introVideoUrl: `/api/profile/${id}/intro-video?v=${assetId}`, hevc: mp4Info?.hevc ?? false });
   }
 
   const form = await request.formData().catch(() => null);
