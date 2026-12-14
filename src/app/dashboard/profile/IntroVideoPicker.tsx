@@ -2,12 +2,16 @@
 
 import { useId, useState } from 'react';
 import { api } from '@/lib/client';
-import { INTRO_CHUNK_BYTES, MAX_INTRO_BYTES, MAX_INTRO_SECONDS } from '@/lib/intro-video';
+import { INTRO_CHUNK_BYTES, INTRO_FORMAT_HINT, MAX_INTRO_BYTES, MAX_INTRO_MB, MAX_INTRO_SECONDS } from '@/lib/intro-video';
 
 function readDuration(file: File): Promise<number> {
   return new Promise((resolve) => {
     const media = document.createElement('video');
-    const url = URL.createObjectURL(file);
+    // Modern H.264 MOV files use the same video demuxer as MP4.
+    const source = /\.mov$/i.test(file.name) || file.type === 'video/quicktime'
+      ? file.slice(0, file.size, 'video/mp4')
+      : file;
+    const url = URL.createObjectURL(source);
     const timer = window.setTimeout(() => finish(NaN), 8000);
     function finish(duration: number) {
       window.clearTimeout(timer);
@@ -41,9 +45,9 @@ export default function IntroVideoPicker({ profileId, url, onChanged }: {
     setError('');
     setMessage('');
     try {
-      if (!file.size || file.size > MAX_INTRO_BYTES) throw new Error('Choose an MP4 video up to 24 MB.');
+      if (!file.size || file.size > MAX_INTRO_BYTES) throw new Error(`Choose a video up to ${MAX_INTRO_MB} MB.`);
       const duration = await readDuration(file);
-      if (!Number.isFinite(duration) || duration <= 0) throw new Error('Choose a playable MP4 video encoded as H.264.');
+      if (!Number.isFinite(duration) || duration <= 0) throw new Error(`Choose a playable video: ${INTRO_FORMAT_HINT}.`);
       if (duration > MAX_INTRO_SECONDS) throw new Error('Trim your video to 30 seconds or less.');
       const ids: string[] = [];
       for (let offset = 0; offset < file.size; offset += INTRO_CHUNK_BYTES) {
@@ -84,9 +88,9 @@ export default function IntroVideoPicker({ profileId, url, onChanged }: {
   return (
     <div className="field">
       <label htmlFor={inputId}>Business intro video (optional)</label>
-      <p className="muted small" id={`${inputId}-hint`}>Introduce yourself and your business in up to 30 seconds. MP4 (H.264), up to 24 MB. Uploads save automatically.</p>
+      <p className="muted small" id={`${inputId}-hint`}>Introduce yourself and your business in up to 30 seconds. {INTRO_FORMAT_HINT}, up to {MAX_INTRO_MB} MB. Uploads save automatically.</p>
       {url ? <video className="pp-intro-video" src={url} controls playsInline preload="none" aria-label="Current business intro video" /> : null}
-      <input id={inputId} type="file" accept="video/mp4,.mp4" disabled={busy} aria-describedby={`${inputId}-hint`}
+      <input id={inputId} type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" disabled={busy} aria-describedby={`${inputId}-hint`}
         onChange={(event) => {
           const file = event.currentTarget.files?.[0];
           event.currentTarget.value = '';

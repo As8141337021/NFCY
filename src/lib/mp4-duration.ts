@@ -63,6 +63,7 @@ export function mp4Duration(file: Buffer): number | null {
     const movieTime = timing(file, header);
     const tracks = boxes(file, movie.start, movie.end).filter((box) => box.type === 'trak');
     if (!tracks.length || tracks.length > 8) return null;
+    const quickTime = root[0].end - root[0].start >= 8 && file.toString('ascii', root[0].start, root[0].start + 4) === 'qt  ';
     let hasVideo = false;
     let seconds = movieTime.duration / movieTime.scale;
     for (const track of tracks) {
@@ -82,6 +83,10 @@ export function mp4Duration(file: Buffer): number | null {
         const codecs = boxes(file, formats.start + 8, formats.end);
         if (!codecs.length || codecs.some((codec) => codec.type !== 'avc1' && codec.type !== 'avc3')) return null;
         hasVideo = true;
+      }
+      if (kind === 'soun' && quickTime) {
+        const codecs = boxes(file, formats.start + 8, formats.end);
+        if (!codecs.length || codecs.some((codec) => codec.type !== 'mp4a')) return null;
       }
       const trackTime = timing(file, mediaHeader);
       const rawSeconds = Math.max(trackTime.duration, sampleTime(file, samples)) / trackTime.scale;

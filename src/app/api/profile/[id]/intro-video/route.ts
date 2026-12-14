@@ -1,8 +1,9 @@
 import { db } from '@/lib/db';
 import { handler, ok, rateLimit } from '@/lib/api';
 import { currentUser, HttpError, isStaff, requireProfileAccess, requireUser } from '@/lib/auth';
-import { INTRO_CHUNK_BYTES, MAX_INTRO_BYTES, MAX_INTRO_SECONDS } from '@/lib/intro-video';
+import { INTRO_CHUNK_BYTES, INTRO_FORMAT_HINT, MAX_INTRO_BYTES, MAX_INTRO_CHUNKS, MAX_INTRO_MB, MAX_INTRO_SECONDS } from '@/lib/intro-video';
 import { mp4Duration } from '@/lib/mp4-duration';
+import { webmDuration } from '@/lib/webm-duration';
 import type { Prisma } from '@prisma/client';
 
 export const runtime = 'nodejs';
@@ -30,7 +31,7 @@ export const POST = handler(async (request, context: Context) => {
   if (request.headers.get('content-type')?.startsWith('application/json')) {
     const body = await request.json().catch(() => null);
     const ids: unknown = body?.ids;
-    if (!Array.isArray(ids) || !ids.length || ids.length > MAX_INTRO_BYTES / INTRO_CHUNK_BYTES ||
+    if (!Array.isArray(ids) || !ids.length || ids.length > MAX_INTRO_CHUNKS ||
         new Set(ids).size !== ids.length || ids.some((part) => typeof part !== 'string' || !/^[a-f0-9-]{36}$/i.test(part))) {
       throw new HttpError(400, 'The upload is incomplete. Please upload the video again.');
     }
@@ -38,15 +39,17 @@ export const POST = handler(async (request, context: Context) => {
     const chunks = await db.mediaAsset.findMany({ where, select: { id: true, bytes: true, data: true } });
     if (chunks.length !== ids.length || chunks.some((chunk) => !chunk.data) ||
         chunks.reduce((total, chunk) => total + chunk.bytes, 0) > MAX_INTRO_BYTES) {
-      throw new HttpError(400, 'The upload is incomplete or exceeds 24 MB.');
+      throw new HttpError(400, `The upload is incomplete or exceeds ${MAX_INTRO_MB} MB.`);
     }
     const byId = new Map(chunks.map((chunk) => [chunk.id, chunk.data!]));
     const video = Buffer.concat(ids.map((part) => byId.get(part)!));
-    const duration = mp4Duration(video);
+    const webm = video.length >= 4 && video.readUInt32BE(0) === 0x1a45dfa3;
+    const mimeType = webm ? 'video/webm' : 'video/mp4';
+    const duration = webm ? webmDuration(video) : mp4Duration(video);
     if (duration === null || duration > MAX_INTRO_SECONDS) {
       await db.mediaAsset.deleteMany({ where });
       throw new HttpError(422, duration === null
-        ? 'Choose a playable MP4 video encoded as H.264.'
+        ? `Choose a playable video: ${INTRO_FORMAT_HINT}.`
         : 'Your intro must be 30 seconds or less.');
     }
 
@@ -55,7 +58,7 @@ export const POST = handler(async (request, context: Context) => {
       const consumed = await tx.mediaAsset.deleteMany({ where });
       if (consumed.count !== ids.length) throw new HttpError(409, 'The upload was already used. Refresh to see your saved video.');
       const asset = await tx.mediaAsset.create({
-        data: { ownerId: user.id, driver: videoDriver, mimeType: 'video/mp4', bytes: video.length, data: video },
+        data: { ownerId: user.id, driver: videoDriver, mimeType, bytes: video.length, data: video },
         select: { id: true },
       });
       await tx.profile.update({ where: { id }, data: { introVideoId: asset.id } });
@@ -116,7 +119,7 @@ const serve = handler(async (request, context: Context) => {
   const { id } = await context.params;
   const profile = await db.profile.findUnique({
     where: { id },
-    select: { status: true, userId: true, introVideo: { select: { id: true, bytes: true, driver: true } } },
+    select: { status: true, userId: true, introVideo: { select: { id: true, bytes: true, driver: true, mimeType: true } } },
   });
   const asset = profile?.introVideo;
   if (!profile || !asset || asset.driver !== videoDriver) return new Response(null, { status: 404 });
@@ -133,7 +136,7 @@ const serve = handler(async (request, context: Context) => {
 
   const length = range.end - range.start + 1;
   const headers = new Headers({
-    'content-type': 'video/mp4',
+    'content-type': asset.mimeType === 'video/webm' ? 'video/webm' : 'video/mp4',
     'content-length': String(length),
     'accept-ranges': 'bytes',
     'cache-control': 'private, no-store',
