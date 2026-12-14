@@ -62,6 +62,8 @@ export default function ProfileRender({ p, mode, source }: Props) {
   const design = profileDesign(p.template);
   const accent = profileAccent(design.theme, p.accentColor);
 
+  const products = p.products.filter((product) => product.active);
+  const gallery = p.gallery.filter((item) => item.url);
   const active = p.businesses.filter((b) => b.active);
   // the one a visitor meets first, then everything else they also run
   const b = active.find((x) => x.isPrimary) ?? active[0] ?? null;
@@ -110,7 +112,9 @@ export default function ProfileRender({ p, mode, source }: Props) {
         } as React.CSSProperties
       }
     >
-      <div className="pp-cover">{p.coverUrl ? <img src={p.coverUrl} alt="" /> : null}</div>
+      <div className={p.coverUrl ? 'pp-cover pp-cover-photo' : 'pp-cover'}>
+        {p.coverUrl ? <img src={p.coverUrl} alt="" /> : null}
+      </div>
 
       <div className="pp-body">
         {p.photoUrl ? (
@@ -350,36 +354,37 @@ export default function ProfileRender({ p, mode, source }: Props) {
           </section>
         )}
 
-        {p.products.filter((x) => x.active).length > 0 && (
+        {products.length > 0 && (
           <section className="pp-section">
             <h2>Products</h2>
-            <div className="stack-sm">
-              {p.products.filter((x) => x.active).map((x) => (
-                <div
-                  key={x.id}
-                  className="pp-card"
-                >
-                  {x.imageUrl ? <img src={x.imageUrl} alt="" loading="lazy" decoding="async" /> : null}
-                  <span className="grow">
-                    <b>{x.name}</b>
-                    {x.description ? <p>{x.description}</p> : null}
-                  </span>
-                  {x.priceMinor != null ? <span className="pp-price">{rupees(x.priceMinor)}</span> : null}
-                {x.url ? <a className="btn btn-accent pp-buy" href={x.url} target="_blank" rel="noopener noreferrer" onClick={(e) => { guard(e); hit('CLICK_PRODUCT', x.name); }}>{x.buttonLabel || 'Buy now'}</a> : null}
-                </div>
+            <div className="pp-products">
+              {products.map((product) => (
+                <article key={product.id} className="pp-product">
+                  <div className="pp-product-image">
+                    {product.imageUrl ? (
+                      <img src={product.imageUrl} alt="" loading="lazy" decoding="async" />
+                    ) : (
+                      <span aria-hidden="true">{product.name.trim().slice(0, 1).toUpperCase()}</span>
+                    )}
+                  </div>
+                  <div className="pp-product-info">
+                    <h3>{product.name}</h3>
+                    {product.description ? <p>{product.description}</p> : null}
+                    {product.priceMinor != null ? <span className="pp-price">{rupees(product.priceMinor)}</span> : null}
+                    {product.url ? (
+                      <a className="btn btn-accent pp-buy" href={product.url} target="_blank" rel="noopener noreferrer"
+                        onClick={(event) => { guard(event); hit('CLICK_PRODUCT', product.name); }}>
+                        {product.buttonLabel || 'Buy now'}
+                      </a>
+                    ) : null}
+                  </div>
+                </article>
               ))}
             </div>
           </section>
         )}
 
-        {p.gallery.length > 0 && (
-          <section className="pp-section">
-            <h2>Gallery</h2>
-            <div className="pp-gallery">
-              {p.gallery.map((g) => (g.url ? <img key={g.id} src={g.url} alt={g.caption ?? ''} loading="lazy" /> : null))}
-            </div>
-          </section>
-        )}
+        {gallery.length > 0 ? <ProfileGallery items={gallery} /> : null}
 
         {/* networking bodies: BNI, Rotary, a chamber of commerce */}
         {p.affiliations.length > 0 && (
@@ -536,6 +541,57 @@ export default function ProfileRender({ p, mode, source }: Props) {
 }
 
 /** A second or third venture, with its own logo and its own way to reach it. */
+function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
+  const headingId = useId();
+  const track = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const current = Math.min(index, items.length - 1);
+
+  function goTo(slide: number) {
+    const element = track.current;
+    if (!element || slide < 0 || slide >= items.length) return;
+    element.scrollTo({
+      left: slide * element.clientWidth,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
+
+  return (
+    <section className="pp-section" aria-labelledby={headingId}>
+      <h2 id={headingId}>Photos</h2>
+      <div
+        className="pp-photo-slider" ref={track}
+        tabIndex={items.length > 1 ? 0 : undefined}
+        onScroll={({ currentTarget }) => {
+          if (currentTarget.clientWidth) {
+            setIndex(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth));
+          }
+        }}
+        onKeyDown={(event) => {
+          const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+          if (direction) {
+            event.preventDefault();
+            goTo(current + direction);
+          }
+        }}
+      >
+        {items.map((item, i) => (
+          <figure className="pp-photo-slide" key={item.id}>
+            <img src={item.url ?? undefined} alt={item.caption || `Profile photo ${i + 1}`} loading="lazy" decoding="async" />
+          </figure>
+        ))}
+      </div>
+      {items.length > 1 ? (
+        <div className="pp-photo-controls">
+          <button type="button" className="btn btn-ghost" aria-label="Previous photo" disabled={current === 0} onClick={() => goTo(current - 1)}>‹</button>
+          <span aria-live="polite" aria-atomic="true">{current + 1} / {items.length}</span>
+          <button type="button" className="btn btn-ghost" aria-label="Next photo" disabled={current === items.length - 1} onClick={() => goTo(current + 1)}>›</button>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 function OtherBusiness({
   biz,
   live,
