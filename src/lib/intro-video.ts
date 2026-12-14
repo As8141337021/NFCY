@@ -1,4 +1,4 @@
-export const MAX_INTRO_SECONDS = 30;
+export const MAX_INTRO_SECONDS = 35;
 export const MAX_INTRO_MB = 35;
 export const MAX_INTRO_BYTES = MAX_INTRO_MB * 1024 * 1024;
 export const INTRO_CHUNK_BYTES = 3 * 1024 * 1024;
