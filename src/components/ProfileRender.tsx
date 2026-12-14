@@ -101,7 +101,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
 
   return (
     <div
-      className={`pp pp-${design.theme} pp-template-${design.template}${live ? '' : ' pp-preview'}`}
+      className={`pp pp-${design.theme} pp-template-${design.template} profile-type-${design.resolvedTypography}${live ? '' : ' pp-preview'}`}
       style={
         {
           // the whole profile, buttons included, takes the colour they picked

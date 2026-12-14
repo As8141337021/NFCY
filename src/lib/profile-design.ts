@@ -26,13 +26,55 @@ export const PROFILE_PALETTES: Record<ProfileTheme, {name:string; description:st
 export function profileAccent(theme: ProfileTheme, saved?: string | null) {
   return !saved || saved.toLowerCase() === '#34e0f0' ? PROFILE_PALETTES[theme].accent : saved;
 }
+export const PROFILE_TYPOGRAPHY = {
+  geometric: { label: 'Geometric', description: 'Space Grotesk · Manrope' },
+  editorial: { label: 'Editorial', description: 'Georgia · Manrope' },
+  minimal: { label: 'Minimal', description: 'System Sans' },
+  rounded: { label: 'Rounded', description: 'Manrope' },
+  expressive: { label: 'Expressive', description: 'Trebuchet · Manrope' },
+  mono: { label: 'Monospace', description: 'JetBrains Mono · Manrope' },
+  warm: { label: 'Warm Serif', description: 'Palatino · Manrope' },
+  refined: { label: 'Refined Serif', description: 'Garamond · Manrope' },
+  readable: { label: 'Wide Sans', description: 'Verdana · System Sans' },
+  classic: { label: 'Classic Serif', description: 'Times New Roman · Manrope' },
+  humanist: { label: 'Professional Sans', description: 'Arial · System Sans' },
+} as const;
+
+export type ProfileTypography = keyof typeof PROFILE_TYPOGRAPHY;
+export const PROFILE_TYPOGRAPHY_OPTIONS = Object.keys(PROFILE_TYPOGRAPHY) as ProfileTypography[];
+
+const TEMPLATE_TYPOGRAPHY: Record<typeof PROFILE_TEMPLATES[number][0], ProfileTypography> = {
+  corporate: 'geometric',
+  luxury: 'editorial',
+  minimal: 'minimal',
+  entrepreneur: 'rounded',
+  creative: 'expressive',
+  freelancer: 'mono',
+  restaurant: 'warm',
+  salon: 'refined',
+  realestate: 'readable',
+  jewellery: 'classic',
+  consultant: 'humanist',
+  professional: 'humanist',
+};
+
 export function profileDesign(value: string | null | undefined) {
-  const raw = value || 'corporate';
-  const theme: ProfileTheme = PROFILE_THEMES.find(t => raw.endsWith('-' + t)) ?? 'dark';
-  const requested = raw.replace(/-(light|dark|ocean|lavender|peach|emerald|royal|magenta|sunshine|coral|teal|lime)$/, '');
-  const template = PROFILE_TEMPLATES.find(([id]) => id === requested)?.[0] ?? 'corporate';
-  return { theme, template };
+  const [base, requestedFont] = (value || 'corporate').split('~', 2);
+  const suffix = PROFILE_THEMES.find((theme) => base.endsWith('-' + theme));
+  const requestedTemplate = suffix ? base.slice(0, -suffix.length - 1) : base;
+  const template = PROFILE_TEMPLATES.find(([id]) => id === requestedTemplate)?.[0] ?? 'corporate';
+  const typography = PROFILE_TYPOGRAPHY_OPTIONS.find((font) => font === requestedFont) ?? null;
+  return {
+    theme: suffix ?? 'dark',
+    template,
+    typography,
+    resolvedTypography: typography ?? TEMPLATE_TYPOGRAPHY[template],
+  };
 }
-export function profileTemplate(template: string, theme: ProfileTheme) {
-  return profileDesign(template).template + (theme === 'dark' ? '' : '-' + theme);
+
+/** A suffix is saved only for overrides. Older template strings use their template's default font. */
+export function profileTemplate(template: string, theme: ProfileTheme, typography = profileDesign(template).typography) {
+  return profileDesign(template).template
+    + (theme === 'dark' ? '' : '-' + theme)
+    + (typography ? '~' + typography : '');
 }

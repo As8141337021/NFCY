@@ -708,3 +708,37 @@ main:has(> .pp:not(.pp-preview)){background:color-mix(in srgb,var(--canvas) 94%,
 .pp-referral-title h2{font-size:1.15rem;overflow-wrap:anywhere}
 .pp-referral-text{width:100%;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text-primary);font:inherit}
 .pp-referral-actions{flex-wrap:wrap}
+
+/* Profile typography reuses site faces and device fonts, with no extra downloads. */
+.profile-type-geometric{--profile-heading:var(--display);--profile-weight:700;--profile-spacing:-.04em}
+.profile-type-editorial{--profile-heading:Georgia,"Times New Roman",serif;--profile-weight:500;--profile-spacing:-.025em}
+.profile-type-minimal{--profile-heading:system-ui,sans-serif;--profile-body:system-ui,sans-serif;--profile-weight:600;--profile-spacing:-.035em}
+.profile-type-rounded{--profile-heading:var(--body);--profile-weight:700;--profile-spacing:-.035em}
+.profile-type-expressive{--profile-heading:"Trebuchet MS","Gill Sans",var(--display);--profile-weight:700;--profile-spacing:-.025em}
+.profile-type-mono{--profile-heading:var(--mono);--profile-weight:500;--profile-spacing:-.055em}
+.profile-type-warm{--profile-heading:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;--profile-weight:600;--profile-spacing:-.025em}
+.profile-type-refined{--profile-heading:Garamond,"Hoefler Text","Times New Roman",serif;--profile-weight:500;--profile-spacing:-.015em}
+.profile-type-readable{--profile-heading:Verdana,Geneva,sans-serif;--profile-body:system-ui,sans-serif;--profile-weight:700;--profile-spacing:-.04em}
+.profile-type-classic{--profile-heading:"Times New Roman",Times,serif;--profile-weight:500;--profile-spacing:-.02em}
+.profile-type-humanist{--profile-heading:Arial,"Helvetica Neue",sans-serif;--profile-body:system-ui,sans-serif;--profile-weight:700;--profile-spacing:-.025em}
+
+.pp{font-family:var(--profile-body,var(--body))}
+.pp .pp-name,.pp .pp-section>h2,.pp .pp-product h3,.pp .pp-referral-title h2,.pp .pp-avatar,.theme-sample .theme-sample-name,.theme-sample .theme-sample-avatar{
+  font-family:var(--profile-heading,Georgia,serif);
+  font-weight:var(--profile-weight,500);
+  letter-spacing:var(--profile-spacing,-.025em);
+}
+.profile-type-label{font-size:1rem}
+.profile-type-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:8px}
+.profile-type-option{
+  display:grid;gap:5px;text-align:left;color:var(--text-primary);background:var(--panel);
+  min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;
+}
+.profile-type-option[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-muted)}
+.profile-type-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.profile-type-option small{color:var(--text-secondary);font-family:var(--profile-body,var(--body));font-size:.72rem}
+.profile-type-sample{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:var(--profile-heading,Georgia,serif);font-weight:var(--profile-weight,500);
+  letter-spacing:var(--profile-spacing,-.025em);font-size:1.18rem;
+}

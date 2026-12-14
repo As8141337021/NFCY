@@ -15,7 +15,7 @@ import QrPanel from './QrPanel';
 import IntroVideoPicker from './IntroVideoPicker';
 import { IconExternal } from '@/components/icons';
 import type { ProfileView } from '@/lib/profile';
-import { PROFILE_TEMPLATES, PROFILE_THEMES, PROFILE_PALETTES, profileAccent, profileDesign, profileTemplate } from '@/lib/profile-design';
+import { PROFILE_TEMPLATES, PROFILE_THEMES, PROFILE_PALETTES, PROFILE_TYPOGRAPHY, PROFILE_TYPOGRAPHY_OPTIONS, profileAccent, profileDesign, profileTemplate } from '@/lib/profile-design';
 
 type Completion = { percent: number; steps: Array<{ key: string; label: string; done: boolean; href: string }> };
 
@@ -102,6 +102,10 @@ export default function ProfileBuilder({
   const [publishing, setPublishing] = useState(false);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
+
+  const design = profileDesign(details.template);
+  const defaultTypography = profileDesign(design.template).resolvedTypography;
+  const typeSampleName = details.fullName.trim() || 'Alex Morgan';
 
   const savedDetails = useMemo(() => detailsFrom(profile), [profile]);
   const detailsDirty = useMemo(
@@ -425,9 +429,9 @@ export default function ProfileBuilder({
                 <label>Profile appearance</label>
                 <div className="profile-theme-options" role="group" aria-label="Profile appearance">
                   {PROFILE_THEMES.map((theme) => (
-                    <button key={theme} type="button" className="profile-theme-option" aria-pressed={profileDesign(details.template).theme === theme}
+                    <button key={theme} type="button" className="profile-theme-option" aria-pressed={design.theme === theme}
                       onClick={() => setDetails(d => ({ ...d, template: profileTemplate(d.template, theme), accentColor: PROFILE_PALETTES[theme].accent }))}>
-                      <span className={`theme-sample theme-sample-${theme}`} style={{'--sample-accent':PROFILE_PALETTES[theme].accent,'--sample-ink':PROFILE_PALETTES[theme].ink} as React.CSSProperties} aria-hidden="true">
+                      <span className={`theme-sample theme-sample-${theme} profile-type-${design.resolvedTypography}`} style={{'--sample-accent':PROFILE_PALETTES[theme].accent,'--sample-ink':PROFILE_PALETTES[theme].ink} as React.CSSProperties} aria-hidden="true">
                         <span className="theme-sample-cover"><span>NFCY</span></span>
                         <span className="theme-sample-avatar">AS</span>
                         <span className="theme-sample-name">Alex Morgan</span>
@@ -442,11 +446,40 @@ export default function ProfileBuilder({
                 </div>
                 <p className="hint">Choose a curated palette with a matching accent, then customise it if desired. Save to apply to your live profile.</p>
               </div>
-              <SelectField label="Template" value={profileDesign(details.template).template} onChange={(e) => setDetails(d => ({ ...d, template: profileTemplate(e.target.value, profileDesign(d.template).theme) }))} hint="Changes the styling without changing your card or profile URL.">
+              <SelectField label="Template" value={design.template} onChange={(event) => {
+                const template = event.target.value;
+                setDetails((draft) => {
+                  const current = profileDesign(draft.template);
+                  return { ...draft, template: profileTemplate(template, current.theme, current.typography) };
+                });
+              }} hint="Changes the styling without changing your card or profile URL.">
                 {PROFILE_TEMPLATES.map(([id, name]) => (
                   <option key={id} value={id}>{name}</option>
                 ))}
               </SelectField>
+
+              <div className="field">
+                <h2 className="profile-type-label" id="profile-type-label">Typography</h2>
+                <p className="hint" id="profile-type-hint">Use the template’s pairing or choose a font style for the name, headings and profile text.</p>
+                <div className="profile-type-options" role="group" aria-labelledby="profile-type-label" aria-describedby="profile-type-hint">
+                  {[null, ...PROFILE_TYPOGRAPHY_OPTIONS].map((font) => {
+                    const sample = font ?? defaultTypography;
+                    return (
+                      <button key={font ?? 'default'} type="button"
+                        className={`profile-type-option profile-type-${sample}`}
+                        aria-pressed={design.typography === font}
+                        onClick={() => setDetails((draft) => {
+                          const current = profileDesign(draft.template);
+                          return { ...draft, template: profileTemplate(current.template, current.theme, font) };
+                        })}>
+                        <span className="profile-type-sample" aria-hidden="true">{typeSampleName}</span>
+                        <strong>{font ? PROFILE_TYPOGRAPHY[font].label : 'Template default'}</strong>
+                        <small>{PROFILE_TYPOGRAPHY[sample].description}</small>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <div className="field">
                 <label>Accent colour</label>
