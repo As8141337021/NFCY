@@ -16,6 +16,7 @@ type Props = {
   mode: Mode;
   /** Live only: where the visitor came from, for the analytics. */
   source?: string | null;
+  shareUrl?: string;
 };
 
 const DAY_NAMES: Record<string, string> = {
@@ -50,7 +51,7 @@ function readableInk(hex: string): string {
   return onBlack >= onWhite ? '#06080C' : '#FFFFFF';
 }
 
-export default function ProfileRender({ p, mode, source }: Props) {
+export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
   const live = mode === 'live';
   const photoDialog = useRef<HTMLDialogElement>(null);
   const exchangeDialog = useRef<HTMLDialogElement>(null);
@@ -202,7 +203,19 @@ export default function ProfileRender({ p, mode, source }: Props) {
               <IconGlobe /> Website
             </a>
           ) : null}
+          {p.referralOffer && p.referralAudience && shareUrl ? (
+            <ReferralButton name={p.fullName} company={p.company || b?.name} offer={p.referralOffer}
+              audience={p.referralAudience} url={shareUrl} live={live} />
+          ) : null}
         </div>
+
+        {p.introVideoUrl ? (
+          <section className="pp-section">
+            <h2>Business introduction</h2>
+            <video className="pp-intro-video" src={p.introVideoUrl} controls playsInline preload="none"
+              poster={p.coverUrl ?? undefined} aria-label={`Business introduction by ${p.fullName}`} />
+          </section>
+        ) : null}
 
         {/* The main business, with everything that was entered for it.
             It used to render only when "About" was filled in, so a logo, a
@@ -541,6 +554,70 @@ export default function ProfileRender({ p, mode, source }: Props) {
 }
 
 /** A second or third venture, with its own logo and its own way to reach it. */
+function ReferralButton({ name, company, offer, audience, url, live }: {
+  name: string;
+  company?: string | null;
+  offer: string;
+  audience: string;
+  url: string;
+  live: boolean;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const [message, setMessage] = useState('');
+  const identity = company ? `${name} from ${company}` : name;
+  const text = `I’d like to introduce you to ${identity}.\n\nWhat they do: ${offer}\nWho they’d like to meet: ${audience}\n\nConnect with them: ${url}`;
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setMessage('Referral copied.');
+    } catch {
+      setMessage('Select and copy the introduction above.');
+    }
+  }
+
+  async function share() {
+    if (!navigator.share) {
+      await copy();
+      return;
+    }
+    try {
+      await navigator.share({ title: `Meet ${name}`, text });
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        setMessage('Sharing is unavailable. You can copy the referral instead.');
+      }
+    }
+  }
+
+  return (
+    <>
+      <button type="button" className="btn btn-ghost wide" onClick={() => { setMessage(''); dialog.current?.showModal(); }}>
+        Share me a referral
+      </button>
+      <dialog ref={dialog} className="pp-exchange-dialog" aria-labelledby={titleId}
+        onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+        <div className="pp-exchange-content">
+          <div className="row pp-referral-title">
+            <h2 id={titleId}>Introduce {name}</h2>
+            <button type="button" className="btn btn-quiet btn-sm" aria-label="Close referral" onClick={() => dialog.current?.close()}>✕</button>
+          </div>
+          <textarea className="pp-referral-text" aria-label="Referral introduction" value={text} readOnly rows={7} />
+          <div className="row pp-referral-actions">
+            {live ? <button type="button" className="btn btn-accent" onClick={() => void share()}>Share</button> : null}
+            <button type="button" className="btn btn-ghost" onClick={() => void copy()}>Copy introduction</button>
+            {live ? (
+              <a className="btn btn-ghost" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            ) : null}
+          </div>
+          {message ? <p role="status" className="muted small">{message}</p> : null}
+        </div>
+      </dialog>
+    </>
+  );
+}
+
 function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
   const headingId = useId();
   const track = useRef<HTMLDivElement>(null);

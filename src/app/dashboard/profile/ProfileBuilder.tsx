@@ -12,6 +12,7 @@ import BusinessList from './BusinessList';
 import AffiliationList from './AffiliationList';
 import DocumentList from './DocumentList';
 import QrPanel from './QrPanel';
+import IntroVideoPicker from './IntroVideoPicker';
 import { IconExternal } from '@/components/icons';
 import type { ProfileView } from '@/lib/profile';
 import { PROFILE_TEMPLATES, PROFILE_THEMES, PROFILE_PALETTES, profileAccent, profileDesign, profileTemplate } from '@/lib/profile-design';
@@ -40,6 +41,7 @@ const ACCENTS = ['#D3B782','#80633D','#B8CEE3','#526B7D','#775D80','#936555','#C
 
 type Details = {
   fullName: string; designation: string; company: string; bio: string;
+  referralOffer: string; referralAudience: string;
   dateOfBirth: string; showBirthday: boolean;
   phone: string; email: string; whatsapp: string; whatsappNote: string;
   website: string; address: string; mapsUrl: string; upiId: string; paymentNote: string;
@@ -53,6 +55,8 @@ const detailsFrom = (p: ProfileView): Details => ({
   designation: p.designation ?? '',
   company: p.company ?? '',
   bio: p.bio ?? '',
+  referralOffer: p.referralOffer ?? '',
+  referralAudience: p.referralAudience ?? '',
   dateOfBirth: p.dateOfBirth ?? '',
   showBirthday: p.showBirthday,
   phone: p.phone ?? '',
@@ -113,6 +117,8 @@ export default function ProfileBuilder({
       designation: details.designation || null,
       company: details.company || null,
       bio: details.bio || null,
+      referralOffer: details.referralOffer || null,
+      referralAudience: details.referralAudience || null,
       dateOfBirth: details.dateOfBirth || null,
       showBirthday: details.showBirthday,
       phone: details.phone || null,
@@ -296,6 +302,11 @@ export default function ProfileBuilder({
                 onPicked={(id) => saveImage('coverId', id)}
                 onCleared={() => saveImage('coverId', null)}
               />
+              <IntroVideoPicker
+                profileId={profile.id}
+                url={profile.introVideoUrl}
+                onChanged={(introVideoUrl) => setProfile((previous) => ({ ...previous, introVideoUrl }))}
+              />
               <TextField label="Full name" value={details.fullName} onChange={setD('fullName')} error={fields.fullName} required />
               <div className="form-grid-2">
                 <TextField label="Designation" value={details.designation} onChange={setD('designation')} placeholder="Interior Designer" error={fields.designation} />
@@ -379,7 +390,17 @@ export default function ProfileBuilder({
           )}
 
           {tab === 'networking' && (
-            <AffiliationList profileId={profile.id} profile={profile} onChanged={applyResult} />
+            <div className="form">
+              <div className="card form">
+                <h2>Share me a referral</h2>
+                <p className="muted small">Fill in both fields and save to give visitors a ready-to-share introduction. Clear either field to hide the button.</p>
+                <TextArea label="What you do" value={details.referralOffer} onChange={setD('referralOffer')}
+                  placeholder="We design and manufacture custom diamond jewellery." maxLength={220} error={fields.referralOffer} />
+                <TextArea label="Who you’d like to meet" value={details.referralAudience} onChange={setD('referralAudience')}
+                  placeholder="Jewellery retailers looking for a manufacturing partner." maxLength={220} error={fields.referralAudience} />
+              </div>
+              <AffiliationList profileId={profile.id} profile={profile} onChanged={applyResult} />
+            </div>
           )}
 
           {tab === 'socials' && <ItemList kind="social" profileId={profile.id} profile={profile} onChanged={applyResult} />}
@@ -510,7 +531,7 @@ export default function ProfileBuilder({
           )}
 
           {/* the details save bar, only for the tabs it applies to */}
-          {['basics', 'contact', 'design', 'settings'].includes(tab) && (
+          {['basics', 'contact', 'networking', 'design', 'settings'].includes(tab) && (
             <div className="row" style={{ marginTop: 24 }}>
               <button type="button" className="btn btn-accent" onClick={() => void saveDetails()} disabled={savingDetails || !detailsDirty}>
                 {savingDetails ? <span className="spinner" aria-hidden="true" /> : null}
@@ -533,7 +554,7 @@ export default function ProfileBuilder({
           <div className="pv-frame">
             <div className="pv-screen">
               <div className="pv-scroll">
-                <ProfileRender p={preview} mode="preview" />
+                <ProfileRender p={preview} mode="preview" shareUrl={url} />
               </div>
             </div>
           </div>

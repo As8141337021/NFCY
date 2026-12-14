@@ -126,6 +126,8 @@ export const profileSchema = z.object({
   designation: optionalText(120),
   company: optionalText(120),
   bio: optionalText(1000),
+  referralOffer: optionalText(220),
+  referralAudience: optionalText(220),
   // A date input hands over a plain YYYY-MM-DD, which is not an ISO datetime.
   // Asking for one was why this field could never actually be saved.
   dateOfBirth: z

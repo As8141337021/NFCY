@@ -52,6 +52,8 @@ export const PATCH = handler(async (req, ctx: Ctx) => {
       designation: input.designation || null,
       company: input.company || null,
       bio: input.bio || null,
+      ...('referralOffer' in body ? { referralOffer: input.referralOffer || null } : {}),
+      ...('referralAudience' in body ? { referralAudience: input.referralAudience || null } : {}),
       // midnight UTC of the day itself, so the stored date is the date typed
       dateOfBirth: input.dateOfBirth ? new Date(`${input.dateOfBirth}T00:00:00.000Z`) : null,
       showBirthday: input.showBirthday,

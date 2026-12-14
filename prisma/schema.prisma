@@ -187,6 +187,11 @@ model Profile {
   coverId String?
   cover   MediaAsset? @relation("ProfileCover", fields: [coverId], references: [id], onDelete: SetNull)
 
+  introVideoId String? @unique
+  introVideo   MediaAsset? @relation("ProfileIntroVideo", fields: [introVideoId], references: [id], onDelete: SetNull)
+  referralOffer String?
+  referralAudience String?
+
   // contact
   phone        String?
   email        String?
@@ -448,6 +453,7 @@ model MediaAsset {
 
   createdAt DateTime @default(now())
 
+  introVideoProfile Profile? @relation("ProfileIntroVideo")
   profilePhotos    Profile[]        @relation("ProfilePhoto")
   profileCovers    Profile[]        @relation("ProfileCover")
   businessLogos    Business[]

@@ -80,6 +80,9 @@ export type ProfileView = {
   birthday: string | null;
   photoUrl: string | null;
   coverUrl: string | null;
+  introVideoUrl: string | null;
+  referralOffer: string | null;
+  referralAudience: string | null;
   phone: string | null;
   email: string | null;
   whatsapp: string | null;
@@ -148,6 +151,9 @@ export function toView(p: FullProfile): ProfileView {
     birthday: p.dateOfBirth ? birthdayLabel(p.dateOfBirth.toISOString().slice(0, 10)) : null,
     photoUrl: p.photo ? assetUrl(p.photo.id, p.photo.externalUrl) : null,
     coverUrl: p.cover ? assetUrl(p.cover.id, p.cover.externalUrl) : null,
+    introVideoUrl: p.introVideoId ? `/api/profile/${p.id}/intro-video?v=${p.introVideoId}` : null,
+    referralOffer: p.referralOffer,
+    referralAudience: p.referralAudience,
     phone: p.phone,
     email: p.email,
     whatsapp: p.whatsapp,

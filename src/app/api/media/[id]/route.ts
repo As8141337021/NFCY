@@ -16,7 +16,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
     select: { data: true, mimeType: true, externalUrl: true, driver: true },
   });
 
-  if (!asset || asset.driver === 'pdf-chunk') return new NextResponse('Not found', { status: 404 });
+  if (!asset || ['pdf-chunk', 'intro-video-chunk', 'intro-video'].includes(asset.driver)) return new NextResponse('Not found', { status: 404 });
 
   if (asset.driver === 's3' && asset.externalUrl) {
     return NextResponse.redirect(asset.externalUrl, 308);

@@ -103,7 +103,7 @@ export default async function PublicProfile({ params, searchParams }: Props) {
         />
       ) : null}
       <main id="main">
-        <ProfileRender p={view} mode="live" source={s ?? null} />
+        <ProfileRender p={view} mode="live" source={s ?? null} shareUrl={profileUrl(p.username)} />
       </main>
     </>
   );

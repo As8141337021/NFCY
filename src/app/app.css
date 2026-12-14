@@ -702,3 +702,9 @@ main:has(> .pp:not(.pp-preview)){background:color-mix(in srgb,var(--canvas) 94%,
 
 /* A taller frame for uploaded covers across all profile templates. */
 .pp .pp-cover-photo{height:clamp(232px,62vw,312px)}
+
+.pp-intro-video{display:block;width:100%;max-height:380px;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--line);border-radius:14px;background:#111}
+.pp-referral-title{justify-content:space-between;align-items:flex-start}
+.pp-referral-title h2{font-size:1.15rem;overflow-wrap:anywhere}
+.pp-referral-text{width:100%;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text-primary);font:inherit}
+.pp-referral-actions{flex-wrap:wrap}
