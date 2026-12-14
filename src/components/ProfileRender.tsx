@@ -558,7 +558,7 @@ function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
 
   return (
     <section className="pp-section" aria-labelledby={headingId}>
-      <h2 id={headingId}>Photos</h2>
+      <h2 id={headingId}>Product Gallery</h2>
       <div
         className="pp-photo-slider" ref={track}
         tabIndex={items.length > 1 ? 0 : undefined}
