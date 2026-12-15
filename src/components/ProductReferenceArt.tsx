@@ -30,7 +30,7 @@ function CardPreview({ name, artwork }: { name: string; artwork: (typeof cardArt
     <button
       type="button"
       className="classic-card-preview"
-      style={artwork.height > artwork.width ? { maxWidth: 128 } : undefined}
+      style={artwork.height > artwork.width ? { maxWidth: 128, marginInline: 'auto' } : undefined}
       aria-label={`${name}: showing ${showBack ? 'back' : 'front'}. Flip to ${showBack ? 'front' : 'back'}`}
       onClick={() => setShowBack(current => !current)}
     >
