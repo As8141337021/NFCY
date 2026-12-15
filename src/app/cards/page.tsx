@@ -6,7 +6,8 @@ import { currentUser, isStaff } from '@/lib/auth';
 import { assetUrl } from '@/lib/storage';
 import SiteNav from '@/components/SiteNav';
 import { CardArtDefs } from '@/components/CardArt';
-import ProductReferenceArt, { hasCardArtwork } from '@/components/ProductReferenceArt';
+import ProductReferenceArt from '@/components/ProductReferenceArt';
+import { hasCardArtwork } from '@/lib/card-artwork';
 import AddToCart from './AddToCart';
 import StandDesigns from './StandDesigns';
 

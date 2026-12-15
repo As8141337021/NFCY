@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { cardArtwork, hasCardArtwork } from '@/lib/card-artwork';
 import { CardArt } from './CardArt';
 
 const references: Record<string, { image: string; source: string; brand: string }> = {
@@ -21,16 +22,6 @@ const references: Record<string, { image: string; source: string; brand: string 
     source: 'https://tapmo.in/products/tapmo-black-metal-nfc-card-for-social-media-influencers-bold-creator-identity-card', brand: 'TapMo',
   },
 };
-
-const cardArtwork: Record<string, { file: string; width: number; height: number }> = {
-  'classic-nfc-card': { file: 'classic-card', width: 820, height: 517 },
-  'black-matte-gold-nfc-card': { file: 'black-gold-card', width: 820, height: 517 },
-  'signature-portrait-nfc-card': { file: 'signature-portrait-card', width: 480, height: 777 },
-};
-
-export function hasCardArtwork(slug: string) {
-  return Object.prototype.hasOwnProperty.call(cardArtwork, slug);
-}
 
 function CardPreview({ name, artwork }: { name: string; artwork: (typeof cardArtwork)[string] }) {
   const [showBack, setShowBack] = useState(false);
