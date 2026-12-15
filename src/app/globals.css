@@ -888,3 +888,40 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .exchange-feature-footer>span svg{color:var(--exchange-gold);width:18px;height:18px;flex:none}
 .exchange-feature-footer .btn{background:var(--exchange-gold);color:var(--exchange-ink);box-shadow:none}
 @media(max-width:850px){.exchange-feature-intro{grid-template-columns:1fr;gap:14px}.exchange-feature-grid{grid-template-columns:1fr}.exchange-step{padding:22px}.exchange-visual{height:200px}}
+
+.classic-card-preview {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 320px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.classic-card-faces {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 450ms ease;
+}
+
+.classic-card-faces[data-flipped="true"] { transform: rotateY(180deg); }
+
+.classic-card-faces img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4% / 6%;
+  backface-visibility: hidden;
+}
+
+.classic-card-faces img:last-child { transform: rotateY(180deg); }
+.classic-card-hint { font-size: .8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .classic-card-faces { transition: none; }
+}

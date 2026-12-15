@@ -4,10 +4,6 @@ import { useState } from 'react';
 import { CardArt } from './CardArt';
 
 const references: Record<string, { image: string; source: string; brand: string }> = {
-  'classic-nfc-card': {
-    image: 'https://cdn.myikas.com/images/55c0baa8-e4d0-463d-890b-954b1d74832a/71e12f74-8a95-459a-b71b-2745cc8f29b8/3840/custom-business-card-1.webp',
-    source: 'https://shop.bovacard.com/digital-business-card', brand: 'BOVAcard',
-  },
   'black-matte-gold-nfc-card': {
     image: 'https://ymfoymirytpwwiojwrih.supabase.co/storage/v1/object/public/product-images/kmwe5kule1i.webp',
     source: 'https://linkology.in/products/linkology-black-nfc-metal-card', brand: 'Linkology',
@@ -34,9 +30,29 @@ const references: Record<string, { image: string; source: string; brand: string 
   },
 };
 
+function ClassicCardPreview({ name }: { name: string }) {
+  const [showBack, setShowBack] = useState(false);
+
+  return (
+    <button
+      type="button"
+      className="classic-card-preview"
+      aria-label={`${name}: showing ${showBack ? 'back' : 'front'}. Flip to ${showBack ? 'front' : 'back'}`}
+      onClick={() => setShowBack(current => !current)}
+    >
+      <span className="classic-card-faces" data-flipped={showBack}>
+        <img src="/images/classic-card-front.webp" alt="" width={820} height={517} />
+        <img src="/images/classic-card-back.webp" alt="" width={820} height={517} />
+      </span>
+      <span className="classic-card-hint">Tap to see {showBack ? 'front' : 'back'}</span>
+    </button>
+  );
+}
+
 /** Third-party design references are deliberately preview-only, not NFCY product claims. */
 export default function ProductReferenceArt({ slug, name, preview }: { slug: string; name: string; preview: boolean }) {
   const [failed, setFailed] = useState(false);
+  if (slug === 'classic-nfc-card') return <ClassicCardPreview name={name} />;
   const ref = references[slug];
   if (!preview || !ref || failed) return <CardArt slug={slug} className="card-svg" />;
   return (

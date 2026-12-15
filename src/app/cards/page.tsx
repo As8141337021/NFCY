@@ -64,7 +64,7 @@ export default async function CardsPage() {
                     {p.badge ? <span className={`badge${premium ? ' gold' : ''}`}>{p.badge}</span> : null}
 
                     <div className="pcard-art">
-                      {photo ? (
+                      {photo && p.slug !== 'classic-nfc-card' ? (
                         <img
                           src={assetUrl(photo.media.id, photo.media.externalUrl)}
                           alt={photo.alt ?? p.name}
