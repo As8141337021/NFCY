@@ -4,14 +4,6 @@ import { useState } from 'react';
 import { CardArt } from './CardArt';
 
 const references: Record<string, { image: string; source: string; brand: string }> = {
-  'black-matte-gold-nfc-card': {
-    image: 'https://ymfoymirytpwwiojwrih.supabase.co/storage/v1/object/public/product-images/kmwe5kule1i.webp',
-    source: 'https://linkology.in/products/linkology-black-nfc-metal-card', brand: 'Linkology',
-  },
-  'signature-portrait-nfc-card': {
-    image: 'https://kurmah.com/cdn/shop/files/4_cf9743e5-d5ef-4f05-be39-0392f8442779.png?v=1746356137',
-    source: 'https://kurmah.com/products/pvc-nfc-business-card-india-digital-business-card', brand: 'Kurmah',
-  },
   'premium-metal-nfc-card': {
     image: 'https://kurmah.com/cdn/shop/files/Metal_NFC_Digital_Business_Card_Smart_NFC_QR_for_iPhone_Android.jpg?v=1746355913',
     source: 'https://kurmah.com/products/metal-nfc-digital-business-card-silver', brand: 'Kurmah',
@@ -30,19 +22,30 @@ const references: Record<string, { image: string; source: string; brand: string 
   },
 };
 
-function ClassicCardPreview({ name }: { name: string }) {
+const cardArtwork: Record<string, { file: string; width: number; height: number }> = {
+  'classic-nfc-card': { file: 'classic-card', width: 820, height: 517 },
+  'black-matte-gold-nfc-card': { file: 'black-gold-card', width: 820, height: 517 },
+  'signature-portrait-nfc-card': { file: 'signature-portrait-card', width: 480, height: 777 },
+};
+
+export function hasCardArtwork(slug: string) {
+  return Object.prototype.hasOwnProperty.call(cardArtwork, slug);
+}
+
+function CardPreview({ name, artwork }: { name: string; artwork: (typeof cardArtwork)[string] }) {
   const [showBack, setShowBack] = useState(false);
 
   return (
     <button
       type="button"
       className="classic-card-preview"
+      style={artwork.height > artwork.width ? { maxWidth: 128 } : undefined}
       aria-label={`${name}: showing ${showBack ? 'back' : 'front'}. Flip to ${showBack ? 'front' : 'back'}`}
       onClick={() => setShowBack(current => !current)}
     >
       <span className="classic-card-faces" data-flipped={showBack}>
-        <img src="/images/classic-card-front.webp" alt="" width={820} height={517} />
-        <img src="/images/classic-card-back.webp" alt="" width={820} height={517} />
+        <img src={`/images/${artwork.file}-front.webp`} alt="" width={artwork.width} height={artwork.height} />
+        <img src={`/images/${artwork.file}-back.webp`} alt="" width={artwork.width} height={artwork.height} />
       </span>
       <span className="classic-card-hint">Tap to see {showBack ? 'front' : 'back'}</span>
     </button>
@@ -52,7 +55,7 @@ function ClassicCardPreview({ name }: { name: string }) {
 /** Third-party design references are deliberately preview-only, not NFCY product claims. */
 export default function ProductReferenceArt({ slug, name, preview }: { slug: string; name: string; preview: boolean }) {
   const [failed, setFailed] = useState(false);
-  if (slug === 'classic-nfc-card') return <ClassicCardPreview name={name} />;
+  if (hasCardArtwork(slug)) return <CardPreview name={name} artwork={cardArtwork[slug]} />;
   const ref = references[slug];
   if (!preview || !ref || failed) return <CardArt slug={slug} className="card-svg" />;
   return (

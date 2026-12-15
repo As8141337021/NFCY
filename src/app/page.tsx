@@ -7,7 +7,7 @@ import { currentUser, isStaff } from '@/lib/auth';
 import { assetUrl } from '@/lib/storage';
 import SiteNav from '@/components/SiteNav';
 import { CardArtDefs } from '@/components/CardArt';
-import ProductReferenceArt from '@/components/ProductReferenceArt';
+import ProductReferenceArt, { hasCardArtwork } from '@/components/ProductReferenceArt';
 import HeroScrub from '@/components/home/HeroScrub';
 import DemoHold from '@/components/home/DemoHold';
 import Reveals from '@/components/home/Reveals';
@@ -222,7 +222,7 @@ export default async function Home() {
                     {p.badge ? <span className={`badge${premium ? ' gold' : ''}`}>{p.badge}</span> : null}
 
                     <div className="pcard-art">
-                      {photo && p.slug !== 'classic-nfc-card' ? (
+                      {photo && !hasCardArtwork(p.slug) ? (
                         <img
                           src={assetUrl(photo.media.id, photo.media.externalUrl)}
                           alt={photo.alt ?? p.name}
