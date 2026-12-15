@@ -8,6 +8,7 @@ import SiteNav from '@/components/SiteNav';
 import { CardArtDefs } from '@/components/CardArt';
 import ProductReferenceArt from '@/components/ProductReferenceArt';
 import AddToCart from './AddToCart';
+import StandDesigns from './StandDesigns';
 
 export const metadata: Metadata = {
   title: 'Choose your card',
@@ -45,6 +46,8 @@ export default async function CardsPage() {
             <p className="lede">
               Every one of them opens the same profile. Pick the one you want to hand over.
             </p>
+
+            <a className="btn btn-ghost" href="#stand-designs" style={{ marginTop: 18 }}>Browse stand designs</a>
 
             <div className="grid-cards">
               {products.map((p) => {
@@ -124,6 +127,7 @@ export default async function CardsPage() {
           </div>
         </section>
 
+        <StandDesigns />
       </main>
     </>
   );
