@@ -499,7 +499,7 @@ function HeroCard() {
       </g>
       <circle cx="243" cy="150" r="3.6" fill="#34E0F0" />
       <text x="34" y="47" fontFamily="var(--display)" fontSize="22" fontWeight="700" letterSpacing="-.7" fill="#EAF0F6" fillOpacity=".92">
-        NFCY
+        Kagzi
       </text>
       <rect x="36" y="152" width="92" height="6" rx="3" fill="#EAF0F6" fillOpacity=".10" />
       <rect x="36" y="166" width="62" height="6" rx="3" fill="#EAF0F6" fillOpacity=".07" />

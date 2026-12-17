@@ -653,7 +653,7 @@ main:has(> .pp-light:not(.pp-preview)){background:#eef1f5;min-height:100vh}
 .pp-photo-content .btn{position:absolute;top:8px;right:8px;background:#111d;color:#fff;border-color:#fff5;z-index:1}
 @media(max-width:380px){.pp .pp-biz-head img,.pp .pp-biz-head .pp-org-mark,.pp .pp-org img,.pp .pp-org .pp-org-mark{width:90px;height:76px}.pp .pp-biz-head{gap:8px}.pp .pp-biz-head .btn{padding:6px 8px}}
 
-/* NFCY Signature Collection — shared palette for public card and editor swatches. */
+/* Kagzi Signature Collection — shared palette for public card and editor swatches. */
 .pp-light,.theme-sample-light{color-scheme:light;--canvas:#F8F6F1;--panel:#FFFEFA;--panel-2:#E8E0D3;--text-primary:#25231F;--text-secondary:#68625A;--line:#DED7CB;--line-strong:#B8AA95;--pp-cover-foil:#9A8060;--canvas-2:#FFFEFA;background:var(--canvas);color:var(--text-primary)}
 .pp-dark,.theme-sample-dark{color-scheme:dark;--canvas:#111110;--panel:#1B1A18;--panel-2:#34302A;--text-primary:#F4F0E8;--text-secondary:#B7B1A5;--line:#39352E;--line-strong:#665844;--pp-cover-foil:#B69C72;--canvas-2:#1B1A18;background:var(--canvas);color:var(--text-primary)}
 .pp-ocean,.theme-sample-ocean{color-scheme:light;--canvas:#EFF2F2;--panel:#FAFBFA;--panel-2:#C9D4D7;--text-primary:#24343B;--text-secondary:#53666F;--line:#D0D9DA;--line-strong:#A2B3B9;--pp-cover-foil:#8199A5;--canvas-2:#FAFBFA;background:var(--canvas);color:var(--text-primary)}

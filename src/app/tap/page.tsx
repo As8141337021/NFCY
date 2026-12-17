@@ -22,7 +22,7 @@ const STATES: Record<string, { title: string; body: string; cta: 'activate' | 'h
   },
   unknown: {
     title: 'We do not recognise that card',
-    body: 'That link does not match any NFCY card. Check that the whole address came through, or try tapping again.',
+    body: 'That link does not match any Kagzi card. Check that the whole address came through, or try tapping again.',
     cta: 'home',
   },
 };
@@ -41,7 +41,7 @@ export default async function TapPage({ searchParams }: { searchParams: Promise<
         <div style={{ width: '100%', maxWidth: 440 }}>
           <Link href="/" className="brand" style={{ marginBottom: 28, display: 'inline-flex' }}>
             <BrandMark />
-            <span className="brand-word">NFCY</span>
+            <span className="brand-word">Kagzi</span>
           </Link>
 
           <div className="card">
@@ -61,7 +61,7 @@ export default async function TapPage({ searchParams }: { searchParams: Promise<
                 </Link>
               ) : null}
               <Link href="/" className="btn btn-ghost full">
-                What is NFCY?
+                What is Kagzi?
               </Link>
             </div>
           </div>

@@ -5,10 +5,6 @@ import { cardArtwork, hasCardArtwork } from '@/lib/card-artwork';
 import { CardArt } from './CardArt';
 
 const references: Record<string, { image: string; source: string; brand: string }> = {
-  'premium-metal-nfc-card': {
-    image: 'https://kurmah.com/cdn/shop/files/Metal_NFC_Digital_Business_Card_Smart_NFC_QR_for_iPhone_Android.jpg?v=1746355913',
-    source: 'https://kurmah.com/products/metal-nfc-digital-business-card-silver', brand: 'Kurmah',
-  },
   'google-review-card': {
     image: 'https://www.tapify.in/cdn/shop/files/3_903936d3-c698-471f-8639-0f578093327e.jpg?v=1766639281&width=1214',
     source: 'https://www.tapify.in/products/premium-nfc-google-review-card', brand: 'Tapify',
@@ -35,15 +31,15 @@ function CardPreview({ name, artwork }: { name: string; artwork: (typeof cardArt
       onClick={() => setShowBack(current => !current)}
     >
       <span className="classic-card-faces" data-flipped={showBack}>
-        <img src={`/images/${artwork.file}-front.webp`} alt="" width={artwork.width} height={artwork.height} />
-        <img src={`/images/${artwork.file}-back.webp`} alt="" width={artwork.width} height={artwork.height} />
+        <img src={`/images/kagzi/${artwork.file}-front.webp`} alt="" width={artwork.width} height={artwork.height} />
+        <img src={`/images/kagzi/${artwork.file}-back.webp`} alt="" width={artwork.width} height={artwork.height} />
       </span>
-      <span className="classic-card-hint">Tap to see {showBack ? 'front' : 'back'}</span>
+      <span className="classic-card-hint">{artwork.file === 'metal' ? 'Rose Gold preview · ' : ''}Tap to see {showBack ? 'front' : 'back'}</span>
     </button>
   );
 }
 
-/** Third-party design references are deliberately preview-only, not NFCY product claims. */
+/** Third-party design references are deliberately preview-only, not Kagzi product claims. */
 export default function ProductReferenceArt({ slug, name, preview }: { slug: string; name: string; preview: boolean }) {
   const [failed, setFailed] = useState(false);
   if (hasCardArtwork(slug)) return <CardPreview name={name} artwork={cardArtwork[slug]} />;
@@ -51,7 +47,7 @@ export default function ProductReferenceArt({ slug, name, preview }: { slug: str
   if (!preview || !ref || failed) return <CardArt slug={slug} className="card-svg" />;
   return (
     <figure className="reference-art">
-      <img src={ref.image} alt={name + ' — third-party design reference, not actual NFCY product'} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+      <img src={ref.image} alt={name + ' — third-party design reference, not actual Kagzi product'} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
       <figcaption>Reference only · <a href={ref.source} target="_blank" rel="noopener noreferrer">{ref.brand}</a></figcaption>
     </figure>
   );

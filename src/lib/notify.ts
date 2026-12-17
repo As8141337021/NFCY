@@ -29,10 +29,10 @@ const APP = () => env.appUrl;
 
 const TEMPLATES: Record<TemplateName, (v: Record<string, string | number>) => Built> = {
   welcome: (v) => ({
-    subject: 'Welcome to NFCY',
+    subject: 'Welcome to Kagzi',
     body: `Hi ${v.name},
 
-Your NFCY account is ready.
+Your Kagzi account is ready.
 
 Next step is your profile. It takes about ten minutes and you can change every word of it later.
 
@@ -49,11 +49,11 @@ Confirm this is your email address:
 
 ${v.link}
 
-The link works for 24 hours. If you did not sign up for NFCY, ignore this and nothing happens.`,
+The link works for 24 hours. If you did not sign up for Kagzi, ignore this and nothing happens.`,
   }),
 
   password_reset: (v) => ({
-    subject: 'Reset your NFCY password',
+    subject: 'Reset your Kagzi password',
     body: `Hi ${v.name},
 
 Use this link to set a new password:
@@ -87,7 +87,7 @@ ${APP()}/dashboard/orders/${v.orderId}`,
   }),
 
   profile_published: (v) => ({
-    subject: 'Your NFCY profile is live',
+    subject: 'Your Kagzi profile is live',
     body: `Hi ${v.name},
 
 Your profile is live at ${v.url}
@@ -133,8 +133,8 @@ Tap it on any phone and your profile opens. Change your profile whenever you wan
   renewal_reminder: (v) => ({
     subject:
       Number(v.daysLeft) === 1
-        ? 'Your NFCY profile renews tomorrow'
-        : `Your NFCY profile renews in ${v.daysLeft} days`,
+        ? 'Your Kagzi profile renews tomorrow'
+        : `Your Kagzi profile renews in ${v.daysLeft} days`,
     body: `Hi ${v.name},
 
 Your profile stays online until ${v.expiresOn}, which is ${v.daysLeft} day${Number(v.daysLeft) === 1 ? '' : 's'} away.
@@ -150,7 +150,7 @@ Your card is yours either way. If the profile pauses, renewing brings it straigh
     subject: 'Renewed for another year',
     body: `Hi ${v.name},
 
-Your NFCY profile is renewed until ${v.expiresOn}.
+Your Kagzi profile is renewed until ${v.expiresOn}.
 
 Nothing changed and nothing needs doing. Your link and your card keep working.`,
   }),

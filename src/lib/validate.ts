@@ -37,7 +37,7 @@ const RESERVED = new Set([
   'support', 'privacy', 'terms', 'refund', 'shipping', 'cancellation', 'cookies',
   'pricing', 'blog', 'static', '_next', 'favicon', 'robots', 'sitemap', 'assets',
   'media', 'business', 'teams', 'corporate', 'renew', 'activate', 'www', 'app',
-  'nfcy', 'null', 'undefined', 'me', 'new', 'edit', 'delete',
+  'nfcy', 'kagzi', 'null', 'undefined', 'me', 'new', 'edit', 'delete',
 ]);
 
 export const usernameSchema = z

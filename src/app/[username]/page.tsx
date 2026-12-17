@@ -125,7 +125,7 @@ const Unpublished = ({ name }: { name: string }) => (
   <Shell
     title="This profile is not live yet"
     body={`${name} is still putting this together. Check back shortly.`}
-    cta={<Link href="/" className="btn btn-ghost">About NFCY</Link>}
+    cta={<Link href="/" className="btn btn-ghost">About Kagzi</Link>}
   />
 );
 

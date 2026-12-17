@@ -181,7 +181,7 @@ export default function DemoHold() {
               </g>
               <circle cx="243" cy="150" r="3.6" fill="#34E0F0" />
               <text x="34" y="47" fontFamily="var(--display)" fontSize="22" fontWeight="700" letterSpacing="-.7" fill="#EAF0F6" fillOpacity=".92">
-                NFCY
+                Kagzi
               </text>
             </svg>
             <svg className="tapring" viewBox="0 0 64 64" aria-hidden="true">

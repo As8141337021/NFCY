@@ -15,7 +15,7 @@ import Reveals from '@/components/home/Reveals';
 import { IconCheck, IconDownload, IconUsers, IconInbox, IconShield } from '@/components/icons';
 
 export const metadata: Metadata = {
-  title: 'NFCY. Your digital identity. One tap away.',
+  title: 'Kagzi. Your digital identity. One tap away.',
   description:
     'One NFC card that opens your whole profile. Contact, business, socials, products and location, shared in one tap and changed from your phone. Cards from ₹499.',
   alternates: { canonical: env.appUrl },
@@ -26,7 +26,7 @@ export const dynamic = 'force-dynamic';
 const FAQ = [
   ['Can the person I meet share their details back?', 'Yes. After tapping Save contact, visitors can optionally enter their name, phone or email and share them with your consent-based contact exchange form. Their details appear in Enquiries & Contacts in your member dashboard.'],
   ['Do they need an app?', 'No. Their phone opens your profile in its browser, the same way it opens a website. Nothing to install.'],
-  ['Does it work on iPhone?', 'Yes. Every iPhone from the XS onward reads a NFCY card without an app. Older iPhones use the QR on the back.'],
+  ['Does it work on iPhone?', 'Yes. Every iPhone from the XS onward reads a Kagzi card without an app. Older iPhones use the QR on the back.'],
   ['Does it work on Android?', 'Yes, on any Android with NFC, which is most of them. QR covers the rest.'],
   ['Honestly, is this just a link? Could I not do this for free?', 'You could. The link is the easy part. What you are buying is the thing that link opens, the ability to change it forever, the analytics behind it, and an object worth handing to someone. If you only want a free link page, take one. We built this for people who want the object too.'],
   ['What if I change my phone number?', 'Change it on your profile. Every card you ever gave out points at the new number instantly. Nothing gets reprinted.'],
@@ -60,7 +60,7 @@ export default async function Home() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'NFCY',
+    name: 'Kagzi',
     description: 'NFC business cards and digital identity profiles for India.',
     url: env.appUrl,
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: `+${env.whatsapp}`, areaServed: 'IN' },
@@ -148,7 +148,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="exchange-feature-intro">
               <div>
-                <p className="kicker">NFCY · Two-way contact exchange</p>
+                <p className="kicker">Kagzi · Two-way contact exchange</p>
                 <h2 className="h2" id="exchange-heading">A tap that starts<br />a relationship.</h2>
               </div>
               <p className="lede">Don't just give someone your number. When they save your contact, they can share their own details in return — automatically organised in your member dashboard.</p>
@@ -261,7 +261,7 @@ export default async function Home() {
         {/* comparison */}
         <section className="sec versus" id="versus">
           <div className="wrap">
-            <p className="kicker reveal">Paper against NFCY</p>
+            <p className="kicker reveal">Paper against Kagzi</p>
             <h2 className="h2 reveal">One of these you reprint. One of these you edit.</h2>
 
             <div className="vs">
@@ -276,7 +276,7 @@ export default async function Home() {
                 </ul>
               </div>
               <div className="vs-col vs-new reveal">
-                <h3>A NFCY card</h3>
+                <h3>A Kagzi card</h3>
                 <ul>
                   <li>Change it from your phone.</li>
                   <li>One card, forever.</li>
@@ -300,7 +300,7 @@ export default async function Home() {
             <p className="kicker reveal">Behind the tap</p>
             <h2 className="h2 reveal">It is not a link page. It is your business.</h2>
             <p className="lede reveal">
-              A NFCY profile holds everything a customer needs before they decide, and everything you need to know
+              A Kagzi profile holds everything a customer needs before they decide, and everything you need to know
               after they leave.
             </p>
 
@@ -349,7 +349,7 @@ export default async function Home() {
                 ))}
               </ul>
               <p className="note reveal">
-                NFCY sends people to your real Google listing. Nothing more. Reviews are theirs to write.
+                Kagzi sends people to your real Google listing. Nothing more. Reviews are theirs to write.
               </p>
               <p className="reveal counters-cta">
                 <Link className="btn btn-ghost" href="/cards">
@@ -473,7 +473,7 @@ export default async function Home() {
                 </g>
                 <circle cx="9.5" cy="16" r="2.2" fill="currentColor" />
               </svg>
-              <span className="brand-word">NFCY</span>
+              <span className="brand-word">Kagzi</span>
             </Link>
             <p>Your digital identity. One tap away.</p>
           </div>
@@ -514,9 +514,9 @@ export default async function Home() {
 
         <div className="wrap foot-base">
           <p>
-            NFCY is a new brand. Product images marked Reference only are third-party design examples for preview; final visuals will be replaced with actual NFCY product photography.
+            Product images marked Reference only show third-party design examples.
           </p>
-          <p className="mono">© {new Date().getFullYear()} NFCY</p>
+          <p className="mono">© {new Date().getFullYear()} Kagzi</p>
         </div>
       </footer>
     </>

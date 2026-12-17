@@ -277,7 +277,7 @@ export default function CheckoutClient({
       key: res.data.keyId,
       amount: res.data.amountMinor,
       currency: 'INR',
-      name: 'NFCY',
+      name: 'Kagzi',
       description: `Order ${res.data.orderNumber}`,
       order_id: res.data.gatewayOrderId,
       prefill: { name: form.customerName, email: form.customerEmail, contact: form.customerPhone },

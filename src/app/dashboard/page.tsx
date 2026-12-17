@@ -216,7 +216,7 @@ export default async function Overview() {
                 {cards.map((c) => (
                   <div key={c.id} className="item-row">
                     <span className="grow">
-                      <b>{c.product?.name ?? 'NFCY card'}</b>
+                      <b>{c.product?.name ?? 'Kagzi card'}</b>
                       <span className="mono-label">{c.serial}</span>
                     </span>
                     <span className={`pill ${c.status === 'ACTIVE' ? 'live' : c.status === 'ASSIGNED' ? 'warn' : ''}`}>

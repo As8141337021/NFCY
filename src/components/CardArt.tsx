@@ -66,7 +66,7 @@ const Wordmark = ({ fill = '#EAF0F6', opacity = 0.9 }: { fill?: string; opacity?
     fill={fill}
     fillOpacity={opacity}
   >
-    NFCY
+    Kagzi
   </text>
 );
 

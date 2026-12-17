@@ -38,7 +38,7 @@ const STATUS_PILL: Record<string, { cls: string; label: string }> = {
 };
 
 const DESTINATIONS = [
-  { id: 'PROFILE', label: 'My NFCY profile' },
+  { id: 'PROFILE', label: 'My Kagzi profile' },
   { id: 'GOOGLE_REVIEW', label: 'My Google review page' },
   { id: 'INSTAGRAM', label: 'My Instagram' },
   { id: 'CUSTOM_URL', label: 'Any other link' },
@@ -150,7 +150,7 @@ export default function CardsClient({
                   <div>
                     <div className="card-head" style={{ marginBottom: 12 }}>
                       <div>
-                        <h2 style={{ fontSize: '1.1rem' }}>{c.productName ?? 'NFCY card'}</h2>
+                        <h2 style={{ fontSize: '1.1rem' }}>{c.productName ?? 'Kagzi card'}</h2>
                         <p className="mono-label" style={{ marginTop: 6 }}>{c.serial}</p>
                       </div>
                       <span className={`pill ${pill.cls}`}>{pill.label}</span>

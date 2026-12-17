@@ -14,7 +14,7 @@ import StandDesigns from './StandDesigns';
 export const metadata: Metadata = {
   title: 'Choose your card',
   description:
-    'Seven NFCY cards, from ₹499. Every one of them opens the same digital profile, which you change from your phone whenever you want.',
+    'Seven Kagzi cards, from ₹499. Every one of them opens the same digital profile, which you change from your phone whenever you want.',
 };
 export const dynamic = 'force-dynamic';
 
@@ -106,7 +106,7 @@ export default async function CardsPage() {
                           name={p.name}
                           priceMinor={p.priceMinor}
                           inStock={p.status === 'ACTIVE' && (!p.trackStock || p.stock > 0)}
-                          needsFinish={p.slug === 'signature-portrait-nfc-card'}
+                          finishType={p.slug === 'premium-metal-nfc-card' ? 'metal' : p.slug === 'signature-portrait-nfc-card' ? 'portrait' : undefined}
                           label={`Add to cart, ${rupees(p.priceMinor)}`}
                         />
                       </div>

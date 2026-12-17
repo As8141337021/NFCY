@@ -85,7 +85,7 @@ export default function NewProfileForm({ suggested, defaultName, appUrl }: { sug
       <FormError>{error}</FormError>
 
       <div className={`field${avail.state === 'taken' || avail.state === 'invalid' ? ' bad' : ''}`}>
-        <label htmlFor="username">Your NFCY link</label>
+        <label htmlFor="username">Your Kagzi link</label>
         <div className="prefix-wrap">
           <span className="prefix">{appUrl.replace(/^https?:\/\//, '')}/</span>
           <input

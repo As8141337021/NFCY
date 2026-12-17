@@ -256,7 +256,7 @@ export default function ProductEditor({
             onChange={set('destinationType')}
             hint="Cards made for this product start with this destination."
           >
-            <option value="PROFILE">The customer's NFCY profile</option>
+            <option value="PROFILE">The customer's Kagzi profile</option>
             <option value="GOOGLE_REVIEW">Their Google review page</option>
             <option value="INSTAGRAM">Their Instagram</option>
             <option value="CUSTOM_URL">Any link they choose</option>

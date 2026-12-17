@@ -137,7 +137,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         <h1 className="pp-name">
           {p.fullName}
           {p.verified ? (
-            <span className="pp-verified" title="Verified by NFCY">
+            <span className="pp-verified" title="Verified by Kagzi">
               <IconCheck /> Verified
             </span>
           ) : null}
@@ -507,7 +507,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
 
         <footer className="pp-foot">
           <a href={live ? 'https://nfcy.in' : '#'} onClick={guard}>
-            Made with NFCY
+            Made with Kagzi
           </a>
         </footer>
       </div>
@@ -516,7 +516,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         <dialog ref={exchangeDialog} className="pp-exchange-dialog" aria-label="Exchange contact details" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
           <div className="pp-exchange-content">
             <div className="row" style={{justifyContent:'space-between',alignItems:'center'}}>
-              <span className="mono-label">NFCY · CONNECT</span>
+              <span className="mono-label">Kagzi · CONNECT</span>
               <button type="button" className="btn btn-quiet btn-sm" aria-label="Close contact exchange" onClick={() => exchangeDialog.current?.close()}>✕</button>
             </div>
             <LeadForm profileId={p.id} title="Let's stay connected" live={live} exchange ownerName={p.fullName} onSent={() => {}} />

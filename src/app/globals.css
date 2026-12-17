@@ -1,5 +1,5 @@
 /* ============================================================
-   NFCY
+   Kagzi
    Palette sampled from the hero's world: black glass, a plane of
    cyan light, one gold held back for metal.
    ============================================================ */
@@ -845,6 +845,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .finish-dot{width:15px;height:15px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.25)}
 .finish-dot.black{background:linear-gradient(145deg,#2A2F38,#0B0D11)}
 .finish-dot.silver{background:linear-gradient(145deg,#E8ECF2,#9AA3B0)}
+.finish-dot.rose-gold{background:linear-gradient(145deg,#F3C7B1,#A46958)}
+.finish-dot.golden{background:linear-gradient(145deg,#F4D98E,#A37727)}
 
 /* Temporary labelled references: preserve a consistent product grid on all viewports. */
 .reference-art { margin: 0; width: 100%; }

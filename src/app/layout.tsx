@@ -27,14 +27,14 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(env.appUrl),
   title: {
-    default: 'NFCY. Your digital identity. One tap away.',
-    template: '%s · NFCY',
+    default: 'Kagzi. Your digital identity. One tap away.',
+    template: '%s · Kagzi',
   },
   description:
     'One NFC card that opens your whole profile. Contact, business, socials, products and location, shared in one tap and changed from your phone. Cards from ₹499.',
   openGraph: {
     type: 'website',
-    siteName: 'NFCY',
+    siteName: 'Kagzi',
     url: env.appUrl,
   },
   twitter: { card: 'summary_large_image' },

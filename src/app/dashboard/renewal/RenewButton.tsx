@@ -80,7 +80,7 @@ export default function RenewButton({
       key: res.data.keyId,
       amount: res.data.amountMinor,
       currency: 'INR',
-      name: 'NFCY',
+      name: 'Kagzi',
       description: 'Profile renewal, one year',
       order_id: res.data.gatewayOrderId,
       prefill: { name: customer.name, email: customer.email, contact: customer.phone },

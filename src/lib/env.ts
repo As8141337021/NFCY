@@ -78,7 +78,7 @@ export const env = {
       return optional('SMTP_PASSWORD');
     },
     get from() {
-      return optional('MAIL_FROM', 'NFCY <hello@nfcy.in>');
+      return optional('MAIL_FROM', 'Kagzi <hello@nfcy.in>');
     },
   },
 
@@ -90,7 +90,7 @@ export const env = {
       return optional('SEED_ADMIN_PASSWORD', 'ChangeThisNow!2026');
     },
     get adminName() {
-      return optional('SEED_ADMIN_NAME', 'NFCY Admin');
+      return optional('SEED_ADMIN_NAME', 'Kagzi Admin');
     },
   },
 

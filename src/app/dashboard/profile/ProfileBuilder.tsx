@@ -365,7 +365,7 @@ export default function ProfileBuilder({
                 label="WhatsApp opening message"
                 value={details.whatsappNote}
                 onChange={setD('whatsappNote')}
-                placeholder="Hi, I found your profile through your NFCY card."
+                placeholder="Hi, I found your profile through your Kagzi card."
                 hint="Already typed for them when they tap WhatsApp. Optional."
                 error={fields.whatsappNote}
               />
@@ -432,7 +432,7 @@ export default function ProfileBuilder({
                     <button key={theme} type="button" className="profile-theme-option" aria-pressed={design.theme === theme}
                       onClick={() => setDetails(d => ({ ...d, template: profileTemplate(d.template, theme), accentColor: PROFILE_PALETTES[theme].accent }))}>
                       <span className={`theme-sample theme-sample-${theme} profile-type-${design.resolvedTypography}`} style={{'--sample-accent':PROFILE_PALETTES[theme].accent,'--sample-ink':PROFILE_PALETTES[theme].ink} as React.CSSProperties} aria-hidden="true">
-                        <span className="theme-sample-cover"><span>NFCY</span></span>
+                        <span className="theme-sample-cover"><span>Kagzi</span></span>
                         <span className="theme-sample-avatar">AS</span>
                         <span className="theme-sample-name">Alex Morgan</span>
                         <span className="theme-sample-subtitle">FOUNDER &amp; DIRECTOR</span>

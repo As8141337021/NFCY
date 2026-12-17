@@ -6,7 +6,18 @@ import { useCart } from '@/lib/cart';
 import { useToast } from '@/components/Toast';
 
 /** A card that is printed to order has to be told what to look like. */
-const FINISHES = ['Black matte', 'Silver matte'] as const;
+const FINISHES = {
+  portrait: [
+    { name: 'Black matte', swatch: 'black' },
+    { name: 'Silver matte', swatch: 'silver' },
+  ],
+  metal: [
+    { name: 'Black', swatch: 'black' },
+    { name: 'Grey', swatch: 'silver' },
+    { name: 'Rose Gold', swatch: 'rose-gold' },
+    { name: 'Golden', swatch: 'golden' },
+  ],
+} as const;
 
 export default function AddToCart({
   productId,
@@ -14,20 +25,21 @@ export default function AddToCart({
   priceMinor,
   label,
   inStock,
-  needsFinish = false,
+  finishType,
 }: {
   productId: string;
   name: string;
   priceMinor: number;
   label: string;
   inStock: boolean;
-  needsFinish?: boolean;
+  finishType?: keyof typeof FINISHES;
 }) {
   const { add } = useCart();
   const { toast } = useToast();
   const router = useRouter();
   const [added, setAdded] = useState(false);
-  const [finish, setFinish] = useState<string>(FINISHES[0]);
+  const finishes = finishType ? FINISHES[finishType] : [];
+  const [finish, setFinish] = useState<string>(finishType === 'metal' ? 'Rose Gold' : finishes[0]?.name ?? '');
 
   if (!inStock) {
     return (
@@ -39,19 +51,19 @@ export default function AddToCart({
 
   return (
     <div className="stack-sm">
-      {needsFinish ? (
+      {finishType ? (
         <div className="finish-pick" role="radiogroup" aria-label="Card finish">
-          {FINISHES.map((f) => (
+          {finishes.map(({ name: option, swatch }) => (
             <button
-              key={f}
+              key={option}
               type="button"
               role="radio"
-              aria-checked={finish === f}
-              className={`finish-opt${finish === f ? ' on' : ''}`}
-              onClick={() => setFinish(f)}
+              aria-checked={finish === option}
+              className={`finish-opt${finish === option ? ' on' : ''}`}
+              onClick={() => setFinish(option)}
             >
-              <span className={`finish-dot ${f === 'Black matte' ? 'black' : 'silver'}`} aria-hidden="true" />
-              {f}
+              <span className={`finish-dot ${swatch}`} aria-hidden="true" />
+              {option}
             </button>
           ))}
         </div>
@@ -66,10 +78,10 @@ export default function AddToCart({
             quantity: 1,
             name,
             priceMinor,
-            customization: needsFinish ? { finish } : null,
+            customization: finishType ? { finish } : null,
           });
           setAdded(true);
-          toast(needsFinish ? `${name}, ${finish.toLowerCase()}, added to your cart` : `${name} added to your cart`);
+          toast(finishType ? `${name}, ${finish.toLowerCase()}, added to your cart` : `${name} added to your cart`);
           setTimeout(() => setAdded(false), 2500);
         }}
       >
