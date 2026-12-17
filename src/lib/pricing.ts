@@ -48,6 +48,11 @@ export async function priceCart(input: {
   const products = await db.product.findMany({ where: { id: { in: ids } } });
   const byId = new Map(products.map((p) => [p.id, p]));
 
+  const requested = new Map<string, number>();
+  for (const item of input.items) {
+    requested.set(item.productId, (requested.get(item.productId) ?? 0) + item.quantity);
+  }
+
   const lines: PricedLine[] = [];
   for (const item of input.items) {
     const p = byId.get(item.productId);
@@ -55,7 +60,7 @@ export async function priceCart(input: {
     if (p.status !== 'ACTIVE') {
       throw new HttpError(409, `${p.name} is not available right now.`, 'product_unavailable');
     }
-    if (p.trackStock && p.stock < item.quantity) {
+    if (p.trackStock && p.stock < (requested.get(p.id) ?? 0)) {
       throw new HttpError(409, `Only ${p.stock} of ${p.name} left in stock.`, 'out_of_stock');
     }
     lines.push({

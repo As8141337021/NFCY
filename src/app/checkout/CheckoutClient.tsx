@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api, rupees } from '@/lib/client';
-import { useCart } from '@/lib/cart';
+import { useCart, cartLineKey } from '@/lib/cart';
 import { useToast } from '@/components/Toast';
 import { TextField, TextArea, Check } from '@/components/forms';
 
@@ -407,7 +407,7 @@ export default function CheckoutClient({
         {items.map((i) => {
           const line = priced?.lines.find((l) => l.productId === i.productId);
           return (
-            <div className="sum-item" key={i.productId}>
+            <div className="sum-item" key={cartLineKey(i)}>
               <span className="grow" style={{ flex: 1, minWidth: 0 }}>
                 <b style={{ display: 'block', fontWeight: 600 }}>{line?.productName ?? i.name}</b>
                 <span className="muted tiny">
@@ -416,15 +416,15 @@ export default function CheckoutClient({
                 </span>
               </span>
               <span className="qty">
-                <button type="button" onClick={() => setQuantity(i.productId, i.quantity - 1)} aria-label={`One fewer ${i.name}`}>
+                <button type="button" onClick={() => setQuantity(cartLineKey(i), i.quantity - 1)} aria-label={`One fewer ${i.name}`}>
                   −
                 </button>
                 <span>{i.quantity}</span>
-                <button type="button" onClick={() => setQuantity(i.productId, i.quantity + 1)} aria-label={`One more ${i.name}`}>
+                <button type="button" onClick={() => setQuantity(cartLineKey(i), i.quantity + 1)} aria-label={`One more ${i.name}`}>
                   +
                 </button>
               </span>
-              <button type="button" className="btn btn-quiet btn-sm" onClick={() => remove(i.productId)} aria-label={`Remove ${i.name}`}>
+              <button type="button" className="btn btn-quiet btn-sm" onClick={() => remove(cartLineKey(i))} aria-label={`Remove ${i.name}`}>
                 Remove
               </button>
             </div>

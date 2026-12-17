@@ -15,6 +15,10 @@ export type CartItem = {
   customization?: { finish?: string } | null;
 };
 
+export function cartLineKey(item: CartItem) {
+  return JSON.stringify([item.productId, item.customization?.finish ?? null]);
+}
+
 function read(): CartItem[] {
   if (typeof window === 'undefined') return [];
   try {
@@ -66,21 +70,21 @@ export function useCart() {
 
   const add = useCallback((item: CartItem) => {
     const next = read();
-    const found = next.find((i) => i.productId === item.productId);
+    const found = next.find((i) => cartLineKey(i) === cartLineKey(item));
     if (found) found.quantity = Math.min(2000, found.quantity + item.quantity);
     else next.push(item);
     write(next);
   }, []);
 
-  const setQuantity = useCallback((productId: string, quantity: number) => {
+  const setQuantity = useCallback((lineKey: string, quantity: number) => {
     const next = read()
-      .map((i) => (i.productId === productId ? { ...i, quantity: Math.min(2000, Math.max(0, quantity)) } : i))
+      .map((i) => (cartLineKey(i) === lineKey ? { ...i, quantity: Math.min(2000, Math.max(0, quantity)) } : i))
       .filter((i) => i.quantity > 0);
     write(next);
   }, []);
 
-  const remove = useCallback((productId: string) => {
-    write(read().filter((i) => i.productId !== productId));
+  const remove = useCallback((lineKey: string) => {
+    write(read().filter((i) => cartLineKey(i) !== lineKey));
   }, []);
 
   const clear = useCallback(() => write([]), []);
