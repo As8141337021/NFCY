@@ -38,14 +38,7 @@ export const metadata: Metadata = {
     url: env.appUrl,
   },
   twitter: { card: 'summary_large_image' },
-  icons: {
-    icon: [
-      {
-        url:
-          "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090B10'/%3E%3Cg fill='none' stroke='%2334E0F0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 10a8 8 0 0 1 0 12'/%3E%3Cpath d='M17 7a13 13 0 0 1 0 18'/%3E%3C/g%3E%3Ccircle cx='9' cy='16' r='2' fill='%2334E0F0'/%3E%3C/svg%3E",
-      },
-    ],
-  },
+  icons: { icon: "/images/kagzi/mark.png" },
 };
 
 export const viewport: Viewport = {

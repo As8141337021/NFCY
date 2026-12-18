@@ -4,7 +4,6 @@ import BrandWord from '@/components/BrandWord';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { BrandMark } from '@/components/AuthShell';
 import { useCart } from '@/lib/cart';
 
 export default function SiteNav({ signedIn, staff = false }: { signedIn: boolean; staff?: boolean }) {
@@ -22,7 +21,6 @@ export default function SiteNav({ signedIn, staff = false }: { signedIn: boolean
     <header className={`nav${solid ? ' solid' : ''}`}>
       <div className="nav-in">
         <Link className="brand" href="/">
-          <BrandMark size={26} />
           <BrandWord />
         </Link>
 

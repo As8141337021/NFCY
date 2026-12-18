@@ -3,13 +3,7 @@ import BrandWord from '@/components/BrandWord';
 
 export function BrandMark({ size = 30 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" style={{ color: 'var(--accent)' }}>
-      <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-        <path d="M13 10a8 8 0 0 1 0 12" />
-        <path d="M18 7a13 13 0 0 1 0 18" />
-      </g>
-      <circle cx="9.5" cy="16" r="2.2" fill="currentColor" />
-    </svg>
+    <img src="/images/kagzi/mark.png" width={size} height={size} alt="" style={{ borderRadius: 5 }} />
   );
 }
 
@@ -33,7 +27,6 @@ export default function AuthShell({
       <main className="center-page" id="main">
         <div style={{ width: '100%', maxWidth: 440 }}>
           <Link href="/" className="brand" style={{ marginBottom: 28, display: 'inline-flex' }}>
-            <BrandMark />
             <BrandWord />
           </Link>
 

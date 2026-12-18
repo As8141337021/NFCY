@@ -5,10 +5,6 @@ import { cardArtwork, hasCardArtwork } from '@/lib/card-artwork';
 import { CardArt } from './CardArt';
 
 const references: Record<string, { image: string; source: string; brand: string }> = {
-  'google-review-card': {
-    image: 'https://www.tapify.in/cdn/shop/files/3_903936d3-c698-471f-8639-0f578093327e.jpg?v=1766639281&width=1214',
-    source: 'https://www.tapify.in/products/premium-nfc-google-review-card', brand: 'Tapify',
-  },
   'google-review-stand': {
     image: 'https://zappycards.com/cdn/shop/files/Stand-1.png?v=1776620015',
     source: 'https://zappycards.com/products/zappycard-stand-custom', brand: 'ZappyCards',

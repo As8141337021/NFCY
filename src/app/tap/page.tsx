@@ -1,6 +1,6 @@
+import BrandWord from '@/components/BrandWord';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { BrandMark } from '@/components/AuthShell';
 
 export const metadata: Metadata = { title: 'Card tapped', robots: { index: false, follow: false } };
 
@@ -40,8 +40,7 @@ export default async function TapPage({ searchParams }: { searchParams: Promise<
       <main className="center-page" id="main">
         <div style={{ width: '100%', maxWidth: 440 }}>
           <Link href="/" className="brand" style={{ marginBottom: 28, display: 'inline-flex' }}>
-            <BrandMark />
-            <span className="brand-word">Kagzi</span>
+            <BrandWord />
           </Link>
 
           <div className="card">

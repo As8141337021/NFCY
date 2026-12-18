@@ -1,3 +1,4 @@
+import BrandWord from '@/components/BrandWord';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { db } from '@/lib/db';
@@ -466,14 +467,7 @@ export default async function Home() {
         <div className="wrap foot-in">
           <div className="foot-brand">
             <Link className="brand" href="/">
-              <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-                <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                  <path d="M13 10a8 8 0 0 1 0 12" />
-                  <path d="M18 7a13 13 0 0 1 0 18" />
-                </g>
-                <circle cx="9.5" cy="16" r="2.2" fill="currentColor" />
-              </svg>
-              <span className="brand-word">Kagzi</span>
+              <BrandWord />
             </Link>
             <p>Your digital identity. One tap away.</p>
           </div>
