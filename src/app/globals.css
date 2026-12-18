@@ -744,7 +744,17 @@ a{color:inherit}
   .steps{padding-left:26px}
   .steps-line{display:block;left:0}
   .prof.wide{grid-column:span 1}
-  .nav-cta{margin-left:auto}
+  .nav-in{gap:8px;padding:10px 12px}
+  .nav-in > .brand{min-width:0}
+  .nav-in > .brand > span{max-width:clamp(58px, 22vw, 100px)}
+  .nav-in > .row{flex-wrap:nowrap}
+  .nav-in > .row > .btn{min-height:44px;padding:0 9px;font-size:.8125rem}
+  .nav-in .nav-cta{margin-left:0}
+}
+@media (max-width:360px){
+  .nav-in > .row > .btn{padding-inline:7px;font-size:.75rem}
+}
+@media (max-width:720px){
   .h2{max-width:16ch}
   .vols li{flex:1;min-width:88px;padding:14px 12px}
 }
