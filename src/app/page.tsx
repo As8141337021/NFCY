@@ -9,7 +9,7 @@ import { assetUrl } from '@/lib/storage';
 import SiteNav from '@/components/SiteNav';
 import { CardArtDefs } from '@/components/CardArt';
 import ProductReferenceArt from '@/components/ProductReferenceArt';
-import { hasCardArtwork } from '@/lib/card-artwork';
+import { hasCardArtwork, cardFeatures } from '@/lib/card-artwork';
 import HeroScrub from '@/components/home/HeroScrub';
 import DemoHold from '@/components/home/DemoHold';
 import Reveals from '@/components/home/Reveals';
@@ -38,7 +38,7 @@ const FAQ = [
 ];
 
 const STEPS = [
-  ['01', 'Pick your card.', 'Seven of them. From ₹499.'],
+  ['01', 'Pick your card.', 'From ₹499.'],
   ['02', 'Your card arrives.', 'Printed for you, chipped, and already carrying your own link.'],
   ['03', 'Build your profile.', 'Name, business, socials, WhatsApp, products, location. Takes about ten minutes.'],
   ['04', 'Tap and share.', 'Hold it near any phone. Your profile opens. That is the whole thing.'],
@@ -47,7 +47,7 @@ const STEPS = [
 export default async function Home() {
   const [products, renewal, user] = await Promise.all([
     db.product.findMany({
-      where: { status: { in: ['ACTIVE', 'OUT_OF_STOCK'] }, kind: { not: 'RENEWAL' } },
+      where: { status: { in: ['ACTIVE', 'OUT_OF_STOCK'] }, kind: { not: 'RENEWAL' }, slug: { not: 'instagram-nfc-card' } },
       orderBy: { position: 'asc' },
       include: { images: { where: { isPrimary: true }, include: { media: true }, take: 1 } },
     }),
@@ -212,7 +212,7 @@ export default async function Home() {
             <div className="grid-cards">
               {products.map((p) => {
                 const photo = p.images[0];
-                const features = ((p.features as string[] | null) ?? []).slice(0, 6);
+                const features = cardFeatures(p.slug, (p.features as string[] | null) ?? []);
                 const featured = p.badge === 'Most popular';
                 const premium = p.badge === 'Premium';
 

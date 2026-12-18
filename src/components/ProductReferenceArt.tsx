@@ -1,18 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { cardArtwork, hasCardArtwork } from '@/lib/card-artwork';
+import { cardArtwork } from '@/lib/card-artwork';
 import { CardArt } from './CardArt';
 
 const references: Record<string, { image: string; source: string; brand: string }> = {
-  'google-review-stand': {
-    image: 'https://zappycards.com/cdn/shop/files/Stand-1.png?v=1776620015',
-    source: 'https://zappycards.com/products/zappycard-stand-custom', brand: 'ZappyCards',
-  },
-  'instagram-nfc-card': {
-    image: 'https://tapmo.in/cdn/shop/files/tapmo-black-metal-nfc-card-social-media-influencers_jpg.jpg?v=1767442902',
-    source: 'https://tapmo.in/products/tapmo-black-metal-nfc-card-for-social-media-influencers-bold-creator-identity-card', brand: 'TapMo',
-  },
 };
 
 function CardPreview({ name, artwork }: { name: string; artwork: (typeof cardArtwork)[string] }) {
@@ -38,7 +30,20 @@ function CardPreview({ name, artwork }: { name: string; artwork: (typeof cardArt
 /** Third-party design references are deliberately preview-only, not Kagzi product claims. */
 export default function ProductReferenceArt({ slug, name, preview }: { slug: string; name: string; preview: boolean }) {
   const [failed, setFailed] = useState(false);
-  if (hasCardArtwork(slug)) return <CardPreview name={name} artwork={cardArtwork[slug]} />;
+  if (slug === 'google-review-stand') {
+    return (
+      <img
+        src="/images/kagzi/google-review-stand.webp"
+        alt="Kagzi Google Review Stand on a counter"
+        width={900}
+        height={506}
+        loading="lazy"
+        style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 14 }}
+      />
+    );
+  }
+  const artwork = Object.prototype.hasOwnProperty.call(cardArtwork, slug) ? cardArtwork[slug] : undefined;
+  if (artwork) return <CardPreview name={name} artwork={artwork} />;
   const ref = references[slug];
   if (!preview || !ref || failed) return <CardArt slug={slug} className="card-svg" />;
   return (

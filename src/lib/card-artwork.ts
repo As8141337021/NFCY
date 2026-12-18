@@ -7,5 +7,28 @@ export const cardArtwork: Record<string, { file: string; width: number; height: 
 };
 
 export function hasCardArtwork(slug: string) {
-  return Object.prototype.hasOwnProperty.call(cardArtwork, slug);
+  return slug === 'google-review-stand' || Object.prototype.hasOwnProperty.call(cardArtwork, slug);
+}
+
+const businessCardSlugs = new Set([
+  'classic-nfc-card',
+  'black-matte-gold-nfc-card',
+  'signature-portrait-nfc-card',
+  'premium-metal-nfc-card',
+]);
+
+const businessCardFeatures = [
+  'NFC chip and QR backup',
+  'Full digital profile',
+  'Save contact in one tap',
+  'WhatsApp, socials, and website',
+  'Google Maps directions',
+  'Tap and click analytics',
+  'Up to 35 seconds of product or company video',
+  'Two-way contact exchange',
+  'See the organization you’ve joined',
+];
+
+export function cardFeatures(slug: string, savedFeatures: string[]) {
+  return businessCardSlugs.has(slug) ? businessCardFeatures : savedFeatures.slice(0, 6);
 }

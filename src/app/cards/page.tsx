@@ -7,21 +7,21 @@ import { assetUrl } from '@/lib/storage';
 import SiteNav from '@/components/SiteNav';
 import { CardArtDefs } from '@/components/CardArt';
 import ProductReferenceArt from '@/components/ProductReferenceArt';
-import { hasCardArtwork } from '@/lib/card-artwork';
+import { hasCardArtwork, cardFeatures } from '@/lib/card-artwork';
 import AddToCart from './AddToCart';
 import StandDesigns from './StandDesigns';
 
 export const metadata: Metadata = {
   title: 'Choose your card',
   description:
-    'Seven Kagzi cards, from ₹499. Every one of them opens the same digital profile, which you change from your phone whenever you want.',
+    'Shop Kagzi NFC cards and Google Review products, from ₹499.',
 };
 export const dynamic = 'force-dynamic';
 
 export default async function CardsPage() {
   const [products, user, renewal] = await Promise.all([
     db.product.findMany({
-      where: { status: { in: ['ACTIVE', 'OUT_OF_STOCK'] }, kind: { not: 'RENEWAL' } },
+      where: { status: { in: ['ACTIVE', 'OUT_OF_STOCK'] }, kind: { not: 'RENEWAL' }, slug: { not: 'instagram-nfc-card' } },
       orderBy: { position: 'asc' },
       include: { images: { orderBy: { position: 'asc' }, include: { media: true }, take: 1 } },
     }),
@@ -53,7 +53,7 @@ export default async function CardsPage() {
             <div className="grid-cards">
               {products.map((p) => {
                 const photo = p.images[0];
-                const features = ((p.features as string[] | null) ?? []).slice(0, 6);
+                const features = cardFeatures(p.slug, (p.features as string[] | null) ?? []);
                 const featured = p.badge === 'Most popular';
                 const premium = p.badge === 'Premium';
 
