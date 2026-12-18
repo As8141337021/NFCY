@@ -60,6 +60,7 @@ export default async function CardsPage() {
                 return (
                   <article
                     key={p.id}
+                    id={p.slug}
                     className={`pcard in done${featured ? ' featured' : ''}${premium ? ' premium' : ''}`}
                   >
                     {p.badge ? <span className={`badge${premium ? ' gold' : ''}`}>{p.badge}</span> : null}

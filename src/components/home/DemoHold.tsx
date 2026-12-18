@@ -173,16 +173,7 @@ export default function DemoHold() {
           <button className="tapcard" ref={cardRef} type="button" aria-describedby="tap-help">
             <span className="sr-only">Press and hold to tap the card against the phone</span>
             <svg viewBox="0 0 340 214" className="card-svg" aria-hidden="true">
-              <rect x="2" y="2" width="336" height="210" rx="18" fill="url(#heroFace)" />
-              <rect x="2.75" y="2.75" width="334.5" height="208.5" rx="17.5" fill="none" stroke="#34E0F0" strokeOpacity=".4" strokeWidth="1.5" />
-              <g transform="translate(250,150)" fill="none" stroke="#34E0F0" strokeWidth="3" strokeLinecap="round">
-                <path d="M0 -14a13 13 0 0 1 0 28" />
-                <path d="M9 -24a23 23 0 0 1 0 48" />
-              </g>
-              <circle cx="243" cy="150" r="3.6" fill="#34E0F0" />
-              <text x="34" y="47" fontFamily="var(--display)" fontSize="22" fontWeight="700" letterSpacing="-.7" fill="#EAF0F6" fillOpacity=".92">
-                Kagzi
-              </text>
+              <image href="/images/kagzi/metal-front.webp" width="340" height="214" />
             </svg>
             <svg className="tapring" viewBox="0 0 64 64" aria-hidden="true">
               <circle cx="32" cy="32" r="28" fill="none" stroke="var(--line)" strokeWidth="3" />

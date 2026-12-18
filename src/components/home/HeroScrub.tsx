@@ -61,7 +61,7 @@ type BandDef = {
 };
 
 const BANDS: BandDef[] = [
-  { a: 0, b: 0.25, entrance: 'drift', headline: 'A paper card is you from the day it was printed.' },
+  { a: 0, b: 0.25, entrance: 'drift', headline: 'Beyond paper. Make every tap an introduction.' },
   {
     a: 0.27, b: 0.52, entrance: 'depth',
     headline: 'This one changes when you do.',
@@ -471,7 +471,7 @@ export default function HeroScrub() {
           </div>
         </div>
         <div className="static-copy">
-          <h1>Your digital identity. One tap away.</h1>
+          <h1>Beyond paper. Make every tap an introduction.</h1>
           <p>One NFC card. Your whole profile behind it. Change it any time, from your phone.</p>
           <div className="band-cta">
             <Link className="btn btn-accent" href="/cards">
@@ -490,19 +490,7 @@ export default function HeroScrub() {
 function HeroCard() {
   return (
     <svg viewBox="0 0 340 214" className="card-svg">
-      <rect x="2" y="2" width="336" height="210" rx="18" fill="url(#heroFace)" />
-      <rect x="2" y="2" width="336" height="210" rx="18" fill="url(#heroSheen)" />
-      <rect x="2.75" y="2.75" width="334.5" height="208.5" rx="17.5" fill="none" stroke="#34E0F0" strokeOpacity=".34" strokeWidth="1.5" />
-      <g transform="translate(250,150)" fill="none" stroke="#34E0F0" strokeOpacity=".85" strokeWidth="3" strokeLinecap="round">
-        <path d="M0 -14a13 13 0 0 1 0 28" />
-        <path d="M9 -24a23 23 0 0 1 0 48" />
-      </g>
-      <circle cx="243" cy="150" r="3.6" fill="#34E0F0" />
-      <text x="34" y="47" fontFamily="var(--display)" fontSize="22" fontWeight="700" letterSpacing="-.7" fill="#EAF0F6" fillOpacity=".92">
-        Kagzi
-      </text>
-      <rect x="36" y="152" width="92" height="6" rx="3" fill="#EAF0F6" fillOpacity=".10" />
-      <rect x="36" y="166" width="62" height="6" rx="3" fill="#EAF0F6" fillOpacity=".07" />
+      <image href="/images/kagzi/classic-front.webp" width="340" height="214" />
     </svg>
   );
 }

@@ -1,3 +1,4 @@
+import { env } from '@/lib/env';
 import Image from 'next/image';
 import styles from './stand-designs.module.css';
 
@@ -17,7 +18,14 @@ export default function StandDesigns() {
     <section className={styles.section} id="stand-designs" aria-labelledby="stand-designs-title">
       <div className="wrap">
         <h2 className="h2" id="stand-designs-title">Countertop stand designs</h2>
-        <p className={styles.intro}>Browse the acrylic stand designs. Prices will be announced separately.</p>
+        <p className={styles.intro}>We also offer acrylic countertop stands for Google reviews, menus, and contact sharing.</p>
+        <p>
+          <a className="btn btn-accent"
+            href={`https://wa.me/${env.whatsapp}?text=${encodeURIComponent('Hi Kagzi, I’d like to enquire about your countertop stand designs.')}`}
+            target="_blank" rel="noopener noreferrer">
+            Inquire now on WhatsApp
+          </a>
+        </p>
         <div className={styles.grid}>
           {designs.map((design) => (
             <article key={design.image} className={styles.card}>

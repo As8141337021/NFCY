@@ -72,22 +72,6 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <CardArtDefs />
-      <svg className="defs" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="heroFace" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#20252F" />
-            <stop offset="0.45" stopColor="#12161E" />
-            <stop offset="1" stopColor="#080A0F" />
-          </linearGradient>
-          <linearGradient id="heroSheen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#fff" stopOpacity="0" />
-            <stop offset="0.42" stopColor="#fff" stopOpacity="0.16" />
-            <stop offset="0.55" stopColor="#fff" stopOpacity="0.03" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-      </svg>
-
       <div className="env" aria-hidden="true">
         <div className="env-glow" />
         <div className="env-grain" />
@@ -341,8 +325,7 @@ export default async function Home() {
               <p className="kicker reveal">For shops, salons and restaurants</p>
               <h2 className="h2 reveal">Some cards never leave the counter.</h2>
               <p className="lede reveal">
-                A customer who is already happy will leave a review. They just will not go looking for your listing.
-                Put the card in front of them and it takes fifteen seconds.
+                Put a Google Review Card or a countertop stand at checkout so customers can tap or scan before they leave.
               </p>
               <ul className="tags reveal">
                 {['Restaurants', 'Salons', 'Clinics', 'Hotels', 'Jewellery', 'Retail', 'Workshops', 'Reception desks'].map((t) => (
@@ -352,14 +335,18 @@ export default async function Home() {
               <p className="note reveal">
                 Kagzi sends people to your real Google listing. Nothing more. Reviews are theirs to write.
               </p>
-              <p className="reveal counters-cta">
-                <Link className="btn btn-ghost" href="/cards">
-                  See the counter products
-                </Link>
-              </p>
             </div>
-            <div className="counters-art reveal" aria-hidden="true">
-              <CounterScene />
+            <div className="reveal" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 14 }}>
+              <Link className="btn btn-ghost" href="/cards#google-review-card" style={{ flexDirection: 'column', whiteSpace: 'normal', padding: 12 }}>
+                <img src="/images/kagzi/google-review-front.webp" alt="" width={460} height={729} loading="lazy"
+                  style={{ width: '100%', height: 160, objectFit: 'contain' }} />
+                Google Review Card
+              </Link>
+              <Link className="btn btn-ghost" href="/cards#stand-designs" style={{ flexDirection: 'column', whiteSpace: 'normal', padding: 12 }}>
+                <img src="/images/stand-photos/ivory-arch.webp" alt="" loading="lazy"
+                  style={{ width: '100%', height: 160, objectFit: 'contain' }} />
+                Countertop stand designs
+              </Link>
             </div>
           </div>
         </section>
@@ -557,63 +544,6 @@ function StepArt({ index }: { index: number }) {
       <g fill="none" stroke="#34E0F0" strokeWidth="2.4" strokeLinecap="round" opacity=".9">
         <path d="M62 36a10 10 0 0 1 0 18" />
         <path d="M56 30a18 18 0 0 1 0 30" />
-      </g>
-    </svg>
-  );
-}
-
-function CounterScene() {
-  return (
-    <svg viewBox="0 0 360 300">
-      <defs>
-        <linearGradient id="gStandFace2" x1="0" y1="0" x2=".7" y2="1">
-          <stop offset="0" stopColor="#242B37" />
-          <stop offset="1" stopColor="#0C0F16" />
-        </linearGradient>
-        <linearGradient id="gDeskTop" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#2A313D" stopOpacity="0" />
-          <stop offset=".18" stopColor="#2A313D" />
-          <stop offset=".82" stopColor="#2A313D" />
-          <stop offset="1" stopColor="#2A313D" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="gDeskFront" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#141922" />
-          <stop offset="1" stopColor="#141922" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-
-      <rect x="0" y="212" width="360" height="4" fill="url(#gDeskTop)" />
-      <rect x="14" y="216" width="332" height="62" fill="url(#gDeskFront)" />
-      <ellipse cx="180" cy="214" rx="92" ry="8" fill="#000" fillOpacity=".6" />
-
-      <path d="M98 66 L262 66 L272 194 L88 194 Z" fill="url(#gStandFace2)" stroke="#3A4454" strokeWidth="1.4" />
-      <path d="M98 66 L262 66" stroke="#525F76" strokeWidth="1.4" />
-      <path d="M88 194 L272 194 L284 212 L76 212 Z" fill="#171C26" stroke="#3A4454" strokeWidth="1.2" />
-
-      <text x="180" y="100" textAnchor="middle" fontFamily="var(--display)" fontSize="15" fontWeight="700" letterSpacing="-.2" fill="#EAF0F6" fillOpacity=".92">
-        Rate us on Google
-      </text>
-      <g transform="translate(186,144)" fill="none" stroke="#34E0F0" strokeWidth="3.4" strokeLinecap="round">
-        <path d="M0 -15a14 14 0 0 1 0 30" />
-        <path d="M10 -26a25 25 0 0 1 0 52" />
-      </g>
-      <circle cx="177" cy="144" r="4" fill="#34E0F0" />
-      <text x="180" y="180" textAnchor="middle" fontFamily="var(--mono)" fontSize="9" letterSpacing="1.9" fill="#34E0F0" fillOpacity=".8">
-        TAP OR SCAN
-      </text>
-
-      <g transform="translate(292,112) rotate(11)">
-        <rect x="0" y="0" width="48" height="92" rx="10" fill="#12161E" stroke="#3A4454" strokeWidth="1.2" />
-        <rect x="5" y="6" width="38" height="80" rx="7" fill="#06080C" />
-        <g fill="#D9B06A" transform="translate(24,32) scale(.52)">
-          <path d="M0 -14l4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4L0 11.6l-8.4 4.5 1.6-9.4-6.9-6.7 9.5-1.4z" />
-        </g>
-        <rect x="12" y="50" width="24" height="4" rx="2" fill="#EAF0F6" fillOpacity=".22" />
-        <rect x="15" y="60" width="18" height="4" rx="2" fill="#EAF0F6" fillOpacity=".14" />
-      </g>
-      <g className="counters-wave" stroke="#34E0F0" fill="none" strokeWidth="2" strokeLinecap="round">
-        <path d="M262 132a28 28 0 0 1 0 38" opacity=".55" />
-        <path d="M274 120a44 44 0 0 1 0 62" opacity=".3" />
       </g>
     </svg>
   );
