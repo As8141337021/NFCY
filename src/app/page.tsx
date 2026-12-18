@@ -212,6 +212,8 @@ export default async function Home() {
                         <img
                           src={assetUrl(photo.media.id, photo.media.externalUrl)}
                           alt={photo.alt ?? p.name}
+                          loading="lazy"
+                          decoding="async"
                           style={{ width: '100%', height: 'auto', borderRadius: 14, display: 'block' }}
                         />
                       ) : (

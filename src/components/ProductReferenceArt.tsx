@@ -19,8 +19,8 @@ function CardPreview({ name, artwork }: { name: string; artwork: (typeof cardArt
       onClick={() => setShowBack(current => !current)}
     >
       <span className="classic-card-faces" data-flipped={showBack}>
-        <img src={`/images/kagzi/${artwork.file}-front.webp`} alt="" width={artwork.width} height={artwork.height} />
-        <img src={`/images/kagzi/${artwork.file}-back.webp`} alt="" width={artwork.width} height={artwork.height} />
+        <img src={`/images/kagzi/${artwork.file}-front.webp`} alt="" width={artwork.width} height={artwork.height} loading="lazy" decoding="async" />
+        <img src={`/images/kagzi/${artwork.file}-back.webp`} alt="" width={artwork.width} height={artwork.height} loading="lazy" decoding="async" />
       </span>
       <span className="classic-card-hint">{artwork.file === 'metal' ? 'Rose Gold preview · ' : ''}Tap to see {showBack ? 'front' : 'back'}</span>
     </button>

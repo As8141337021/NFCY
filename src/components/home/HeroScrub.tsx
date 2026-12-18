@@ -208,7 +208,7 @@ export default function HeroScrub() {
         const assembly = Math.min(0.025, (bd.b - bd.a) * 0.35);
         let k = clamp((p - bd.a) / assembly, 0, 1);
         if (bd.first) k = Math.max(k, loadK);
-        if (Math.abs(k - bd.k) > 0.008 || k === 1 || k === 0) {
+        if (k !== bd.k && (Math.abs(k - bd.k) > 0.008 || k === 1 || k === 0)) {
           bd.k = k;
           bd.el.style.setProperty('--k', k.toFixed(3));
         }
@@ -303,7 +303,12 @@ export default function HeroScrub() {
     const io = new IntersectionObserver(
       (es) => {
         heroOnScreen = es[0].isIntersecting;
-        if (heroOnScreen) kick();
+        if (heroOnScreen) {
+          onScroll();
+        } else if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
       },
       { rootMargin: '10% 0px' },
     );
@@ -489,8 +494,14 @@ export default function HeroScrub() {
 
 function HeroCard() {
   return (
-    <svg viewBox="0 0 340 214" className="card-svg">
-      <image href="/images/kagzi/classic-front.webp" width="340" height="214" />
-    </svg>
+    <img
+      src="/images/kagzi/hero-black-card.webp"
+      className="card-svg"
+      alt=""
+      width={780}
+      height={491}
+      fetchPriority="high"
+      style={{ borderRadius: '4% / 6%' }}
+    />
   );
 }
