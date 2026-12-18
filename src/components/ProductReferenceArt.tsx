@@ -33,8 +33,8 @@ export default function ProductReferenceArt({ slug, name, preview }: { slug: str
   if (slug === 'google-review-stand') {
     return (
       <img
-        src="/images/kagzi/google-review-stand.webp"
-        alt="Kagzi Google Review Stand on a counter"
+        src="/images/kagzi/google-review-stand-cutout.webp"
+        alt="Front view of the Kagzi Google Review Stand"
         width={900}
         height={506}
         loading="lazy"
