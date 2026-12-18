@@ -138,33 +138,23 @@ export default function DemoHold() {
           </ol>
 
           <p className={`demo-done${done ? ' on' : ''}`}>
-            That is what your customer sees. You wrote it. You can change it in ten seconds.
+            You’ve opened Meera Rao’s sample profile. Your customers can see your details in the same format.
           </p>
         </div>
 
         <div className={`demo-stage${done ? ' done' : ''}`} ref={stageRef}>
           <div className="phone" aria-hidden="true">
             <div className="phone-screen">
-              <div className="pf">
-                <div className="pf-cover" />
-                <div className="pf-avatar" />
-                <div className="pf-name" />
-                <div className="pf-role" />
-                <div className="pf-btns">
-                  <i />
-                  <i />
-                  <i />
+              <div className="pf" style={{ textAlign: 'center', color: '#f4f0e8', background: '#111110' }}>
+                <div className="pf-cover" style={{ height: '30%', background: 'linear-gradient(145deg, #272118, #8d724c)' }} />
+                <div className="pf-avatar" style={{ display: 'grid', placeItems: 'center', background: '#272118', color: '#e7c78d', fontWeight: 700 }}>MR</div>
+                <div style={{ margin: '34px 8px 0', fontSize: 'clamp(11px, 2.5vw, 18px)', fontWeight: 700 }}>Meera Rao</div>
+                <div style={{ margin: '3px 8px 0', fontSize: 10, color: '#c7bfb2' }}>Interior Designer · Studio Marigold</div>
+                <div className="pf-btns" style={{ gap: 4, padding: '0 5px', marginTop: 10, fontSize: 8 }}>
+                  <span style={{ background: '#d8b77d', color: '#111110', borderRadius: 5, padding: '5px 4px' }}>Save contact</span>
+                  <span style={{ background: '#302a23', borderRadius: 5, padding: '5px 4px' }}>WhatsApp</span>
                 </div>
-                <div className="pf-row" />
-                <div className="pf-row short" />
-                <div className="pf-tiles">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <div className="pf-row" />
-                <div className="pf-row short" />
+                <div style={{ marginTop: 8, fontSize: 8, color: '#e7c78d' }}>Website · Directions · Exchange contact</div>
               </div>
               <div className="pf-idle">Ready to tap</div>
             </div>
