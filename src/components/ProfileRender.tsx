@@ -763,9 +763,8 @@ function LeadForm({
     onSent();
   }
 
-  return (
-    <section className="pp-section">
-      <h2>{title}</h2>
+  const formContent = (
+    <>
       {exchange && !sent ? <p className="muted small">Share your details with {ownerName} so they can connect with you. Completely optional — you can still save their contact without sharing yours.</p> : null}
       {sent ? (
         <p className="form-good" role="status">{exchange ? "Thank you! Your contact details have been shared." : "Thanks. Your message has been sent and they will get back to you."}</p>
@@ -818,6 +817,17 @@ function LeadForm({
           </button>
         </form>
       )}
+    </>
+  );
+
+  return exchange ? (
+    <section className="pp-section">
+      <h2>{title}</h2>
+      {formContent}
     </section>
+  ) : (
+    <ProfileSection title={title || 'Send me a message'} badge={<IconMail />}>
+      {formContent}
+    </ProfileSection>
   );
 }
