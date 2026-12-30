@@ -121,6 +121,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         {
           // the whole profile, buttons included, takes the colour they picked
           '--pp-accent': accent,
+          '--pp-highlight': accent === '#000000' || accent.toUpperCase() === '#FFFFFF' ? 'var(--text-primary)' : undefined,
           '--accent': accent,
           '--accent-hover': accent,
           '--accent-muted': rgba(accent, 0.16),

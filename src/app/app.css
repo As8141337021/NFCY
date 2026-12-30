@@ -775,7 +775,7 @@ main:has(> .pp:not(.pp-preview)){background:color-mix(in srgb,var(--canvas) 94%,
   color: var(--pp-highlight);
 }
 .pp .pp-contact-icons > .btn:focus-visible {
-  outline: 2px solid var(--pp-accent);
+  outline: 2px solid var(--pp-highlight);
   outline-offset: 2px;
 }
 .pp .pp-contact-icons > .btn svg { width: 21px; height: 21px; }

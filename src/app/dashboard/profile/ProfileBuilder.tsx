@@ -37,7 +37,23 @@ const TABS = [
 type TabId = (typeof TABS)[number]['id'];
 
 
-const ACCENTS = ['#D3B782','#80633D','#B8CEE3','#526B7D','#775D80','#936555','#CFB783','#E3B6A6','#856638','#9C5946','#C4B38B','#65704A'];
+const ACCENTS = [
+  { name: 'White', color: '#FFFFFF' },
+  { name: 'Black', color: '#000000' },
+  { name: 'Grey', color: '#808080' },
+  { name: 'Red', color: '#DC2626' },
+  { name: 'Orange', color: '#EA580C' },
+  { name: 'Yellow', color: '#EAB308' },
+  { name: 'Green', color: '#16A34A' },
+  { name: 'Blue', color: '#2563EB' },
+  { name: 'Purple', color: '#7C3AED' },
+  { name: 'Pink', color: '#DB2777' },
+  { name: 'Brown', color: '#795548' },
+  ...PROFILE_THEMES.map((theme) => ({
+    name: PROFILE_PALETTES[theme].name,
+    color: PROFILE_PALETTES[theme].accent,
+  })),
+];
 
 type Details = {
   fullName: string; designation: string; company: string; bio: string;
@@ -482,22 +498,31 @@ export default function ProfileBuilder({
               </div>
 
               <div className="field">
-                <label>Accent colour</label>
-                <div className="row" style={{ gap: 10 }}>
-                  {ACCENTS.map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      aria-label={`Use ${c}`}
-                      aria-pressed={details.accentColor.toLowerCase() === c.toLowerCase()}
-                      onClick={() => setDetails((d) => ({ ...d, accentColor: c }))}
-                      style={{
-                        width: 34, height: 34, borderRadius: 10, background: c, cursor: 'pointer',
-                        border: details.accentColor.toLowerCase() === c.toLowerCase() ? '2px solid #fff' : '1px solid var(--line-strong)',
-                      }}
-                    />
-                  ))}
+                <label htmlFor="profile-accent-colour">Accent colour</label>
+                <div className="row" style={{ gap: 10 }} role="group" aria-label="Accent colour presets">
+                  {ACCENTS.map(({ name, color }) => {
+                    const selected = details.accentColor.toLowerCase() === color.toLowerCase();
+                    return (
+                      <button
+                        key={color}
+                        type="button"
+                        aria-label={`Use ${name}`}
+                        aria-pressed={selected}
+                        title={name}
+                        onClick={() => setDetails((d) => ({ ...d, accentColor: color }))}
+                        style={{
+                          width: 34,
+                          height: 34,
+                          borderRadius: 10,
+                          background: color,
+                          border: selected ? '2px solid #fff' : '1px solid var(--line-strong)',
+                          cursor: 'pointer',
+                        }}
+                      />
+                    );
+                  })}
                   <input
+                    id="profile-accent-colour"
                     type="color"
                     value={details.accentColor}
                     onChange={setD('accentColor')}
