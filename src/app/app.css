@@ -743,3 +743,74 @@ main:has(> .pp:not(.pp-preview)){background:color-mix(in srgb,var(--canvas) 94%,
   font-family:var(--profile-heading,Georgia,serif);font-weight:var(--profile-weight,500);
   letter-spacing:var(--profile-spacing,-.025em);font-size:1.18rem;
 }
+
+/* Public profile shortcuts and disclosures */
+.pp .pp-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 78px), 1fr));
+  gap: 8px;
+}
+.pp .pp-actions > .btn {
+  min-width: 0;
+  min-height: 66px;
+  padding: 7px 4px;
+  grid-column: auto;
+  flex-direction: column;
+  gap: 5px;
+  font-size: .72rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  border-radius: 15px;
+}
+.pp .pp-actions > .btn svg { width: 20px; height: 20px; flex: none; }
+.pp .pp-disclosure {
+  margin-top: 12px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--pp-surface);
+}
+.pp .pp-disclosure > summary {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+.pp .pp-disclosure > summary::-webkit-details-marker { display: none; }
+.pp .pp-disclosure > summary::after { content: '+'; margin-inline-start: auto; font-size: 1.2rem; color: var(--pp-accent); }
+.pp .pp-disclosure[open] > summary::after { content: '−'; }
+.pp .pp-disclosure[open] { padding-bottom: 12px; }
+.pp .pp-disclosure[open] > summary { margin-bottom: 6px; }
+.pp-section-icon {
+  width: 32px; height: 32px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 10px; color: var(--pp-accent); background: var(--accent-muted);
+}
+.pp-section-icon svg { width: 17px; height: 17px; }
+.pp-section-icon img { width: 24px; height: 24px; object-fit: contain; }
+.pp .pp-biz-main :is(img,.pp-org-mark),
+.pp .pp-biz-head :is(img,.pp-org-mark),
+.pp .pp-org :is(img,.pp-org-mark) { width: 42px; height: 42px; }
+.pp.pp-violet-signature {
+  color-scheme: dark;
+  --canvas: #100c1b;
+  --canvas-2: #171023;
+  --panel: #1c142a;
+  --panel-2: #241934;
+  --text-primary: #fff7ff;
+  --text-secondary: #d7c7e3;
+  --line: #423050;
+  --line-strong: #735982;
+  --pp-cover-foil: #ed559a;
+  --pp-highlight: #ff9aca;
+  color: var(--text-primary);
+  background: radial-gradient(ellipse at top, #2e163d, transparent 34rem), var(--canvas);
+}
+.pp.pp-violet-signature :is(.pp-actions,.pp-bar) .btn-accent {
+  background: linear-gradient(125deg, #ff80ae, #e554b5);
+  color: #170b20;
+}
