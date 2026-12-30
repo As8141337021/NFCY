@@ -937,3 +937,39 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 @media (prefers-reduced-motion: reduce) {
   .classic-card-faces { transition: none; }
 }
+
+/* Kagzi public storefront palette */
+.kagzi-storefront {
+  --canvas: #0e0917;
+  --canvas-2: #171022;
+  --panel: #1d142c;
+  --panel-2: #2a1c3b;
+  --line: #42304f;
+  --line-strong: #735981;
+  --accent: #ff82bc;
+  --accent-hover: #ffabd3;
+  --accent-muted: #ff82bc24;
+  --ink: #1b1024;
+  --text-primary: #fff7ff;
+  --text-secondary: #dacbe5;
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--text-primary);
+}
+.kagzi-storefront .env-glow {
+  background: radial-gradient(45% 45% at 75% 28%, #68217a55, transparent 75%),
+              radial-gradient(38% 38% at 25% 64%, #521d7a44, transparent 75%);
+}
+.kagzi-storefront .nav.solid { background: #171022e8; }
+.kagzi-storefront .btn-accent {
+  background: linear-gradient(120deg, #ffa6d2, #ed69ba);
+  box-shadow: 0 8px 24px -15px #ed69ba;
+}
+.kagzi-storefront .btn-accent:hover { background: #ffabd3; }
+.kagzi-storefront .scene-plane {
+  background: linear-gradient(90deg, transparent, #cf6eee, transparent);
+  box-shadow: 0 0 30px 6px #cf6eee55;
+}
+.kagzi-storefront .scene-bloom,
+.kagzi-storefront .scene-splash,
+.kagzi-storefront .scene-field { filter: hue-rotate(115deg); }

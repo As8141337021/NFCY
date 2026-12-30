@@ -30,7 +30,7 @@ export default async function CardsPage() {
   ]);
 
   return (
-    <>
+    <div className="kagzi-storefront">
       <CardArtDefs />
       <div className="env" aria-hidden="true">
         <div className="env-glow" />
@@ -131,6 +131,6 @@ export default async function CardsPage() {
 
         <StandDesigns />
       </main>
-    </>
+    </div>
   );
 }

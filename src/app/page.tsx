@@ -68,7 +68,7 @@ export default async function Home() {
   };
 
   return (
-    <>
+    <div className="kagzi-storefront">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <CardArtDefs />
@@ -502,7 +502,7 @@ export default async function Home() {
           <p className="mono">© {new Date().getFullYear()} Kagzi</p>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
 

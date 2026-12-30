@@ -61,8 +61,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
     // The download is independent of sharing details. The server tracks it.
   }
   const design = profileDesign(p.template);
-  const signaturePalette = p.username.toLowerCase() === 'arihantsurana';
-  const accent = signaturePalette ? '#ed559a' : profileAccent(design.theme, p.accentColor);
+  const accent = profileAccent(design.theme, p.accentColor);
 
   const products = p.products.filter((product) => product.active);
   const gallery = p.gallery.filter((item) => item.url);
@@ -102,7 +101,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
 
   return (
     <div
-      className={`pp pp-${design.theme} pp-template-${design.template} profile-type-${design.resolvedTypography}${live ? '' : ' pp-preview'}${signaturePalette ? ' pp-violet-signature' : ''}`}
+      className={`pp pp-${design.theme} pp-template-${design.template} profile-type-${design.resolvedTypography}${live ? '' : ' pp-preview'}`}
       style={
         {
           // the whole profile, buttons included, takes the colour they picked
@@ -161,16 +160,16 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         ) : null}
 
         {/* the actions a visitor most likely wants */}
-        <div className="pp-actions">
+        <div className="pp-actions pp-contact-icons" role="group" aria-label="Contact actions">
           <a
             className="btn btn-accent wide"
             href={live ? `/api/profile/${p.id}/vcard` : '#'}
             onClick={saveContact}
           >
-            <IconDownload /><span>Save contact</span>
+            <IconDownload /><span className="sr-only">Save contact</span>
           </a>
 
-          {p.leadFormEnabled ? <button type="button" className="btn btn-ghost wide" onClick={() => exchangeDialog.current?.showModal()}><IconExternal /><span>Exchange contact</span></button> : null}
+          {p.leadFormEnabled ? <button type="button" className="btn btn-ghost wide" onClick={() => exchangeDialog.current?.showModal()}><span aria-hidden="true">EX</span><span className="sr-only">Exchange contact details</span></button> : null}
 
           {whatsapp ? (
             <a
@@ -179,13 +178,13 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
               target="_blank" rel="noopener"
               onClick={(e) => { guard(e); hit('CLICK_WHATSAPP'); }}
             >
-              <IconWhatsApp /><span>WhatsApp</span>
+              <IconWhatsApp /><span className="sr-only">WhatsApp</span>
             </a>
           ) : null}
 
           {phone ? (
             <a className="btn btn-ghost" href={`tel:+91${phone}`} onClick={(e) => { guard(e); hit('CLICK_CALL'); }}>
-              <IconPhone /><span>Call</span>
+              <IconPhone /><span className="sr-only">Call</span>
             </a>
           ) : null}
 
@@ -195,13 +194,13 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
 
           {email ? (
             <a className="btn btn-ghost" href={`mailto:${email}`} onClick={(e) => { guard(e); hit('CLICK_EMAIL'); }}>
-              <IconMail /><span>Email</span>
+              <IconMail /><span className="sr-only">Email</span>
             </a>
           ) : null}
 
           {website ? (
             <a className="btn btn-ghost" href={website} target="_blank" rel="noopener" onClick={(e) => { guard(e); hit('CLICK_WEBSITE'); }}>
-              <IconGlobe /><span>Website</span>
+              <IconGlobe /><span className="sr-only">Website</span>
             </a>
           ) : null}
           {p.referralOffer && p.referralAudience && shareUrl ? (
@@ -211,11 +210,11 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         </div>
 
         {p.introVideoUrl ? (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconExternal /></span><span>Business introduction</span></summary>
+          <section className="pp-section">
+            <h2>Business introduction</h2>
             <video className="pp-intro-video" src={p.introVideoUrl} controls playsInline preload="none"
               poster={p.coverUrl ?? undefined} aria-label={`Business introduction by ${p.fullName}`} />
-          </details>
+          </section>
         ) : null}
 
         {/* The main business, with everything that was entered for it.
@@ -223,8 +222,8 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
             category, an address and a GST number that someone had carefully
             typed never reached the page at all. */}
         {b ? (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon">{b.logoUrl ? <img src={b.logoUrl} alt="" loading="lazy" /> : <IconGlobe />}</span><span>{b.name}</span></summary>
+          <section className="pp-section">
+            <h2>{b.name}</h2>
 
             <div className="pp-biz-card">
               <div className="pp-biz-main">
@@ -287,12 +286,12 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </div>
               ) : null}
             </div>
-          </details>
+          </section>
         ) : null}
 
         {b?.showHours && b.hours && b.hours.length > 0 ? (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconCake /></span><span>Opening hours</span></summary>
+          <section className="pp-section">
+            <h2>Opening hours</h2>
             <div className="pp-hours">
               {b.hours.map((h) => (
                 <div key={h.day}>
@@ -301,24 +300,24 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </div>
               ))}
             </div>
-          </details>
+          </section>
         ) : null}
 
         {/* everything else this person runs */}
         {others.length > 0 && (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconGlobe /></span><span>{others.length === 1 ? 'Also runs' : 'Also runs these'}</span></summary>
+          <section className="pp-section">
+            <h2>{others.length === 1 ? 'Also runs' : 'Also runs these'}</h2>
             <div className="stack-sm">
               {others.map((biz) => (
                 <OtherBusiness key={biz.id} biz={biz} live={live} guard={guard} hit={hit} />
               ))}
             </div>
-          </details>
+          </section>
         )}
 
         {p.documents.filter((d) => d.active).length > 0 && (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconDownload /></span><span>Files you can download</span></summary>
+          <section className="pp-section">
+            <h2>Files you can download</h2>
             <div className="stack-sm">
               {p.documents.filter((d) => d.active).map((d) => (
                 <a
@@ -339,12 +338,12 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </a>
               ))}
             </div>
-          </details>
+          </section>
         )}
 
         {p.services.filter((s) => s.active).length > 0 && (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconCheck /></span><span>Services</span></summary>
+          <section className="pp-section">
+            <h2>Services</h2>
             <div className="stack-sm">
               {p.services.filter((s) => s.active).map((s) => (
                 <a
@@ -365,12 +364,12 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </a>
               ))}
             </div>
-          </details>
+          </section>
         )}
 
         {products.length > 0 && (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconCheck /></span><span>Products</span></summary>
+          <section className="pp-section">
+            <h2>Products</h2>
             <div className="pp-products">
               {products.map((product) => (
                 <article key={product.id} className="pp-product">
@@ -395,15 +394,15 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </article>
               ))}
             </div>
-          </details>
+          </section>
         )}
 
         {gallery.length > 0 ? <ProfileGallery items={gallery} /> : null}
 
         {/* networking bodies: BNI, Rotary, a chamber of commerce */}
         {p.affiliations.length > 0 && (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconGlobe /></span><span>Member of</span></summary>
+          <section className="pp-section">
+            <h2>Member of</h2>
             <div className="pp-orgs">
               {p.affiliations.map((a) => {
                 const inner = (
@@ -440,12 +439,12 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 );
               })}
             </div>
-          </details>
+          </section>
         )}
 
         {p.socials.length > 0 && (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconExternal /></span><span>Find me on</span></summary>
+          <section className="pp-section">
+            <h2>Find me on</h2>
             <div className="pp-socials">
               {p.socials.map((s) => {
                 const Icon = SOCIAL_ICONS[s.platform] ?? SOCIAL_ICONS.custom;
@@ -465,15 +464,15 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 );
               })}
             </div>
-          </details>
+          </section>
         )}
 
         {/* Only for someone with no business at all. Once there is one, its
             address and its Directions live in its own block, and repeating them
             here just gave the same link a second and third button. */}
         {!b && (p.address || p.mapsUrl) && (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconMap /></span><span>Where to find me</span></summary>
+          <section className="pp-section">
+            <h2>Where to find me</h2>
             {p.address ? <p className="muted" style={{ whiteSpace: 'pre-wrap' }}>{p.address}</p> : null}
             {p.mapsUrl ? (
               <p style={{ marginTop: 12 }}>
@@ -482,12 +481,12 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </a>
               </p>
             ) : null}
-          </details>
+          </section>
         )}
 
         {p.upiId ? (
-          <details className="pp-section pp-disclosure">
-            <summary><span className="pp-section-icon"><IconExternal /></span><span>Pay</span></summary>
+          <section className="pp-section">
+            <h2>Pay</h2>
             <a
               className="pp-card"
               href={`upi://pay?pa=${encodeURIComponent(p.upiId)}&pn=${encodeURIComponent(b?.name || p.fullName)}`}
@@ -499,7 +498,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 {p.paymentNote ? <p className="tiny">{p.paymentNote}</p> : null}
               </span>
             </a>
-          </details>
+          </section>
         ) : null}
 
         {p.leadFormEnabled ? (
@@ -526,13 +525,13 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         </dialog>
       ) : null}
       <div className="pp-bar">
-        <div className="pp-bar-in">
+        <div className="pp-bar-in pp-contact-icons" role="group" aria-label="Quick contact actions">
           <a
             className="btn btn-accent"
             href={live ? `/api/profile/${p.id}/vcard` : '#'}
             onClick={saveContact}
           >
-            Save contact
+            <IconDownload /><span className="sr-only">Save contact</span>
           </a>
           {whatsapp ? (
             <a
@@ -541,11 +540,11 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
               target="_blank" rel="noopener"
               onClick={(e) => { guard(e); hit('CLICK_WHATSAPP'); }}
             >
-              WhatsApp
+              <IconWhatsApp /><span className="sr-only">WhatsApp</span>
             </a>
           ) : phone ? (
             <a className="btn btn-ghost" href={`tel:+91${phone}`} onClick={(e) => { guard(e); hit('CLICK_CALL'); }}>
-              Call
+              <IconPhone /><span className="sr-only">Call</span>
             </a>
           ) : null}
         </div>
@@ -595,7 +594,7 @@ function ReferralButton({ name, company, offer, audience, url, live }: {
   return (
     <>
       <button type="button" className="btn btn-ghost wide" onClick={() => { setMessage(''); dialog.current?.showModal(); }}>
-        <IconExternal /><span>Share a referral</span>
+        <IconExternal /><span className="sr-only">Share a referral</span>
       </button>
       <dialog ref={dialog} className="pp-exchange-dialog" aria-labelledby={titleId}
         onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
@@ -609,7 +608,7 @@ function ReferralButton({ name, company, offer, audience, url, live }: {
             {live ? <button type="button" className="btn btn-accent" onClick={() => void share()}>Share</button> : null}
             <button type="button" className="btn btn-ghost" onClick={() => void copy()}>Copy introduction</button>
             {live ? (
-              <a className="btn btn-ghost" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a className="btn btn-ghost" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer"><IconWhatsApp /><span className="sr-only">WhatsApp</span></a>
             ) : null}
           </div>
           {message ? <p role="status" className="muted small">{message}</p> : null}
@@ -635,8 +634,8 @@ function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
   }
 
   return (
-    <details className="pp-section pp-disclosure" aria-labelledby={headingId}>
-      <summary id={headingId}><span className="pp-section-icon"><IconExternal /></span><span>Product Gallery</span></summary>
+    <section className="pp-section" aria-labelledby={headingId}>
+      <h2 id={headingId}>Product Gallery</h2>
       <div
         className="pp-photo-slider" ref={track}
         tabIndex={items.length > 1 ? 0 : undefined}
@@ -666,7 +665,7 @@ function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
           <button type="button" className="btn btn-ghost" aria-label="Next photo" disabled={current === items.length - 1} onClick={() => goTo(current + 1)}>›</button>
         </div>
       ) : null}
-    </details>
+    </section>
   );
 }
 
@@ -711,13 +710,13 @@ function OtherBusiness({
             {biz.whatsapp ? (
               <a className="btn btn-ghost btn-sm" href={`https://wa.me/91${biz.whatsapp}`} target="_blank" rel="noopener"
                  onClick={(e) => { guard(e); hit('CLICK_WHATSAPP', biz.name); }}>
-                <IconWhatsApp /><span>WhatsApp</span>
+                <IconWhatsApp /><span className="sr-only">WhatsApp</span>
               </a>
             ) : null}
             {biz.phone ? (
               <a className="btn btn-ghost btn-sm" href={`tel:+91${biz.phone}`}
                  onClick={(e) => { guard(e); hit('CLICK_CALL', biz.name); }}>
-                <IconPhone /><span>Call</span>
+                <IconPhone /><span className="sr-only">Call</span>
               </a>
             ) : null}
             {biz.mapsUrl ? (
@@ -729,7 +728,7 @@ function OtherBusiness({
             {biz.website ? (
               <a className="btn btn-ghost btn-sm" href={biz.website} target="_blank" rel="noopener"
                  onClick={(e) => { guard(e); hit('CLICK_WEBSITE', biz.name); }}>
-                <IconGlobe /><span>Website</span>
+                <IconGlobe /><span className="sr-only">Website</span>
               </a>
             ) : null}
           </div>
