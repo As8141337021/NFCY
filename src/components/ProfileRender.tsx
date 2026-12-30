@@ -235,95 +235,87 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
             It used to render only when "About" was filled in, so a logo, a
             category, an address and a GST number that someone had carefully
             typed never reached the page at all. */}
-        {b ? (
-          <ProfileSection title={b.name} badge={b.logoUrl ? <img src={b.logoUrl} alt="" loading="lazy" /> : b.name.slice(0, 2).toUpperCase()}>
+        {active.length > 0 && (
+          <section className="pp-section pp-businesses" aria-label="Businesses">
+            <h2>Businesses</h2>
+            {b ? (
+              <BusinessProfile business={b}>
 
-            <div className="pp-biz-card">
-              <div className="pp-biz-main">
-                {b.logoUrl ? (
-                  <img src={b.logoUrl} alt={b.name} loading="lazy" decoding="async" />
-                ) : (
-                  <span className="pp-org-mark" aria-hidden="true">{b.name.slice(0, 2).toUpperCase()}</span>
-                )}
-                <div className="grow">
-                  {/* the name is already the section heading above */}
-                  {b.category ? <p className="pp-biz-cat">{b.category}</p> : <b className="pp-biz-name">{b.name}</b>}
+                <div className="pp-biz-card">
+                  {b.about ? <p className="pp-biz-about">{b.about}</p> : null}
+
+                  {(bizAddress || b.phone || b.whatsapp || b.email || b.website || b.gstNumber) ? (
+                    <dl className="pp-biz-rows">
+                      {bizAddress ? (
+                        <div><dt><IconMap /> Address</dt><dd>{bizAddress}</dd></div>
+                      ) : null}
+                      {b.phone ? (
+                        <div><dt><IconPhone /> Phone</dt><dd><a href={`tel:+91${b.phone}`} onClick={(e) => { guard(e); hit('CLICK_CALL', b.name); }}>+91 {b.phone}</a></dd></div>
+                      ) : null}
+                      {b.whatsapp && b.whatsapp !== b.phone ? (
+                        <div><dt><IconWhatsApp /> WhatsApp</dt><dd><a href={`https://wa.me/91${b.whatsapp}`} target="_blank" rel="noopener" onClick={(e) => { guard(e); hit('CLICK_WHATSAPP', b.name); }}>+91 {b.whatsapp}</a></dd></div>
+                      ) : null}
+                      {b.email ? (
+                        <div><dt><IconMail /> Email</dt><dd><a href={`mailto:${b.email}`} onClick={(e) => { guard(e); hit('CLICK_EMAIL', b.name); }}>{b.email}</a></dd></div>
+                      ) : null}
+                      {b.website ? (
+                        <div><dt><IconGlobe /> Website</dt><dd><a href={b.website} target="_blank" rel="noopener" onClick={(e) => { guard(e); hit('CLICK_WEBSITE', b.name); }}>{b.website.replace(/^https?:\/\//, '')}</a></dd></div>
+                      ) : null}
+                      {b.gstNumber ? (
+                        <div><dt>GST</dt><dd className="num">{b.gstNumber}</dd></div>
+                      ) : null}
+                    </dl>
+                  ) : null}
+
+                  {(bizMaps || b.googleReviewUrl || b.instagramUrl) ? (
+                    <div className="pp-biz-links">
+                      {bizMaps ? (
+                        <a className="btn btn-ghost btn-sm" href={bizMaps} target="_blank" rel="noopener"
+                           onClick={(e) => { guard(e); hit('CLICK_MAPS', b.name); }}>
+                          <IconMap /> Directions
+                        </a>
+                      ) : null}
+                      {b.googleReviewUrl ? (
+                        <a className="btn btn-ghost btn-sm" href={b.googleReviewUrl} target="_blank" rel="noopener"
+                           onClick={(e) => { guard(e); hit('REVIEW_REDIRECT', b.name); }}>
+                          <IconExternal /> Write a review
+                        </a>
+                      ) : null}
+                      {b.instagramUrl ? (
+                        <a className="btn btn-ghost btn-sm" href={b.instagramUrl} target="_blank" rel="noopener"
+                           onClick={(e) => { guard(e); hit('CLICK_LINK', b.name); }}>
+                          <IconExternal /> Instagram
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
+              </BusinessProfile>
+            ) : null}
+
+            {b?.showHours && b.hours && b.hours.length > 0 ? (
+              <ProfileSection title="Opening hours" badge="◷">
+                <div className="pp-hours">
+                  {b.hours.map((h) => (
+                    <div key={h.day}>
+                      <span>{DAY_NAMES[h.day] ?? h.day}</span>
+                      <span className={h.closed ? 'muted' : ''}>{h.closed ? 'Closed' : `${h.open} to ${h.close}`}</span>
+                    </div>
+                  ))}
+                </div>
+              </ProfileSection>
+            ) : null}
+
+            {/* everything else this person runs */}
+            {others.length > 0 && (
+              <div className="stack-sm">
+                  {others.map((biz) => (
+                    <OtherBusiness key={biz.id} biz={biz} live={live} guard={guard} hit={hit} />
+                  ))}
               </div>
+            )}
 
-              {b.about ? <p className="pp-biz-about">{b.about}</p> : null}
-
-              {(bizAddress || b.phone || b.whatsapp || b.email || b.website || b.gstNumber) ? (
-                <dl className="pp-biz-rows">
-                  {bizAddress ? (
-                    <div><dt><IconMap /> Address</dt><dd>{bizAddress}</dd></div>
-                  ) : null}
-                  {b.phone ? (
-                    <div><dt><IconPhone /> Phone</dt><dd><a href={`tel:+91${b.phone}`} onClick={(e) => { guard(e); hit('CLICK_CALL', b.name); }}>+91 {b.phone}</a></dd></div>
-                  ) : null}
-                  {b.whatsapp && b.whatsapp !== b.phone ? (
-                    <div><dt><IconWhatsApp /> WhatsApp</dt><dd><a href={`https://wa.me/91${b.whatsapp}`} target="_blank" rel="noopener" onClick={(e) => { guard(e); hit('CLICK_WHATSAPP', b.name); }}>+91 {b.whatsapp}</a></dd></div>
-                  ) : null}
-                  {b.email ? (
-                    <div><dt><IconMail /> Email</dt><dd><a href={`mailto:${b.email}`} onClick={(e) => { guard(e); hit('CLICK_EMAIL', b.name); }}>{b.email}</a></dd></div>
-                  ) : null}
-                  {b.website ? (
-                    <div><dt><IconGlobe /> Website</dt><dd><a href={b.website} target="_blank" rel="noopener" onClick={(e) => { guard(e); hit('CLICK_WEBSITE', b.name); }}>{b.website.replace(/^https?:\/\//, '')}</a></dd></div>
-                  ) : null}
-                  {b.gstNumber ? (
-                    <div><dt>GST</dt><dd className="num">{b.gstNumber}</dd></div>
-                  ) : null}
-                </dl>
-              ) : null}
-
-              {(bizMaps || b.googleReviewUrl || b.instagramUrl) ? (
-                <div className="pp-biz-links">
-                  {bizMaps ? (
-                    <a className="btn btn-ghost btn-sm" href={bizMaps} target="_blank" rel="noopener"
-                       onClick={(e) => { guard(e); hit('CLICK_MAPS', b.name); }}>
-                      <IconMap /> Directions
-                    </a>
-                  ) : null}
-                  {b.googleReviewUrl ? (
-                    <a className="btn btn-ghost btn-sm" href={b.googleReviewUrl} target="_blank" rel="noopener"
-                       onClick={(e) => { guard(e); hit('REVIEW_REDIRECT', b.name); }}>
-                      <IconExternal /> Write a review
-                    </a>
-                  ) : null}
-                  {b.instagramUrl ? (
-                    <a className="btn btn-ghost btn-sm" href={b.instagramUrl} target="_blank" rel="noopener"
-                       onClick={(e) => { guard(e); hit('CLICK_LINK', b.name); }}>
-                      <IconExternal /> Instagram
-                    </a>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-          </ProfileSection>
-        ) : null}
-
-        {b?.showHours && b.hours && b.hours.length > 0 ? (
-          <ProfileSection title="Opening hours" badge="◷">
-            <div className="pp-hours">
-              {b.hours.map((h) => (
-                <div key={h.day}>
-                  <span>{DAY_NAMES[h.day] ?? h.day}</span>
-                  <span className={h.closed ? 'muted' : ''}>{h.closed ? 'Closed' : `${h.open} to ${h.close}`}</span>
-                </div>
-              ))}
-            </div>
-          </ProfileSection>
-        ) : null}
-
-        {/* everything else this person runs */}
-        {others.length > 0 && (
-          <ProfileSection title={others.length === 1 ? 'Also runs' : 'Also runs these'} badge="▦">
-            <div className="stack-sm">
-              {others.map((biz) => (
-                <OtherBusiness key={biz.id} biz={biz} live={live} guard={guard} hit={hit} />
-              ))}
-            </div>
-          </ProfileSection>
+          </section>
         )}
 
         {p.documents.filter((d) => d.active).length > 0 && (
@@ -528,31 +520,6 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
           </div>
         </dialog>
       ) : null}
-      <div className="pp-bar">
-        <div className="pp-bar-in pp-contact-icons" role="group" aria-label="Quick contact actions">
-          <a
-            className="btn btn-accent"
-            href={live ? `/api/profile/${p.id}/vcard` : '#'}
-            onClick={saveContact}
-          >
-            <IconDownload /><span className="sr-only">Save contact</span>
-          </a>
-          {whatsapp ? (
-            <a
-              className="btn btn-ghost"
-              href={`https://wa.me/91${whatsapp}`}
-              target="_blank" rel="noopener"
-              onClick={(e) => { guard(e); hit('CLICK_WHATSAPP'); }}
-            >
-              <IconWhatsApp /><span className="sr-only">WhatsApp</span>
-            </a>
-          ) : phone ? (
-            <a className="btn btn-ghost" href={`tel:+91${phone}`} onClick={(e) => { guard(e); hit('CLICK_CALL'); }}>
-              <IconPhone /><span className="sr-only">Call</span>
-            </a>
-          ) : null}
-        </div>
-      </div>
     </div>
   );
 }
@@ -671,6 +638,24 @@ function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
   );
 }
 
+function BusinessProfile({ business, children }: { business: BusinessView; children: ReactNode }) {
+  return (
+    <details className="pp-business-profile">
+      <summary>
+        {business.logoUrl ? (
+          <img src={business.logoUrl} alt="" loading="lazy" decoding="async" />
+        ) : (
+          <span className="pp-org-mark" aria-hidden="true">{business.name.slice(0, 2).toUpperCase()}</span>
+        )}
+        <strong>{business.name}</strong>
+        {business.category ? <span className="pp-business-category">{business.category}</span> : null}
+        <span className="pp-fold-chevron" aria-hidden="true" />
+      </summary>
+      <div className="pp-business-content">{children}</div>
+    </details>
+  );
+}
+
 function OtherBusiness({
   biz,
   live,
@@ -682,29 +667,8 @@ function OtherBusiness({
   guard: (e: React.MouseEvent) => void;
   hit: (type: string, label?: string) => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const hasMore = Boolean(biz.about || biz.phone || biz.whatsapp || biz.website || biz.mapsUrl || (biz.showHours && biz.hours));
-
   return (
-    <div className="pp-biz">
-      <div className="pp-biz-head">
-        {biz.logoUrl ? (
-          <img src={biz.logoUrl} alt="" loading="lazy" decoding="async" />
-        ) : (
-          <span className="pp-org-mark" aria-hidden="true">{biz.name.slice(0, 2).toUpperCase()}</span>
-        )}
-        <span className="grow">
-          <b>{biz.name}</b>
-          {biz.category ? <p>{biz.category}</p> : null}
-        </span>
-        {hasMore ? (
-          <button type="button" className="btn btn-quiet btn-sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-            {open ? 'Less' : 'More'}
-          </button>
-        ) : null}
-      </div>
-
-      {open ? (
+    <BusinessProfile business={biz}>
         <div className="pp-biz-body">
           {biz.about ? <p className="muted small" style={{ whiteSpace: 'pre-wrap' }}>{biz.about}</p> : null}
 
@@ -746,8 +710,7 @@ function OtherBusiness({
             </div>
           ) : null}
         </div>
-      ) : null}
-    </div>
+    </BusinessProfile>
   );
 }
 
