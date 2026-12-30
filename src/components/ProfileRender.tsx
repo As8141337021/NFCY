@@ -6,7 +6,7 @@ import { profileDesign, profileAccent } from '@/lib/profile-design';
 import { api, rupees } from '@/lib/client';
 import {
   SOCIAL_ICONS, SOCIAL_LABELS, IconWhatsApp, IconPhone, IconMail,
-  IconMap, IconGlobe, IconDownload, IconCheck, IconExternal, IconCake,
+  IconMap, IconGlobe, IconDownload, IconCheck, IconExternal, IconCake, IconUsers, IconBox, IconCard, IconStar,
 } from '@/components/icons';
 
 function ProfileSection({ title, badge, children }: { title: string; badge: ReactNode; children: ReactNode }) {
@@ -133,62 +133,70 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
       </div>
 
       <div className="pp-body">
-        {p.photoUrl ? (
-          <>
-            <button type="button" className="pp-avatar pp-avatar-button" aria-label={`View full photo of ${p.fullName}`} onClick={() => photoDialog.current?.showModal()}>
-              <img src={p.photoUrl} alt={p.fullName} />
-            </button>
-            <dialog ref={photoDialog} className="pp-photo-dialog" aria-label={`Photo of ${p.fullName}`} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-              <div className="pp-photo-content">
-                <button type="button" className="btn btn-quiet" onClick={() => photoDialog.current?.close()} autoFocus aria-label="Close photo">✕</button>
-                <img src={p.photoUrl} alt={p.fullName} loading="lazy" />
-              </div>
-            </dialog>
-          </>
-        ) : (
-          <div className="pp-avatar" aria-hidden="true">{initials || '?'}</div>
-        )}
+        <header className="pp-identity">
+          {p.photoUrl ? (
+            <>
+              <button type="button" className="pp-avatar pp-avatar-button" aria-label={`View full photo of ${p.fullName}`} onClick={() => photoDialog.current?.showModal()}>
+                <img src={p.photoUrl} alt={p.fullName} />
+              </button>
+              <dialog ref={photoDialog} className="pp-photo-dialog" aria-label={`Photo of ${p.fullName}`} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+                <div className="pp-photo-content">
+                  <button type="button" className="btn btn-quiet" onClick={() => photoDialog.current?.close()} autoFocus aria-label="Close photo">✕</button>
+                  <img src={p.photoUrl} alt={p.fullName} loading="lazy" />
+                </div>
+              </dialog>
+            </>
+          ) : (
+            <div className="pp-avatar" aria-hidden="true">{initials || '?'}</div>
+          )}
 
-        <h1 className="pp-name">
-          {p.fullName}
-          {p.verified ? (
-            <span className="pp-verified" title="Verified by Kagzi">
-              <IconCheck /> Verified
-            </span>
-          ) : null}
-        </h1>
+          <div className="pp-identity-copy">
+            <h1 className="pp-name">
+              {p.fullName}
+              {p.verified ? (
+                <span className="pp-verified" title="Verified by Kagzi">
+                  <IconCheck /> Verified
+                </span>
+              ) : null}
+            </h1>
 
-        {(p.designation || p.company || b?.name) && (
-          <p className="pp-role">
-            {p.designation}
-            {p.designation && (p.company || b?.name) ? ' at ' : ''}
-            {p.company || b?.name}
-          </p>
-        )}
+            {(p.designation || p.company || b?.name) && (
+              <p className="pp-role">
+                {p.designation}
+                {p.designation && (p.company || b?.name) ? ' at ' : ''}
+                {p.company || b?.name}
+              </p>
+            )}
 
-        {p.bio ? <p className="pp-bio">{p.bio}</p> : null}
+            {p.bio ? <p className="pp-bio">{p.bio}</p> : null}
 
-        {p.birthday ? (
-          <p className="pp-birthday">
-            <IconCake /> Birthday {p.birthday}
-          </p>
-        ) : null}
+            {p.birthday ? (
+              <p className="pp-birthday">
+                <IconCake /> Birthday {p.birthday}
+              </p>
+            ) : null}
+          </div>
+        </header>
 
-        {/* the actions a visitor most likely wants */}
-        <div className="pp-actions pp-contact-icons" role="group" aria-label="Contact actions">
+        <div className="pp-actions pp-contact-icons" role="group" aria-label="Contact and social links">
           <a
-            className="btn btn-accent wide"
+            className="btn btn-accent" title="Save contact"
             href={live ? `/api/profile/${p.id}/vcard` : '#'}
             onClick={saveContact}
           >
             <IconDownload /><span className="sr-only">Save contact</span>
           </a>
 
-          {p.leadFormEnabled ? <button type="button" className="btn btn-ghost wide" onClick={() => exchangeDialog.current?.showModal()}><span aria-hidden="true">EX</span><span className="sr-only">Exchange contact details</span></button> : null}
+          {p.leadFormEnabled ? (
+            <button type="button" className="btn btn-ghost" title="Exchange contact details"
+              onClick={() => exchangeDialog.current?.showModal()}>
+              <IconUsers /><span className="sr-only">Exchange contact details</span>
+            </button>
+          ) : null}
 
           {whatsapp ? (
             <a
-              className="btn btn-ghost"
+              className="btn btn-ghost" title="WhatsApp"
               href={`https://wa.me/91${whatsapp}${p.whatsappNote ? `?text=${encodeURIComponent(p.whatsappNote)}` : ''}`}
               target="_blank" rel="noopener"
               onClick={(e) => { guard(e); hit('CLICK_WHATSAPP'); }}
@@ -198,7 +206,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
           ) : null}
 
           {phone ? (
-            <a className="btn btn-ghost" href={`tel:+91${phone}`} onClick={(e) => { guard(e); hit('CLICK_CALL'); }}>
+            <a className="btn btn-ghost" title="Call" href={`tel:+91${phone}`} onClick={(e) => { guard(e); hit('CLICK_CALL'); }}>
               <IconPhone /><span className="sr-only">Call</span>
             </a>
           ) : null}
@@ -208,13 +216,13 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
               at the top of the page pointing at whichever address won. */}
 
           {email ? (
-            <a className="btn btn-ghost" href={`mailto:${email}`} onClick={(e) => { guard(e); hit('CLICK_EMAIL'); }}>
+            <a className="btn btn-ghost" title="Email" href={`mailto:${email}`} onClick={(e) => { guard(e); hit('CLICK_EMAIL'); }}>
               <IconMail /><span className="sr-only">Email</span>
             </a>
           ) : null}
 
           {website ? (
-            <a className="btn btn-ghost" href={website} target="_blank" rel="noopener" onClick={(e) => { guard(e); hit('CLICK_WEBSITE'); }}>
+            <a className="btn btn-ghost" title="Website" href={website} target="_blank" rel="noopener" onClick={(e) => { guard(e); hit('CLICK_WEBSITE'); }}>
               <IconGlobe /><span className="sr-only">Website</span>
             </a>
           ) : null}
@@ -222,6 +230,23 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
             <ReferralButton name={p.fullName} company={p.company || b?.name} offer={p.referralOffer}
               audience={p.referralAudience} url={shareUrl} live={live} />
           ) : null}
+          {p.socials.map((s) => {
+            const Icon = SOCIAL_ICONS[s.platform] ?? SOCIAL_ICONS.custom;
+            return (
+              <a
+                key={s.id}
+                className="btn btn-ghost"
+                href={s.url}
+                target="_blank"
+                rel="noopener"
+                aria-label={s.label || SOCIAL_LABELS[s.platform] || s.platform}
+                title={s.label || SOCIAL_LABELS[s.platform] || s.platform}
+                onClick={(e) => { guard(e); hit('CLICK_SOCIAL', s.platform); }}
+              >
+                <Icon />
+              </a>
+            );
+          })}
         </div>
 
         {p.introVideoUrl ? (
@@ -319,7 +344,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         )}
 
         {p.documents.filter((d) => d.active).length > 0 && (
-          <ProfileSection title="Company profile & files" badge="↓">
+          <ProfileSection title="Company profile & files" badge={<IconDownload />}>
             <div className="stack-sm">
               {p.documents.filter((d) => d.active).map((d) => (
                 <a
@@ -344,7 +369,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         )}
 
         {p.services.filter((s) => s.active).length > 0 && (
-          <ProfileSection title="Services" badge="✦">
+          <ProfileSection title="Services" badge={<IconStar />}>
             <div className="stack-sm">
               {p.services.filter((s) => s.active).map((s) => (
                 <a
@@ -369,7 +394,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         )}
 
         {products.length > 0 && (
-          <ProfileSection title="Products" badge="▣">
+          <ProfileSection title="Products" badge={<IconBox />}>
             <div className="pp-products">
               {products.map((product) => (
                 <article key={product.id} className="pp-product">
@@ -401,7 +426,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
 
         {/* networking bodies: BNI, Rotary, a chamber of commerce */}
         {p.affiliations.length > 0 && (
-          <ProfileSection title="Member of" badge="◎">
+          <ProfileSection title="Member of" badge={<IconUsers />}>
             <div className="pp-orgs">
               {p.affiliations.map((a) => {
                 const inner = (
@@ -441,35 +466,11 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
           </ProfileSection>
         )}
 
-        {p.socials.length > 0 && (
-          <ProfileSection title="Find me on" badge="↗">
-            <div className="pp-socials">
-              {p.socials.map((s) => {
-                const Icon = SOCIAL_ICONS[s.platform] ?? SOCIAL_ICONS.custom;
-                return (
-                  <a
-                    key={s.id}
-                    className="pp-social"
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener"
-                    aria-label={s.label || SOCIAL_LABELS[s.platform] || s.platform}
-                    title={s.label || SOCIAL_LABELS[s.platform] || s.platform}
-                    onClick={(e) => { guard(e); hit('CLICK_SOCIAL', s.platform); }}
-                  >
-                    <Icon />
-                  </a>
-                );
-              })}
-            </div>
-          </ProfileSection>
-        )}
-
         {/* Only for someone with no business at all. Once there is one, its
             address and its Directions live in its own block, and repeating them
             here just gave the same link a second and third button. */}
         {!b && (p.address || p.mapsUrl) && (
-          <ProfileSection title="Where to find me" badge="⌖">
+          <ProfileSection title="Where to find me" badge={<IconMap />}>
             {p.address ? <p className="muted" style={{ whiteSpace: 'pre-wrap' }}>{p.address}</p> : null}
             {p.mapsUrl ? (
               <p style={{ marginTop: 12 }}>
@@ -564,7 +565,7 @@ function ReferralButton({ name, company, offer, audience, url, live }: {
 
   return (
     <>
-      <button type="button" className="btn btn-ghost wide" onClick={() => { setMessage(''); dialog.current?.showModal(); }}>
+      <button type="button" className="btn btn-ghost" title="Share a referral" onClick={() => { setMessage(''); dialog.current?.showModal(); }}>
         <IconExternal /><span className="sr-only">Share a referral</span>
       </button>
       <dialog ref={dialog} className="pp-exchange-dialog" aria-labelledby={titleId}
@@ -604,7 +605,7 @@ function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
   }
 
   return (
-    <ProfileSection title="Product Gallery" badge="▤">
+    <ProfileSection title="Product Gallery" badge={<IconCard />}>
       <div
         className="pp-photo-slider" ref={track}
         tabIndex={items.length > 1 ? 0 : undefined}
