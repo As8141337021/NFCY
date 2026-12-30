@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef, useState } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import type { ProfileView, BusinessView } from '@/lib/profile';
 import { profileDesign, profileAccent } from '@/lib/profile-design';
 import { api, rupees } from '@/lib/client';
@@ -8,6 +8,21 @@ import {
   SOCIAL_ICONS, SOCIAL_LABELS, IconWhatsApp, IconPhone, IconMail,
   IconMap, IconGlobe, IconDownload, IconCheck, IconExternal, IconCake,
 } from '@/components/icons';
+
+function ProfileSection({ title, badge, children }: { title: string; badge: ReactNode; children: ReactNode }) {
+  return (
+    <details className="pp-section pp-fold" onToggle={({ currentTarget }) => {
+      if (!currentTarget.open) currentTarget.querySelector('video')?.pause();
+    }}>
+      <summary>
+        <span className="pp-fold-icon" aria-hidden="true">{badge}</span>
+        <span className="pp-fold-title">{title}</span>
+        <span className="pp-fold-chevron" aria-hidden="true" />
+      </summary>
+      <div className="pp-fold-content">{children}</div>
+    </details>
+  );
+}
 
 type Mode = 'preview' | 'live';
 
@@ -210,11 +225,10 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
         </div>
 
         {p.introVideoUrl ? (
-          <section className="pp-section">
-            <h2>Business introduction</h2>
+          <ProfileSection title="Introduction video" badge="▶">
             <video className="pp-intro-video" src={p.introVideoUrl} controls playsInline preload="none"
               poster={p.coverUrl ?? undefined} aria-label={`Business introduction by ${p.fullName}`} />
-          </section>
+          </ProfileSection>
         ) : null}
 
         {/* The main business, with everything that was entered for it.
@@ -222,8 +236,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
             category, an address and a GST number that someone had carefully
             typed never reached the page at all. */}
         {b ? (
-          <section className="pp-section">
-            <h2>{b.name}</h2>
+          <ProfileSection title={b.name} badge={b.logoUrl ? <img src={b.logoUrl} alt="" loading="lazy" /> : b.name.slice(0, 2).toUpperCase()}>
 
             <div className="pp-biz-card">
               <div className="pp-biz-main">
@@ -286,12 +299,11 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </div>
               ) : null}
             </div>
-          </section>
+          </ProfileSection>
         ) : null}
 
         {b?.showHours && b.hours && b.hours.length > 0 ? (
-          <section className="pp-section">
-            <h2>Opening hours</h2>
+          <ProfileSection title="Opening hours" badge="◷">
             <div className="pp-hours">
               {b.hours.map((h) => (
                 <div key={h.day}>
@@ -300,24 +312,22 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </div>
               ))}
             </div>
-          </section>
+          </ProfileSection>
         ) : null}
 
         {/* everything else this person runs */}
         {others.length > 0 && (
-          <section className="pp-section">
-            <h2>{others.length === 1 ? 'Also runs' : 'Also runs these'}</h2>
+          <ProfileSection title={others.length === 1 ? 'Also runs' : 'Also runs these'} badge="▦">
             <div className="stack-sm">
               {others.map((biz) => (
                 <OtherBusiness key={biz.id} biz={biz} live={live} guard={guard} hit={hit} />
               ))}
             </div>
-          </section>
+          </ProfileSection>
         )}
 
         {p.documents.filter((d) => d.active).length > 0 && (
-          <section className="pp-section">
-            <h2>Files you can download</h2>
+          <ProfileSection title="Company profile & files" badge="↓">
             <div className="stack-sm">
               {p.documents.filter((d) => d.active).map((d) => (
                 <a
@@ -338,12 +348,11 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </a>
               ))}
             </div>
-          </section>
+          </ProfileSection>
         )}
 
         {p.services.filter((s) => s.active).length > 0 && (
-          <section className="pp-section">
-            <h2>Services</h2>
+          <ProfileSection title="Services" badge="✦">
             <div className="stack-sm">
               {p.services.filter((s) => s.active).map((s) => (
                 <a
@@ -364,12 +373,11 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </a>
               ))}
             </div>
-          </section>
+          </ProfileSection>
         )}
 
         {products.length > 0 && (
-          <section className="pp-section">
-            <h2>Products</h2>
+          <ProfileSection title="Products" badge="▣">
             <div className="pp-products">
               {products.map((product) => (
                 <article key={product.id} className="pp-product">
@@ -394,15 +402,14 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </article>
               ))}
             </div>
-          </section>
+          </ProfileSection>
         )}
 
         {gallery.length > 0 ? <ProfileGallery items={gallery} /> : null}
 
         {/* networking bodies: BNI, Rotary, a chamber of commerce */}
         {p.affiliations.length > 0 && (
-          <section className="pp-section">
-            <h2>Member of</h2>
+          <ProfileSection title="Member of" badge="◎">
             <div className="pp-orgs">
               {p.affiliations.map((a) => {
                 const inner = (
@@ -439,12 +446,11 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 );
               })}
             </div>
-          </section>
+          </ProfileSection>
         )}
 
         {p.socials.length > 0 && (
-          <section className="pp-section">
-            <h2>Find me on</h2>
+          <ProfileSection title="Find me on" badge="↗">
             <div className="pp-socials">
               {p.socials.map((s) => {
                 const Icon = SOCIAL_ICONS[s.platform] ?? SOCIAL_ICONS.custom;
@@ -464,15 +470,14 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 );
               })}
             </div>
-          </section>
+          </ProfileSection>
         )}
 
         {/* Only for someone with no business at all. Once there is one, its
             address and its Directions live in its own block, and repeating them
             here just gave the same link a second and third button. */}
         {!b && (p.address || p.mapsUrl) && (
-          <section className="pp-section">
-            <h2>Where to find me</h2>
+          <ProfileSection title="Where to find me" badge="⌖">
             {p.address ? <p className="muted" style={{ whiteSpace: 'pre-wrap' }}>{p.address}</p> : null}
             {p.mapsUrl ? (
               <p style={{ marginTop: 12 }}>
@@ -481,12 +486,11 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 </a>
               </p>
             ) : null}
-          </section>
+          </ProfileSection>
         )}
 
         {p.upiId ? (
-          <section className="pp-section">
-            <h2>Pay</h2>
+          <ProfileSection title="Pay" badge="₹">
             <a
               className="pp-card"
               href={`upi://pay?pa=${encodeURIComponent(p.upiId)}&pn=${encodeURIComponent(b?.name || p.fullName)}`}
@@ -498,7 +502,7 @@ export default function ProfileRender({ p, mode, source, shareUrl }: Props) {
                 {p.paymentNote ? <p className="tiny">{p.paymentNote}</p> : null}
               </span>
             </a>
-          </section>
+          </ProfileSection>
         ) : null}
 
         {p.leadFormEnabled ? (
@@ -619,7 +623,6 @@ function ReferralButton({ name, company, offer, audience, url, live }: {
 }
 
 function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
-  const headingId = useId();
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const current = Math.min(index, items.length - 1);
@@ -634,8 +637,7 @@ function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
   }
 
   return (
-    <section className="pp-section" aria-labelledby={headingId}>
-      <h2 id={headingId}>Product Gallery</h2>
+    <ProfileSection title="Product Gallery" badge="▤">
       <div
         className="pp-photo-slider" ref={track}
         tabIndex={items.length > 1 ? 0 : undefined}
@@ -665,7 +667,7 @@ function ProfileGallery({ items }: { items: ProfileView['gallery'] }) {
           <button type="button" className="btn btn-ghost" aria-label="Next photo" disabled={current === items.length - 1} onClick={() => goTo(current + 1)}>›</button>
         </div>
       ) : null}
-    </section>
+    </ProfileSection>
   );
 }
 
